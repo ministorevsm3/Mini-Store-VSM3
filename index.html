@@ -2637,14 +2637,23 @@
       }
     }
 
-    async function loadAll() {
-      const r = await api("getAll", {});
-      if (!r.ok) { if (!r.network) showToast(r.error, "error"); return false; }
+    function applyData(r) {
       parts = r.parts.map(withImg);
       historyLogs = r.history;
       returnLogs = r.returns;
+      if (r.emp && currentEmp) { currentEmp = r.emp; saveState(); }
+    }
+
+    async function loadAll() {
+      const r = await api("getAll", {});
+      if (!r.ok) { if (!r.network) showToast(r.error, "error"); return false; }
+      applyData(r);
       return true;
     }
+
+    // อุ่นเครื่องเซิร์ฟเวอร์ตั้งแต่เปิดหน้า (ลดอาการช้าตอนกดเข้าสู่ระบบครั้งแรก)
+    let prefetched = false;
+    if (LIVE) { try { fetch(API_URL, { method: "GET" }).catch(() => {}); } catch (e) {} }
 
     async function pollOnce() {
       if (!LIVE || !currentEmp || busy || document.hidden) return;
@@ -2711,8 +2720,12 @@
       if (!LIVE) { showToast("ยังไม่ได้ตั้งค่า API_URL ในไฟล์ config.js", "error"); return; }
       if (busy || !rawCode) return;
       busy = true;
-      const r = await api("login", { empId: rawCode });
+      const btn = document.querySelector('button[onclick*="handleLogin"]');
+      const btnHtml = btn ? btn.innerHTML : "";
+      if (btn) { btn.disabled = true; btn.innerHTML = "กำลังเข้าสู่ระบบ..."; }
+      const r = await api("login", { empId: rawCode, withData: true });
       busy = false;
+      if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
       if (!r.ok) {
         if (r.network) showToast(r.error, "error"); else errBox.classList.remove("hidden");
         return;
@@ -2720,6 +2733,8 @@
       errBox.classList.add("hidden");
       currentEmp = r.emp;
       saveState();
+      applyData(r);
+      prefetched = true;
       enterMainApp();
       return;
 
@@ -2737,16 +2752,18 @@
     async function enterMainApp() {
       if (!currentEmp) return;
       if (LIVE) {
-        const v = await api("login", { empId: currentEmp.id });
-        if (v.ok) { currentEmp = v.emp; saveState(); }
-        else if (!v.network) {
-          currentEmp = null; saveState();
-          document.getElementById("loginScreen").classList.remove("hidden");
-          document.getElementById("mainAppWrapper").classList.add("hidden");
-          showToast(v.error, "error");
-          return;
+        if (!prefetched) {
+          const v = await api("getAll", {});
+          if (v.ok) { applyData(v); }
+          else if (!v.network) {
+            currentEmp = null; saveState();
+            document.getElementById("loginScreen").classList.remove("hidden");
+            document.getElementById("mainAppWrapper").classList.add("hidden");
+            showToast(v.error, "error");
+            return;
+          }
         }
-        await loadAll();
+        prefetched = false;
         lastSig = "";
       }
       document.getElementById("loginScreen").classList.add("hidden");
