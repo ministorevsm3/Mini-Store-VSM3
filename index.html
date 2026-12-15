@@ -2430,6 +2430,7 @@
                   <th class="py-2.5 px-3 font-bold text-center">จำนวน</th>
                   <th class="py-2.5 px-3 font-bold">จุดนำส่งคืน 5ส</th>
                   <th class="py-2.5 px-3 font-bold text-center">ผลต่อสต็อก</th>
+                  <th class="py-2.5 px-3 font-bold text-center">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="returnLogTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -2660,14 +2661,14 @@
       const before = lastSig;
       const ok = await loadAll();
       if (!ok) return;
-      const sig = JSON.stringify([parts.map(p => [p.id, p.stock, p.min, p.max, p.name, p.location]), historyLogs.map(h => [h.id, h.status]), returnLogs.length]);
+      const sig = JSON.stringify([parts.map(p => [p.id, p.stock, p.min, p.max, p.name, p.location]), historyLogs.map(h => [h.id, h.status]), returnLogs.map(r => [r.id, r.status])]);
       if (sig === before) return;
       lastSig = sig;
       refreshPartDatalist();
       const shown = i => !document.getElementById("view-" + i).classList.contains("hidden");
       if (shown(2)) renderInventory();
       if (shown(3)) renderHistory();
-      if (shown(4)) renderReturnLogTable();
+      if (shown(4)) { renderReturnableIssues(); renderReturnLogTable(); }
     }
     function startPolling() {
       stopPolling();
@@ -2687,6 +2688,8 @@
 
     let selectedIssuePartId = null;
     let selectedReturnPartId = null;
+    let selectedReturnIssueId = null;   // ใบเบิกที่กำลังคืน (ผูกการคืนกับใบเบิก)
+    let selectedReturnMax = 0;          // จำนวนที่ยังคืนได้ของใบเบิกนั้น
     let invCategoryFilter = "ทั้งหมด";
     let histUserFilter = "self";
     let histStatusFilter = "ทั้งหมด";
@@ -3351,38 +3354,63 @@
         select.value = selectedReturnPartId;
       }
 
-      const recentBox = document.getElementById("recentUserIssuesForReturn");
-      const myIssues = historyLogs
-        .filter(h => currentEmp && h.empId === currentEmp.id && h.status !== "ไม่อนุมัติ")
-        .slice(0, 4);
-
-      if (myIssues.length === 0) {
-        recentBox.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl">ยังไม่มีรายการเบิกล่าสุดของคุณ</div>`;
-      } else {
-        recentBox.innerHTML = myIssues
-          .map(
-            h => `
-            <button type="button" onclick="selectPartForReturn('${h.partId}', ${h.qty})" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50 flex items-center justify-between gap-2 transition">
-              <div>
-                <span class="text-[11px] font-bold text-slate-500">${escapeHtml(h.timestamp)}</span>
-                <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${escapeHtml(h.partId)} - ${escapeHtml(h.partName)}</div>
-              </div>
-              <span class="bg-amber-200 text-amber-950 font-extrabold text-xs px-2.5 py-1 rounded-lg flex-shrink-0">
-                คืน (${h.qty})
-              </span>
-            </button>
-          `
-          )
-          .join("");
-      }
-
+      renderReturnableIssues();
       renderReturnLogTable();
     }
 
-    function selectPartForReturn(partId, defaultQty = 1) {
+    // ยอดที่คืนไปแล้วของแต่ละใบเบิก (ไม่นับรายการคืนที่ถูกยกเลิก)
+    function returnedByIssue() {
+      const m = {};
+      returnLogs.forEach(r => {
+        if (r.issueId && r.status !== "ยกเลิก") m[r.issueId] = (m[r.issueId] || 0) + (Number(r.qty) || 0);
+      });
+      return m;
+    }
+
+    // รายการเบิกของฉันที่ยังคืนได้ (คืนครบแล้วจะหายไปจากรายการ)
+    function renderReturnableIssues() {
+      const recentBox = document.getElementById("recentUserIssuesForReturn");
+      if (!recentBox) return;
+      const done = returnedByIssue();
+      const myIssues = historyLogs
+        .filter(h => currentEmp && h.empId === currentEmp.id && h.status !== "ไม่อนุมัติ")
+        .map(h => Object.assign({}, h, { left: (Number(h.qty) || 0) - (done[h.id] || 0) }))
+        .filter(h => h.left > 0)
+        .slice(0, 6);
+
+      if (myIssues.length === 0) {
+        recentBox.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl">ไม่มีรายการเบิกที่ค้างคืน</div>`;
+        return;
+      }
+      recentBox.innerHTML = myIssues
+        .map(h => {
+          const active = h.id === selectedReturnIssueId;
+          const partial = h.left < (Number(h.qty) || 0);
+          return `
+            <button type="button" onclick="selectPartForReturn('${escapeHtml(h.partId)}', ${h.left}, '${escapeHtml(h.id)}')" class="w-full text-left p-2.5 rounded-xl border ${active ? "border-amber-500 bg-amber-50" : "border-slate-200"} hover:border-amber-500 hover:bg-amber-50 flex items-center justify-between gap-2 transition">
+              <div>
+                <span class="text-[11px] font-bold text-slate-500">${escapeHtml(h.timestamp)} · ${escapeHtml(h.id)}</span>
+                <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${escapeHtml(h.partId)} - ${escapeHtml(h.partName)}</div>
+                ${partial ? `<div class="text-[11px] font-bold text-amber-700">เบิก ${h.qty} · คืนแล้ว ${h.qty - h.left}</div>` : ""}
+              </div>
+              <span class="bg-amber-200 text-amber-950 font-extrabold text-xs px-2.5 py-1 rounded-lg flex-shrink-0">
+                คืนได้ (${h.left})
+              </span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function selectPartForReturn(partId, defaultQty = 1, issueId = null) {
+      selectedReturnIssueId = issueId || null;
+      selectedReturnMax = issueId ? defaultQty : 0;
       if (!partId) {
         selectedReturnPartId = null;
+        selectedReturnIssueId = null;
+        selectedReturnMax = 0;
         document.getElementById("returnSelectedPartBox").classList.add("hidden");
+        renderReturnableIssues();
         validateReturnForm();
         return;
       }
@@ -3404,6 +3432,7 @@
       document.getElementById("returnPartLoc").innerText = `พิกัดเดิมในตู้: ${part.location}`;
 
       updateReturn5SGuidance();
+      renderReturnableIssues();
       validateReturnForm();
     }
 
@@ -3428,7 +3457,9 @@
     function adjustReturnQty(delta) {
       const input = document.getElementById("returnQtyInput");
       let val = parseInt(input.value, 10) || 1;
-      input.value = Math.max(1, val + delta);
+      val = Math.max(1, val + delta);
+      if (selectedReturnMax > 0) val = Math.min(val, selectedReturnMax);
+      input.value = val;
     }
 
     function validateReturnForm() {
@@ -3444,19 +3475,25 @@
       const qty = parseInt(document.getElementById("returnQtyInput").value, 10) || 1;
       const condition = document.getElementById("returnConditionSelect").value;
       if (!part) return;
+      if (selectedReturnMax > 0 && qty > selectedReturnMax) {
+        showToast(`❌ ใบเบิกนี้คืนได้อีกไม่เกิน ${selectedReturnMax} ${part.unit}`, "error");
+        return;
+      }
 
       if (LIVE) {
         busy = true;
-        const r = await api("return", { partId: part.id, qty: qty, condition: condition });
+        const btn = document.getElementById("confirmReturnBtn");
+        btn.disabled = true;
+        const r = await api("return", { partId: part.id, qty: qty, condition: condition, issueId: selectedReturnIssueId || "" });
         busy = false;
-        if (!r.ok) { showToast("❌ " + r.error, "error"); return; }
+        if (!r.ok) { validateReturnForm(); showToast("❌ " + r.error, "error"); return; }
         part.stock = r.part.stock;
         returnLogs.unshift(r.record);
         refreshPartDatalist();
         document.getElementById("chk5s1").checked = false;
         document.getElementById("chk5s2").checked = false;
         document.getElementById("chk5s3").checked = false;
-        validateReturnForm();
+        selectPartForReturn("");
         renderReturnLogTable();
         showToast(`✅ บันทึกการคืน ${part.id} (${qty} ${part.unit}) เรียบร้อย กรุณานำวางที่: ${r.record.dropTarget}`, "success");
         return;
@@ -3489,8 +3526,11 @@
         partName: part.name,
         qty: qty,
         unit: part.unit,
+        condition: condition,
         dropTarget: dropTarget,
-        stockEffect: stockEffect
+        stockEffect: stockEffect,
+        issueId: selectedReturnIssueId || "",
+        status: "คืนแล้ว"
       });
 
       saveState();
@@ -3499,7 +3539,7 @@
       document.getElementById("chk5s1").checked = false;
       document.getElementById("chk5s2").checked = false;
       document.getElementById("chk5s3").checked = false;
-      validateReturnForm();
+      selectPartForReturn("");
       renderReturnLogTable();
 
       showToast(`✅ บันทึกการคืน ${part.id} (${qty} ${part.unit}) เรียบร้อย กรุณานำวางที่: ${dropTarget}`, "success");
@@ -3508,14 +3548,17 @@
     function renderReturnLogTable() {
       const tbody = document.getElementById("returnLogTableBody");
       if (returnLogs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">ยังไม่มีประวัติการคืนอะไหล่</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">ยังไม่มีประวัติการคืนอะไหล่</td></tr>`;
         return;
       }
 
       tbody.innerHTML = returnLogs
         .map(
-          r => `
-          <tr class="hover:bg-slate-50">
+          r => {
+          const cancelled = r.status === "ยกเลิก";
+          const canCancel = !cancelled && currentEmp && (r.empId === currentEmp.id || isApprover());
+          return `
+          <tr class="hover:bg-slate-50 ${cancelled ? "opacity-60" : ""}">
             <td class="py-2.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(r.timestamp)}</td>
             <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(r.userName)} (${escapeHtml(r.empId)})</td>
             <td class="py-2.5 px-3">
@@ -3526,10 +3569,51 @@
             <td class="py-2.5 px-3 text-center">
               <span class="bg-slate-100 text-slate-800 font-bold px-2.5 py-1 rounded-lg text-xs">${escapeHtml(r.stockEffect)}</span>
             </td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap" style="text-decoration:none">
+              ${cancelled
+                ? `<span class="bg-red-100 text-red-800 font-bold px-2.5 py-1 rounded-lg text-xs">ยกเลิกแล้ว</span>`
+                : canCancel
+                  ? `<button type="button" onclick="cancelReturn('${escapeHtml(r.id)}')" class="bg-white border border-red-300 text-red-700 hover:bg-red-50 font-bold px-2.5 py-1 rounded-lg text-xs">ยกเลิกการคืน</button>`
+                  : `<span class="text-slate-400 text-xs">-</span>`}
+            </td>
           </tr>
-        `
+        `;
+          }
         )
         .join("");
+    }
+
+    async function cancelReturn(id) {
+      const r = returnLogs.find(x => x.id === id);
+      if (!r || busy) return;
+      const msg = `ยกเลิกการคืน ${r.partId} จำนวน ${r.qty} ${r.unit} ใช่ไหม?` +
+        (r.condition === "sealed" ? `\nระบบจะหักสต็อกกลับ ${r.qty} ${r.unit}` : "");
+      if (!confirm(msg)) return;
+
+      if (!LIVE) {
+        const part = parts.find(p => p.id === r.partId);
+        if (part && r.condition === "sealed") part.stock = Math.max(0, part.stock - (Number(r.qty) || 0));
+        r.status = "ยกเลิก";
+        saveState();
+        refreshPartDatalist();
+        renderReturnableIssues();
+        renderReturnLogTable();
+        return;
+      }
+
+      busy = true;
+      const res = await api("cancelReturn", { returnId: id });
+      busy = false;
+      if (!res.ok) { showToast("❌ " + res.error, "error"); return; }
+      r.status = "ยกเลิก";
+      if (res.part) {
+        const p = parts.find(x => x.id === res.part.id);
+        if (p) p.stock = res.part.stock;
+      }
+      refreshPartDatalist();
+      renderReturnableIssues();
+      renderReturnLogTable();
+      showToast(`↩️ ยกเลิกการคืน ${r.partId} (${r.qty} ${r.unit}) แล้ว`, "success");
     }
 
     // -----------------------------------------------------------------------
