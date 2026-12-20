@@ -1,0 +1,3813 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Mini Store - ระบบเบิกจ่ายอะไหล่ (แผนก VSM3)</title>
+  <!-- Tailwind CSS -->
+  
+  <!-- HTML5 QR Code Scanner Library -->
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <!-- Google Fonts: Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+      "Segoe UI Symbol", "Noto Color Emoji";
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+      "Courier New", monospace;
+    --color-red-50: oklch(97.1% 0.013 17.38);
+    --color-red-100: oklch(93.6% 0.032 17.717);
+    --color-red-200: oklch(88.5% 0.062 18.334);
+    --color-red-300: oklch(80.8% 0.114 19.571);
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
+    --color-red-600: oklch(57.7% 0.245 27.325);
+    --color-red-700: oklch(50.5% 0.213 27.518);
+    --color-red-800: oklch(44.4% 0.177 26.899);
+    --color-red-900: oklch(39.6% 0.141 25.723);
+    --color-red-950: oklch(25.8% 0.092 26.042);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-100: oklch(96.2% 0.059 95.617);
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-300: oklch(87.9% 0.169 91.605);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-amber-600: oklch(66.6% 0.179 58.318);
+    --color-amber-700: oklch(55.5% 0.163 48.998);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-amber-900: oklch(41.4% 0.112 45.904);
+    --color-amber-950: oklch(27.9% 0.077 45.635);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-100: oklch(95% 0.052 163.051);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-300: oklch(84.5% 0.143 164.978);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-600: oklch(59.6% 0.145 163.225);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-emerald-800: oklch(43.2% 0.095 166.913);
+    --color-emerald-900: oklch(37.8% 0.077 168.94);
+    --color-emerald-950: oklch(26.2% 0.051 172.552);
+    --color-blue-50: oklch(97% 0.014 254.604);
+    --color-blue-100: oklch(93.2% 0.032 255.585);
+    --color-blue-200: oklch(88.2% 0.059 254.128);
+    --color-blue-300: oklch(80.9% 0.105 251.813);
+    --color-blue-500: oklch(62.3% 0.214 259.815);
+    --color-blue-600: oklch(54.6% 0.245 262.881);
+    --color-blue-700: oklch(48.8% 0.243 264.376);
+    --color-blue-800: oklch(42.4% 0.199 265.638);
+    --color-blue-900: oklch(37.9% 0.146 265.522);
+    --color-blue-950: oklch(28.2% 0.091 267.935);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-slate-950: oklch(12.9% 0.042 264.695);
+    --color-black: #000;
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-xs: 20rem;
+    --container-md: 28rem;
+    --container-7xl: 80rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: calc(2 / 1.5);
+    --font-weight-normal: 400;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --font-weight-extrabold: 800;
+    --tracking-tight: -0.025em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+    --leading-tight: 1.25;
+    --leading-snug: 1.375;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-3xl: 1.5rem;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring:where(:not(iframe)) {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-auto {
+    pointer-events: auto;
+  }
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: 0px;
+  }
+  .top-0 {
+    top: 0px;
+  }
+  .top-2\.5 {
+    top: calc(var(--spacing) * 2.5);
+  }
+  .top-3\.5 {
+    top: calc(var(--spacing) * 3.5);
+  }
+  .right-0 {
+    right: 0px;
+  }
+  .right-2\.5 {
+    right: calc(var(--spacing) * 2.5);
+  }
+  .right-3 {
+    right: calc(var(--spacing) * 3);
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
+  .bottom-24 {
+    bottom: calc(var(--spacing) * 24);
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-2\.5 {
+    left: calc(var(--spacing) * 2.5);
+  }
+  .left-3 {
+    left: calc(var(--spacing) * 3);
+  }
+  .left-3\.5 {
+    left: calc(var(--spacing) * 3.5);
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-40 {
+    z-index: 40;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .col-span-full {
+    grid-column: 1 / -1;
+  }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: var(--spacing);
+  }
+  .mt-2 {
+    margin-top: calc(var(--spacing) * 2);
+  }
+  .mt-2\.5 {
+    margin-top: calc(var(--spacing) * 2.5);
+  }
+  .mt-3\.5 {
+    margin-top: calc(var(--spacing) * 3.5);
+  }
+  .mb-1 {
+    margin-bottom: var(--spacing);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .table {
+    display: table;
+  }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-8 {
+    height: calc(var(--spacing) * 8);
+  }
+  .h-9 {
+    height: calc(var(--spacing) * 9);
+  }
+  .h-11 {
+    height: calc(var(--spacing) * 11);
+  }
+  .h-12 {
+    height: calc(var(--spacing) * 12);
+  }
+  .h-14 {
+    height: calc(var(--spacing) * 14);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-40 {
+    height: calc(var(--spacing) * 40);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-48 {
+    max-height: calc(var(--spacing) * 48);
+  }
+  .max-h-64 {
+    max-height: calc(var(--spacing) * 64);
+  }
+  .max-h-72 {
+    max-height: calc(var(--spacing) * 72);
+  }
+  .min-h-\[38px\] {
+    min-height: 38px;
+  }
+  .min-h-\[40px\] {
+    min-height: 40px;
+  }
+  .min-h-\[42px\] {
+    min-height: 42px;
+  }
+  .min-h-\[44px\] {
+    min-height: 44px;
+  }
+  .min-h-\[48px\] {
+    min-height: 48px;
+  }
+  .min-h-\[52px\] {
+    min-height: 52px;
+  }
+  .min-h-\[220px\] {
+    min-height: 220px;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-6 {
+    width: calc(var(--spacing) * 6);
+  }
+  .w-8 {
+    width: calc(var(--spacing) * 8);
+  }
+  .w-9 {
+    width: calc(var(--spacing) * 9);
+  }
+  .w-11 {
+    width: calc(var(--spacing) * 11);
+  }
+  .w-12 {
+    width: calc(var(--spacing) * 12);
+  }
+  .w-14 {
+    width: calc(var(--spacing) * 14);
+  }
+  .w-16 {
+    width: calc(var(--spacing) * 16);
+  }
+  .w-\[calc\(100\%-1\.5rem\)\] {
+    width: calc(100% - 1.5rem);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .max-w-7xl {
+    max-width: var(--container-7xl);
+  }
+  .max-w-\[175px\] {
+    max-width: 175px;
+  }
+  .max-w-md {
+    max-width: var(--container-md);
+  }
+  .max-w-xs {
+    max-width: var(--container-xs);
+  }
+  .min-w-0 {
+    min-width: 0px;
+  }
+  .flex-shrink-0 {
+    flex-shrink: 0;
+  }
+  .flex-grow {
+    flex-grow: 1;
+  }
+  .border-collapse {
+    border-collapse: collapse;
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: var(--spacing);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  :where(.space-y-0\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 0.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-1\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-2\.5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-3 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-4 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.space-y-5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
+  :where(.divide-y > :not(:last-child)) {
+    --tw-divide-y-reverse: 0;
+    border-bottom-style: var(--tw-border-style);
+    border-top-style: var(--tw-border-style);
+    border-top-width: calc(1px * var(--tw-divide-y-reverse));
+    border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+  }
+  :where(.divide-slate-100 > :not(:last-child)) {
+    border-color: var(--color-slate-100);
+  }
+  :where(.divide-slate-200 > :not(:last-child)) {
+    border-color: var(--color-slate-200);
+  }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-3xl {
+    border-radius: var(--radius-3xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .rounded-r-lg {
+    border-top-right-radius: var(--radius-lg);
+    border-bottom-right-radius: var(--radius-lg);
+  }
+  .rounded-r-xl {
+    border-top-right-radius: var(--radius-xl);
+    border-bottom-right-radius: var(--radius-xl);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-2 {
+    border-style: var(--tw-border-style);
+    border-width: 2px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-b-4 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 4px;
+  }
+  .border-l-4 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 4px;
+  }
+  .border-amber-200 {
+    border-color: var(--color-amber-200);
+  }
+  .border-amber-300 {
+    border-color: var(--color-amber-300);
+  }
+  .border-amber-400 {
+    border-color: var(--color-amber-400);
+  }
+  .border-amber-500 {
+    border-color: var(--color-amber-500);
+  }
+  .border-amber-600 {
+    border-color: var(--color-amber-600);
+  }
+  .border-blue-200 {
+    border-color: var(--color-blue-200);
+  }
+  .border-blue-300 {
+    border-color: var(--color-blue-300);
+  }
+  .border-blue-600 {
+    border-color: var(--color-blue-600);
+  }
+  .border-emerald-200 {
+    border-color: var(--color-emerald-200);
+  }
+  .border-emerald-300 {
+    border-color: var(--color-emerald-300);
+  }
+  .border-emerald-500 {
+    border-color: var(--color-emerald-500);
+  }
+  .border-red-200 {
+    border-color: var(--color-red-200);
+  }
+  .border-red-300 {
+    border-color: var(--color-red-300);
+  }
+  .border-red-400 {
+    border-color: var(--color-red-400);
+  }
+  .border-red-500 {
+    border-color: var(--color-red-500);
+  }
+  .border-red-600 {
+    border-color: var(--color-red-600);
+  }
+  .border-slate-100 {
+    border-color: var(--color-slate-100);
+  }
+  .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+  .border-slate-300 {
+    border-color: var(--color-slate-300);
+  }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-amber-100 {
+    background-color: var(--color-amber-100);
+  }
+  .bg-amber-200 {
+    background-color: var(--color-amber-200);
+  }
+  .bg-amber-400 {
+    background-color: var(--color-amber-400);
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
+  }
+  .bg-black {
+    background-color: var(--color-black);
+  }
+  .bg-blue-50 {
+    background-color: var(--color-blue-50);
+  }
+  .bg-blue-100 {
+    background-color: var(--color-blue-100);
+  }
+  .bg-blue-600 {
+    background-color: var(--color-blue-600);
+  }
+  .bg-blue-700 {
+    background-color: var(--color-blue-700);
+  }
+  .bg-blue-800 {
+    background-color: var(--color-blue-800);
+  }
+  .bg-emerald-50 {
+    background-color: var(--color-emerald-50);
+  }
+  .bg-emerald-100 {
+    background-color: var(--color-emerald-100);
+  }
+  .bg-emerald-600 {
+    background-color: var(--color-emerald-600);
+  }
+  .bg-emerald-700 {
+    background-color: var(--color-emerald-700);
+  }
+  .bg-red-50 {
+    background-color: var(--color-red-50);
+  }
+  .bg-red-100 {
+    background-color: var(--color-red-100);
+  }
+  .bg-red-600 {
+    background-color: var(--color-red-600);
+  }
+  .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-slate-200 {
+    background-color: var(--color-slate-200);
+  }
+  .bg-slate-300 {
+    background-color: var(--color-slate-300);
+  }
+  .bg-slate-700 {
+    background-color: var(--color-slate-700);
+  }
+  .bg-slate-800 {
+    background-color: var(--color-slate-800);
+  }
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+  .bg-slate-900\/85 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 85%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 85%, transparent);
+    }
+  }
+  .bg-slate-950\/80 {
+    background-color: color-mix(in srgb, oklch(12.9% 0.042 264.695) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-950) 80%, transparent);
+    }
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .bg-white\/95 {
+    background-color: color-mix(in srgb, #fff 95%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-white) 95%, transparent);
+    }
+  }
+  .bg-gradient-to-br {
+    --tw-gradient-position: to bottom right in oklab;
+    background-image: linear-gradient(var(--tw-gradient-stops));
+  }
+  .from-slate-950 {
+    --tw-gradient-from: var(--color-slate-950);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .via-blue-950 {
+    --tw-gradient-via: var(--color-blue-950);
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
+  .to-slate-900 {
+    --tw-gradient-to: var(--color-slate-900);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .object-cover {
+    object-fit: cover;
+  }
+  .p-1 {
+    padding: var(--spacing);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2 {
+    padding: calc(var(--spacing) * 2);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3 {
+    padding: calc(var(--spacing) * 3);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-6 {
+    padding: calc(var(--spacing) * 6);
+  }
+  .p-8 {
+    padding: calc(var(--spacing) * 8);
+  }
+  .p-10 {
+    padding: calc(var(--spacing) * 10);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-5 {
+    padding-inline: calc(var(--spacing) * 5);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: var(--spacing);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3 {
+    padding-block: calc(var(--spacing) * 3);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-6 {
+    padding-block: calc(var(--spacing) * 6);
+  }
+  .py-10 {
+    padding-block: calc(var(--spacing) * 10);
+  }
+  .pt-1 {
+    padding-top: var(--spacing);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pr-4 {
+    padding-right: calc(var(--spacing) * 4);
+  }
+  .pb-1 {
+    padding-bottom: var(--spacing);
+  }
+  .pb-1\.5 {
+    padding-bottom: calc(var(--spacing) * 1.5);
+  }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
+  }
+  .pb-2\.5 {
+    padding-bottom: calc(var(--spacing) * 2.5);
+  }
+  .pb-3 {
+    padding-bottom: calc(var(--spacing) * 3);
+  }
+  .pb-4 {
+    padding-bottom: calc(var(--spacing) * 4);
+  }
+  .pl-10 {
+    padding-left: calc(var(--spacing) * 10);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .text-2xl {
+    font-size: var(--text-2xl);
+    line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xl {
+    font-size: var(--text-xl);
+    line-height: var(--tw-leading, var(--text-xl--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .leading-tight {
+    --tw-leading: var(--leading-tight);
+    line-height: var(--leading-tight);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-extrabold {
+    --tw-font-weight: var(--font-weight-extrabold);
+    font-weight: var(--font-weight-extrabold);
+  }
+  .font-normal {
+    --tw-font-weight: var(--font-weight-normal);
+    font-weight: var(--font-weight-normal);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .tracking-widest {
+    --tw-tracking: var(--tracking-widest);
+    letter-spacing: var(--tracking-widest);
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-amber-300 {
+    color: var(--color-amber-300);
+  }
+  .text-amber-400 {
+    color: var(--color-amber-400);
+  }
+  .text-amber-600 {
+    color: var(--color-amber-600);
+  }
+  .text-amber-700 {
+    color: var(--color-amber-700);
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-amber-900 {
+    color: var(--color-amber-900);
+  }
+  .text-amber-950 {
+    color: var(--color-amber-950);
+  }
+  .text-blue-600 {
+    color: var(--color-blue-600);
+  }
+  .text-blue-800 {
+    color: var(--color-blue-800);
+  }
+  .text-blue-900 {
+    color: var(--color-blue-900);
+  }
+  .text-blue-950 {
+    color: var(--color-blue-950);
+  }
+  .text-emerald-600 {
+    color: var(--color-emerald-600);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-emerald-800 {
+    color: var(--color-emerald-800);
+  }
+  .text-emerald-900 {
+    color: var(--color-emerald-900);
+  }
+  .text-emerald-950 {
+    color: var(--color-emerald-950);
+  }
+  .text-red-600 {
+    color: var(--color-red-600);
+  }
+  .text-red-700 {
+    color: var(--color-red-700);
+  }
+  .text-red-800 {
+    color: var(--color-red-800);
+  }
+  .text-red-900 {
+    color: var(--color-red-900);
+  }
+  .text-red-950 {
+    color: var(--color-red-950);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-slate-900 {
+    color: var(--color-slate-900);
+  }
+  .text-slate-950 {
+    color: var(--color-slate-950);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .accent-emerald-600 {
+    accent-color: var(--color-emerald-600);
+  }
+  .opacity-50 {
+    opacity: 50%;
+  }
+  .shadow {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-2xl {
+    --tw-shadow: 0 25px 50px -12px var(--tw-shadow-color, rgb(0 0 0 / 0.25));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-md {
+    --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-sm {
+    --tw-shadow: 0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-2 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-slate-900 {
+    --tw-ring-color: var(--color-slate-900);
+  }
+  .ring-offset-1 {
+    --tw-ring-offset-width: 1px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  }
+  .backdrop-blur {
+    --tw-backdrop-blur: blur(8px);
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-300 {
+    --tw-duration: 300ms;
+    transition-duration: 300ms;
+  }
+  @media (hover: hover) {
+    .hover\:border-amber-500:hover {
+      border-color: var(--color-amber-500);
+    }
+    .hover\:border-blue-500:hover {
+      border-color: var(--color-blue-500);
+    }
+    .hover\:bg-amber-50:hover {
+      background-color: var(--color-amber-50);
+    }
+    .hover\:bg-amber-200:hover {
+      background-color: var(--color-amber-200);
+    }
+    .hover\:bg-amber-600:hover {
+      background-color: var(--color-amber-600);
+    }
+    .hover\:bg-blue-50:hover {
+      background-color: var(--color-blue-50);
+    }
+    .hover\:bg-blue-100:hover {
+      background-color: var(--color-blue-100);
+    }
+    .hover\:bg-blue-200:hover {
+      background-color: var(--color-blue-200);
+    }
+    .hover\:bg-blue-800:hover {
+      background-color: var(--color-blue-800);
+    }
+    .hover\:bg-emerald-100:hover {
+      background-color: var(--color-emerald-100);
+    }
+    .hover\:bg-emerald-200:hover {
+      background-color: var(--color-emerald-200);
+    }
+    .hover\:bg-emerald-700:hover {
+      background-color: var(--color-emerald-700);
+    }
+    .hover\:bg-red-200:hover {
+      background-color: var(--color-red-200);
+    }
+    .hover\:bg-red-600:hover {
+      background-color: var(--color-red-600);
+    }
+    .hover\:bg-red-700:hover {
+      background-color: var(--color-red-700);
+    }
+    .hover\:bg-slate-50:hover {
+      background-color: var(--color-slate-50);
+    }
+    .hover\:bg-slate-200:hover {
+      background-color: var(--color-slate-200);
+    }
+    .hover\:bg-slate-300:hover {
+      background-color: var(--color-slate-300);
+    }
+    .hover\:bg-slate-800:hover {
+      background-color: var(--color-slate-800);
+    }
+    .hover\:bg-white:hover {
+      background-color: var(--color-white);
+    }
+    .hover\:text-blue-800:hover {
+      color: var(--color-blue-800);
+    }
+    .hover\:text-slate-900:hover {
+      color: var(--color-slate-900);
+    }
+  }
+  .focus\:border-blue-600:focus {
+    border-color: var(--color-blue-600);
+  }
+  .focus\:outline-none:focus {
+    --tw-outline-style: none;
+    outline-style: none;
+  }
+  .active\:scale-95:active {
+    --tw-scale-x: 95%;
+    --tw-scale-y: 95%;
+    --tw-scale-z: 95%;
+    scale: var(--tw-scale-x) var(--tw-scale-y);
+  }
+  .active\:scale-\[0\.98\]:active {
+    scale: 0.98;
+  }
+  .active\:scale-\[0\.99\]:active {
+    scale: 0.99;
+  }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:bg-slate-300:disabled {
+    background-color: var(--color-slate-300);
+  }
+  .disabled\:text-slate-500:disabled {
+    color: var(--color-slate-500);
+  }
+  @media (width >= 40rem) {
+    .sm\:right-5 {
+      right: calc(var(--spacing) * 5);
+    }
+    .sm\:block {
+      display: block;
+    }
+    .sm\:h-5 {
+      height: calc(var(--spacing) * 5);
+    }
+    .sm\:h-6 {
+      height: calc(var(--spacing) * 6);
+    }
+    .sm\:h-9 {
+      height: calc(var(--spacing) * 9);
+    }
+    .sm\:h-16 {
+      height: calc(var(--spacing) * 16);
+    }
+    .sm\:max-h-none {
+      max-height: none;
+    }
+    .sm\:w-5 {
+      width: calc(var(--spacing) * 5);
+    }
+    .sm\:w-6 {
+      width: calc(var(--spacing) * 6);
+    }
+    .sm\:w-9 {
+      width: calc(var(--spacing) * 9);
+    }
+    .sm\:w-16 {
+      width: calc(var(--spacing) * 16);
+    }
+    .sm\:w-auto {
+      width: auto;
+    }
+    .sm\:w-full {
+      width: 100%;
+    }
+    .sm\:max-w-xs {
+      max-width: var(--container-xs);
+    }
+    .sm\:grid-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sm\:flex-row {
+      flex-direction: row;
+    }
+    .sm\:items-center {
+      align-items: center;
+    }
+    .sm\:gap-2 {
+      gap: calc(var(--spacing) * 2);
+    }
+    .sm\:gap-2\.5 {
+      gap: calc(var(--spacing) * 2.5);
+    }
+    .sm\:gap-3 {
+      gap: calc(var(--spacing) * 3);
+    }
+    .sm\:gap-5 {
+      gap: calc(var(--spacing) * 5);
+    }
+    :where(.sm\:space-y-5 > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+    .sm\:p-5 {
+      padding: calc(var(--spacing) * 5);
+    }
+    .sm\:px-3 {
+      padding-inline: calc(var(--spacing) * 3);
+    }
+    .sm\:px-3\.5 {
+      padding-inline: calc(var(--spacing) * 3.5);
+    }
+    .sm\:px-5 {
+      padding-inline: calc(var(--spacing) * 5);
+    }
+    .sm\:py-3 {
+      padding-block: calc(var(--spacing) * 3);
+    }
+    .sm\:py-6 {
+      padding-block: calc(var(--spacing) * 6);
+    }
+    .sm\:py-14 {
+      padding-block: calc(var(--spacing) * 14);
+    }
+    .sm\:text-2xl {
+      font-size: var(--text-2xl);
+      line-height: var(--tw-leading, var(--text-2xl--line-height));
+    }
+    .sm\:text-base {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+    .sm\:text-lg {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+    .sm\:text-sm {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+    .sm\:text-xl {
+      font-size: var(--text-xl);
+      line-height: var(--tw-leading, var(--text-xl--line-height));
+    }
+  }
+  @media (width >= 48rem) {
+    .md\:w-96 {
+      width: calc(var(--spacing) * 96);
+    }
+    .md\:flex-row {
+      flex-direction: row;
+    }
+    .md\:items-center {
+      align-items: center;
+    }
+  }
+  @media (width >= 64rem) {
+    .lg\:static {
+      position: static;
+    }
+    .lg\:bottom-6 {
+      bottom: calc(var(--spacing) * 6);
+    }
+    .lg\:col-span-5 {
+      grid-column: span 5 / span 5;
+    }
+    .lg\:col-span-6 {
+      grid-column: span 6 / span 6;
+    }
+    .lg\:col-span-7 {
+      grid-column: span 7 / span 7;
+    }
+    .lg\:block {
+      display: block;
+    }
+    .lg\:hidden {
+      display: none;
+    }
+    .lg\:grid-cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .lg\:grid-cols-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+    .lg\:border-t {
+      border-top-style: var(--tw-border-style);
+      border-top-width: 1px;
+    }
+    .lg\:border-slate-300 {
+      border-color: var(--color-slate-300);
+    }
+    .lg\:bg-slate-200 {
+      background-color: var(--color-slate-200);
+    }
+    .lg\:py-3 {
+      padding-block: calc(var(--spacing) * 3);
+    }
+    .lg\:pb-8 {
+      padding-bottom: calc(var(--spacing) * 8);
+    }
+    .lg\:text-base {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+    .lg\:shadow-inner {
+      --tw-shadow: inset 0 2px 4px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-gradient-position {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0000;
+}
+@property --tw-gradient-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-via-stops {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-gradient-from-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --tw-gradient-via-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --tw-gradient-to-position {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-scale-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@property --tw-scale-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 1;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-gradient-position: initial;
+      --tw-gradient-from: #0000;
+      --tw-gradient-via: #0000;
+      --tw-gradient-to: #0000;
+      --tw-gradient-stops: initial;
+      --tw-gradient-via-stops: initial;
+      --tw-gradient-from-position: 0%;
+      --tw-gradient-via-position: 50%;
+      --tw-gradient-to-position: 100%;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+      --tw-scale-x: 1;
+      --tw-scale-y: 1;
+      --tw-scale-z: 1;
+    }
+  }
+}
+
+*,::after,::before{border-color:#e5e7eb}button:not(:disabled){cursor:pointer}
+
+    :root {
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      font-family: 'Sarabun', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+
+    /* ป้องกัน iOS Safari และ Chrome บนมือถือ/iPad ซูมหน้าจออัตโนมัติเมื่อแตะช่องกรอก */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    /* ปรับระยะเผื่อ Safe Area ของ iPhone / iPad */
+    .safe-top-pad {
+      padding-top: calc(0.625rem + var(--safe-top));
+    }
+
+    .safe-bottom-nav {
+      padding-bottom: calc(0.35rem + var(--safe-bottom));
+    }
+
+    .safe-main-pb {
+      padding-bottom: calc(5.75rem + var(--safe-bottom));
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+
+    .tab-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    }
+
+    .tab-inactive {
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+    }
+  </style>
+  <script src="config.js"></script>
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../icon.svg" />
+</head>
+<body class="min-h-screen flex flex-col">
+<div id="testBanner" style="background:#f97316;color:#fff;text-align:center;font:700 12px sans-serif;padding:4px 8px">โหมดทดสอบ (หลังบ้าน Cloudflare · 507 พาร์ต) — ข้อมูลแยกจากระบบจริง · <span id="verBadge"></span></div>
+
+  <!-- ===================================================================== -->
+  <!-- 0. LOGIN SCREEN (เข้าสู่ระบบด้วยรหัสพนักงาน S-XXX เท่านั้น)           -->
+  <!-- ===================================================================== -->
+  <div id="loginScreen" class="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex items-center justify-center p-4 safe-top-pad">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <!-- Login Header -->
+      <div class="bg-slate-900 text-white p-6 text-center space-y-2 border-b-4 border-amber-500">
+        <div class="w-16 h-16 bg-amber-500 text-slate-950 rounded-2xl flex items-center justify-center mx-auto shadow-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <div class="inline-block bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">
+          แผนก VSM3 • MINI STORE
+        </div>
+        <h1 class="text-2xl font-extrabold tracking-tight">ระบบเบิกจ่ายอะไหล่ 5ส</h1>
+        <p class="text-sm text-slate-300">กรุณากรอกรหัสพนักงานเพื่อเข้าสู่ระบบ</p>
+      </div>
+
+      <!-- Login Form (เฉพาะช่องรหัสพนักงานและปุ่มเข้าสู่ระบบ) -->
+      <div class="p-6 space-y-5">
+        <div>
+          <label for="loginEmpInput" class="block text-base font-bold text-slate-800 mb-2">
+            รหัสพนักงาน
+          </label>
+          <input
+            type="text"
+            id="loginEmpInput"
+            autocomplete="off"
+            autocapitalize="characters"
+            placeholder="S-001"
+            onkeydown="if(event.key === 'Enter') handleLogin()"
+            class="w-full text-center text-2xl font-extrabold uppercase tracking-widest py-3.5 px-4 border-2 border-slate-300 rounded-2xl focus:border-blue-600 focus:outline-none bg-slate-50"
+          />
+          <div id="loginErrorMsg" class="hidden mt-2.5 text-sm font-bold text-red-700 bg-red-50 border border-red-200 p-3 rounded-xl text-center">
+            ⚠️ ไม่พบรหัสพนักงานนี้ในระบบ กรุณาตรวจสอบรหัสพนักงานอีกครั้ง
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="handleLogin()"
+          class="w-full py-4 bg-blue-700 hover:bg-blue-800 active:scale-[0.99] text-white font-extrabold text-lg rounded-2xl shadow-lg transition flex items-center justify-center gap-2 min-h-[52px]"
+        >
+          <span>เข้าสู่ระบบ</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APP WRAPPER (แสดงเมื่อเข้าสู่ระบบสำเร็จ)                          -->
+  <!-- ===================================================================== -->
+  <div id="mainAppWrapper" class="hidden min-h-screen flex flex-col safe-main-pb lg:pb-8">
+
+    <!-- TOP HEADER BAR: ชื่อระบบ + มุมขวาบนมีชื่อแผนก VSM3, ชื่อผู้เข้าใช้ และปุ่มออกจากระบบ -->
+    <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 safe-top-pad flex items-center justify-between gap-2">
+        <!-- Left: System Title -->
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <div class="bg-amber-500 text-slate-950 p-2 rounded-xl font-extrabold shadow flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight truncate">
+              Mini Store
+            </h1>
+            <p class="text-[11px] text-slate-300 hidden sm:block truncate">
+              ระบบบริหารจัดการอะไหล่ &amp; มาตรฐาน 5ส
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Department VSM3 + Active User + Logout Button -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <div class="bg-slate-800 border border-slate-700 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-right max-w-[175px] sm:max-w-xs">
+            <div class="flex items-center justify-end gap-1.5">
+              <span class="bg-blue-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded tracking-wider">
+                แผนก VSM3
+              </span>
+              <span id="headerEmpIdBadge" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded">
+                S-001
+              </span>
+            </div>
+            <div id="headerUserName" class="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">
+              อาจารย์อนาวิล เพ็ชรบูรนิล
+            </div>
+            <div id="syncBadge" class="hidden"></div>
+          </div>
+
+          <button
+            type="button"
+            onclick="handleLogout()"
+            class="bg-red-600 hover:bg-red-700 active:scale-95 text-white px-3 py-2.5 rounded-xl font-bold text-xs sm:text-sm shadow flex items-center gap-1.5 transition min-h-[44px]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+            <span>ออกจากระบบ</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 TABS NAVIGATION BAR: แถบเมนูด้านล่างสำหรับมือถือ/iPad และด้านบนบนจอใหญ่ -->
+      <nav class="bg-white/95 backdrop-blur border-t border-slate-200 shadow-2xl fixed bottom-0 left-0 right-0 lg:static lg:bg-slate-200 lg:border-t lg:border-slate-300 lg:shadow-inner z-40 safe-bottom-nav">
+        <div class="max-w-7xl mx-auto grid grid-cols-4 gap-1.5 p-1.5">
+          <button id="tab-btn-1" onclick="switchTab(1)" class="tab-active py-2.5 lg:py-3 px-1.5 sm:px-3 rounded-xl font-bold text-xs sm:text-sm lg:text-base flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition min-h-[48px]">
+            <span class="bg-amber-400 text-slate-950 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">1</span>
+            <span class="truncate">เบิกของ</span>
+          </button>
+          <button id="tab-btn-2" onclick="switchTab(2)" class="tab-inactive py-2.5 lg:py-3 px-1.5 sm:px-3 rounded-xl font-bold text-xs sm:text-sm lg:text-base flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition min-h-[48px]">
+            <span class="bg-slate-300 text-slate-800 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">2</span>
+            <span class="truncate">คลังสินค้า</span>
+          </button>
+          <button id="tab-btn-3" onclick="switchTab(3)" class="tab-inactive py-2.5 lg:py-3 px-1.5 sm:px-3 rounded-xl font-bold text-xs sm:text-sm lg:text-base flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition min-h-[48px]">
+            <span class="bg-slate-300 text-slate-800 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">3</span>
+            <span class="truncate">ประวัติการเบิก</span>
+          </button>
+          <button id="tab-btn-4" onclick="switchTab(4)" class="tab-inactive py-2.5 lg:py-3 px-1.5 sm:px-3 rounded-xl font-bold text-xs sm:text-sm lg:text-base flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 transition min-h-[48px]">
+            <span class="bg-slate-300 text-slate-800 w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-xs font-extrabold flex-shrink-0">4</span>
+            <span class="truncate">คืนของ (5ส)</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- NOTIFICATION TOAST CONTAINER -->
+    <div id="toastContainer" class="fixed bottom-24 lg:bottom-6 right-3 sm:right-5 z-50 flex flex-col gap-2 max-w-md w-[calc(100%-1.5rem)] sm:w-full pointer-events-none"></div>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6">
+
+      <!-- ================================================================= -->
+      <!-- หน้าต่างที่ 1: เบิกของ (สแกน QR + ค้นหารหัส + Min-Max)            -->
+      <!-- ================================================================= -->
+      <section id="view-1" class="space-y-4 sm:space-y-5">
+        <!-- Admin Min-Stock Alert Banner -->
+        <div id="adminMinAlertBanner" class="hidden bg-amber-50 border-l-4 border-amber-600 text-amber-950 p-4 rounded-r-xl shadow-sm font-bold text-xs sm:text-base"></div>
+
+        <!-- Top Search & QR Scan Bar -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+            <!-- QR Camera & Image Scan Buttons -->
+            <div class="lg:col-span-5 space-y-1.5">
+              <label class="block text-xs sm:text-sm font-bold text-slate-700">สแกน QR Code หน้ากล่องอะไหล่</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="openQrScanner('issue')" class="bg-blue-700 hover:bg-blue-800 active:scale-[0.98] text-white font-bold text-sm py-3 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 transition min-h-[48px]">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                  <span>เปิดกล้องสแกน</span>
+                </button>
+                <label class="bg-slate-100 hover:bg-slate-200 active:scale-[0.98] text-slate-800 border-2 border-slate-300 font-bold text-sm py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition min-h-[48px]">
+                  <span>🖼️ ถ่ายรูป QR</span>
+                  <input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanQrFromFile(event, 'issue')" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Manual Part ID / Name Search Input -->
+            <div class="lg:col-span-7 relative">
+              <label for="issueSearchInput" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                พิมพ์รหัส Part หรือชื่ออะไหล่เพื่อค้นหา
+              </label>
+              <div class="relative flex items-center gap-2">
+                <div class="relative flex-grow">
+                  <input
+                    type="text"
+                    id="issueSearchInput"
+                    list="partDatalist"
+                    oninput="handleIssueSearch(this.value)"
+                    onfocus="handleIssueSearch(this.value)"
+                    placeholder="พิมพ์รหัส เช่น BRG-6204, BLT-M8 หรือชื่อ..."
+                    class="w-full font-semibold pl-10 pr-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none bg-slate-50 min-h-[48px]"
+                  />
+                  <datalist id="partDatalist"></datalist>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400 absolute left-3 top-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </div>
+                <button type="button" onclick="clearIssueSearch()" class="text-slate-700 hover:text-slate-900 bg-slate-200 hover:bg-slate-300 px-3.5 py-3 rounded-xl font-bold text-sm min-h-[48px] flex-shrink-0 transition">
+                  ล้าง
+                </button>
+              </div>
+              <div id="issueDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border-2 border-blue-600 rounded-xl shadow-2xl z-30 max-h-72 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+          </div>
+
+          <!-- Quick Demo Scan Chips -->
+          <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
+            <span class="text-xs font-bold text-slate-500 flex-shrink-0">เลือกด่วน:</span>
+            <button type="button" onclick="selectPartForIssue('BRG-6204-2RS')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
+              BRG-6204-2RS (ลูกปืน)
+            </button>
+            <button type="button" onclick="selectPartForIssue('BLT-M8X25-304')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
+              BLT-M8X25-304 (น็อต M8)
+            </button>
+            <button type="button" onclick="selectPartForIssue('FIT-PU08-02')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
+              FIT-PU08-02 (ข้อต่อลม)
+            </button>
+            <button type="button" onclick="selectPartForIssue('SEN-E3Z-D61')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
+              SEN-E3Z-D61 (เซนเซอร์)
+            </button>
+          </div>
+        </div>
+
+        <!-- Main 2-Column Checkout Panel -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          <!-- Left Column (7 cols): Part Details & Photo -->
+          <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 flex flex-col justify-between">
+            <div id="issuePartEmptyState" class="py-10 sm:py-14 text-center space-y-2.5">
+              <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 sm:h-9 sm:w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+                </svg>
+              </div>
+              <h3 class="text-base sm:text-xl font-bold text-slate-700">สแกน QR Code หรือพิมพ์รหัสอะไหล่</h3>
+              <p class="text-slate-500 text-xs sm:text-sm">รูปถ่ายชิ้นงาน พิกัดตู้ และจำนวนคงเหลือจะแสดงที่นี่ทันที</p>
+            </div>
+
+            <div id="issuePartDetailCard" class="hidden space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <span id="issueCategoryBadge" class="bg-blue-100 text-blue-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm">
+                  หมวดหมู่
+                </span>
+                <span id="issueStockStatusBadge" class="font-bold px-3 py-1 rounded-lg text-xs sm:text-sm">
+                  สถานะสต็อก
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div class="bg-slate-100 border-2 border-slate-300 rounded-xl overflow-hidden aspect-square max-h-64 sm:max-h-none mx-auto w-full flex items-center justify-center">
+                  <img id="issuePartImg" src="" alt="รูปอะไหล่" class="w-full h-full object-cover" />
+                </div>
+
+                <div class="space-y-3">
+                  <div>
+                    <span class="text-xs font-bold text-slate-500 uppercase">รหัสอะไหล่ (Part ID)</span>
+                    <div id="issuePartIdText" class="text-xl sm:text-2xl font-extrabold text-blue-900 tracking-wide">BRG-6204-2RS</div>
+                  </div>
+
+                  <div>
+                    <span class="text-xs font-bold text-slate-500 uppercase">ชื่ออะไหล่ / สเปก</span>
+                    <div id="issuePartNameText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ตลับลูกปืนฝายาง 6204-2RS</div>
+                  </div>
+
+                  <div class="bg-slate-900 text-white p-3 rounded-xl">
+                    <span class="text-xs text-amber-300 font-bold block">📍 พิกัดจัดเก็บ (5S Location)</span>
+                    <span id="issuePartLocText" class="text-sm sm:text-base font-extrabold">ตู้ A1 - ชั้น 2 - กล่อง 04</span>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <div class="bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl text-center">
+                      <span class="text-xs font-bold text-emerald-800 block">คงเหลือในตู้</span>
+                      <span id="issuePartStockText" class="text-xl sm:text-2xl font-extrabold text-emerald-700">14</span>
+                      <span id="issuePartUnitText" class="text-xs font-bold text-emerald-700">ชิ้น</span>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl text-center">
+                      <span class="text-xs font-bold text-amber-800 block">เบิกสูงสุด/ครั้ง (Max)</span>
+                      <span id="issuePartMaxText" class="text-xl sm:text-2xl font-extrabold text-amber-700">4</span>
+                      <span id="issuePartMaxUnitText" class="text-xs font-bold text-amber-700">ชิ้น</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column (5 cols): Withdrawal Form -->
+          <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 border-b border-slate-200 pb-2.5">
+              ข้อมูลการเบิกอะไหล่
+            </h3>
+
+            <!-- Auto-filled User Info -->
+            <div>
+              <label class="block text-xs font-bold text-slate-500 mb-1">ผู้เบิก • รหัสพนักงาน • แผนก</label>
+              <input type="text" id="issueAutoUserField" readonly class="w-full py-2.5 px-3 rounded-xl border border-slate-300 bg-slate-100 font-bold text-slate-800 min-h-[44px]" />
+            </div>
+
+            <!-- Quantity Controls -->
+            <div>
+              <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                จำนวนที่ต้องการเบิก <span class="text-xs font-normal text-slate-500">(ควบคุม Min-Max)</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="adjustIssueQty(-1)" class="w-12 h-12 bg-slate-200 hover:bg-slate-300 active:scale-95 rounded-xl text-2xl font-extrabold text-slate-800 flex-shrink-0 transition">
+                  -
+                </button>
+                <input type="number" id="issueQtyInput" value="1" min="1" oninput="validateIssueQty()" class="w-full h-12 text-center text-2xl font-extrabold border-2 border-blue-600 rounded-xl bg-blue-50 text-blue-950 focus:outline-none" />
+                <button type="button" onclick="adjustIssueQty(1)" class="w-12 h-12 bg-slate-200 hover:bg-slate-300 active:scale-95 rounded-xl text-2xl font-extrabold text-slate-800 flex-shrink-0 transition">
+                  +
+                </button>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2 mt-2">
+                <button type="button" onclick="setIssueQty(1)" class="py-2 bg-slate-100 hover:bg-slate-200 rounded-lg font-bold text-slate-700 border border-slate-300 text-xs min-h-[38px]">
+                  ตั้งเป็น 1
+                </button>
+                <button type="button" onclick="adjustIssueQty(1)" class="py-2 bg-blue-50 hover:bg-blue-100 rounded-lg font-bold text-blue-800 border border-blue-200 text-xs min-h-[38px]">
+                  +1
+                </button>
+                <button type="button" onclick="adjustIssueQty(5)" class="py-2 bg-blue-50 hover:bg-blue-100 rounded-lg font-bold text-blue-800 border border-blue-200 text-xs min-h-[38px]">
+                  +5
+                </button>
+                <button type="button" onclick="adjustIssueQty(10)" class="py-2 bg-blue-50 hover:bg-blue-100 rounded-lg font-bold text-blue-800 border border-blue-200 text-xs min-h-[38px]">
+                  +10
+                </button>
+              </div>
+
+              <div id="issueQtyErrorBox" class="hidden mt-2.5 bg-red-50 border-l-4 border-red-600 text-red-800 p-2.5 rounded-r-lg text-xs sm:text-sm font-bold"></div>
+            </div>
+
+            <!-- Machine Selection -->
+            <div>
+              <label for="issueMachineSelect" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                นำไปใช้กับเครื่องจักรใด *
+              </label>
+              <select id="issueMachineSelect" class="w-full p-3 font-semibold border-2 border-slate-300 rounded-xl bg-white focus:border-blue-600 focus:outline-none min-h-[48px]">
+                <option value="MC-VSM3-01 (เครื่องกลึง CNC-01)">MC-VSM3-01 (เครื่องกลึง CNC-01)</option>
+                <option value="MC-VSM3-02 (เครื่องกัด Milling-02)">MC-VSM3-02 (เครื่องกัด Milling-02)</option>
+                <option value="MC-VSM3-03 (เครื่องปั๊ม Press-03)">MC-VSM3-03 (เครื่องปั๊ม Press-03)</option>
+                <option value="MC-VSM3-04 (สายพานลำเลียง Line-A)">MC-VSM3-04 (สายพานลำเลียง Line-A)</option>
+                <option value="MC-VSM3-05 (เครื่องแพ็คอัตโนมัติ)">MC-VSM3-05 (เครื่องแพ็คอัตโนมัติ)</option>
+                <option value="งานซ่อมบำรุงทั่วไป (General PM)">งานซ่อมบำรุงทั่วไป (General PM)</option>
+              </select>
+            </div>
+
+            <!-- Purpose Selection -->
+            <div>
+              <label for="issuePurposeSelect" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                จุดประสงค์การเบิก *
+              </label>
+              <select id="issuePurposeSelect" class="w-full p-3 font-semibold border-2 border-slate-300 rounded-xl bg-white focus:border-blue-600 focus:outline-none min-h-[48px]">
+                <option value="ซ่อมด่วนเครื่องจักรขัดข้อง (Breakdown)">ซ่อมด่วนเครื่องจักรขัดข้อง (Breakdown)</option>
+                <option value="บำรุงรักษาตามรอบ (Preventive Maintenance)">บำรุงรักษาตามรอบ (Preventive Maintenance)</option>
+                <option value="เปลี่ยนอะไหล่สึกหรอตามสภาพ">เปลี่ยนอะไหล่สึกหรอตามสภาพ</option>
+                <option value="ปรับปรุงเครื่องจักร / Kaizen">ปรับปรุงเครื่องจักร / Kaizen</option>
+              </select>
+            </div>
+
+            <!-- Confirm Issue Button -->
+            <button type="button" id="confirmIssueBtn" onclick="submitIssueOrder()" disabled class="w-full py-3.5 px-5 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-extrabold text-base sm:text-lg rounded-xl shadow-lg transition flex items-center justify-center gap-2 min-h-[52px] cursor-pointer disabled:cursor-not-allowed">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>ยืนยันการเบิกอะไหล่</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- หน้าต่างที่ 2: คลังสินค้า (แยกหมวดหมู่ + ค้นหา + ปุ่มกล้องสแกน)    -->
+      <!-- ================================================================= -->
+      <section id="view-2" class="hidden space-y-4 sm:space-y-5">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3)</h2>
+                <p class="text-xs sm:text-sm text-slate-500">ยอดคงเหลือ Real-time พร้อมเกณฑ์ Min-Max</p>
+              </div>
+              <button type="button" onclick="exportInventoryCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 min-h-[42px] transition">
+                <span>📊 ส่งออก Excel</span>
+              </button>
+            </div>
+
+            <!-- Search Input + Small Camera QR Icon Button -->
+            <div class="flex items-center gap-2 w-full md:w-96">
+              <div class="relative flex-grow">
+                <input type="text" id="invSearchInput" oninput="renderInventory()" placeholder="ค้นหารหัสหรือชื่อพาร์ต..." class="w-full pl-10 pr-4 py-3 font-semibold border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:outline-none min-h-[48px]" />
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <button type="button" onclick="openQrScanner('inventory')" title="สแกน QR Code เพื่อค้นหาในคลัง" class="bg-blue-700 hover:bg-blue-800 active:scale-95 text-white w-12 h-12 rounded-xl shadow flex items-center justify-center flex-shrink-0 transition" aria-label="สแกน QR Code">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-amber-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Buttons -->
+          <div class="flex gap-2 overflow-x-auto pb-1.5 pt-2 border-t border-slate-100" id="invCategoryBar">
+            <button type="button" onclick="setInvCategory('ทั้งหมด')" data-cat="ทั้งหมด" class="inv-cat-btn bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
+              ทั้งหมด
+            </button>
+            <button type="button" onclick="setInvCategory('ชิ้นส่วนเครื่องจักร')" data-cat="ชิ้นส่วนเครื่องจักร" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
+              ชิ้นส่วนเครื่องจักร
+            </button>
+            <button type="button" onclick="setInvCategory('วัสดุสิ้นเปลือง')" data-cat="วัสดุสิ้นเปลือง" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
+              วัสดุสิ้นเปลือง
+            </button>
+            <button type="button" onclick="setInvCategory('อุปกรณ์ไฟฟ้า')" data-cat="อุปกรณ์ไฟฟ้า" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
+              อุปกรณ์ไฟฟ้า
+            </button>
+            <button type="button" onclick="setInvCategory('เครื่องมือช่าง')" data-cat="เครื่องมือช่าง" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
+              เครื่องมือช่าง
+            </button>
+            <button type="button" onclick="setInvCategory('อื่นๆ')" data-cat="อื่นๆ" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
+              อื่นๆ
+            </button>
+          </div>
+        </div>
+
+        <!-- Inventory Cards Grid -->
+        <div id="inventoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- หน้าต่างที่ 3: ประวัติการเบิกของ (ตัวเอง/ทุกคน + 4 สถานะ)          -->
+      <!-- ================================================================= -->
+      <section id="view-3" class="hidden space-y-4 sm:space-y-5">
+        <div class="flex justify-end"><button type="button" onclick="exportHistoryCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-4 py-2.5 rounded-xl min-h-[44px]">⬇️ ส่งออกประวัติ (CSV)</button></div>
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">ประวัติการเบิกอะไหล่</h2>
+              <p class="text-xs sm:text-sm text-slate-500">เลือกดูรายการของตัวเองหรือของทุกคนในแผนก VSM3</p>
+            </div>
+
+            <!-- User Scope Toggle: การเบิกของตัวเอง vs ของทุกคน -->
+            <div class="grid grid-cols-2 bg-slate-200 p-1 rounded-xl w-full sm:w-auto">
+              <button type="button" id="histUserSelfBtn" onclick="setHistoryUserFilter('self')" class="px-3.5 py-2 rounded-lg font-bold text-xs sm:text-sm bg-blue-800 text-white shadow min-h-[40px] transition">
+                การเบิกของตัวเอง
+              </button>
+              <button type="button" id="histUserAllBtn" onclick="setHistoryUserFilter('all')" class="px-3.5 py-2 rounded-lg font-bold text-xs sm:text-sm text-slate-700 hover:text-slate-900 min-h-[40px] transition">
+                ของทุกคน
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Status Filter Buttons -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1.5 pt-3 border-t border-slate-100">
+            <span class="text-xs sm:text-sm font-bold text-slate-600 flex-shrink-0">สถานะ:</span>
+            <button type="button" onclick="setHistoryStatusFilter('ทั้งหมด')" data-status="ทั้งหมด" class="hist-status-btn bg-slate-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition ring-2 ring-offset-1 ring-slate-900">
+              ทั้งหมด
+            </button>
+            <button type="button" onclick="setHistoryStatusFilter('รอตรวจสอบ')" data-status="รอตรวจสอบ" class="hist-status-btn bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
+              ⏳ รอตรวจสอบ
+            </button>
+            <button type="button" onclick="setHistoryStatusFilter('อนุมัติ-รอจ่ายของ')" data-status="อนุมัติ-รอจ่ายของ" class="hist-status-btn bg-blue-100 text-blue-900 hover:bg-blue-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
+              📦 อนุมัติ-รอจ่ายของ
+            </button>
+            <button type="button" onclick="setHistoryStatusFilter('จ่ายของแล้ว')" data-status="จ่ายของแล้ว" class="hist-status-btn bg-emerald-100 text-emerald-900 hover:bg-emerald-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
+              ✅ จ่ายของแล้ว
+            </button>
+            <button type="button" onclick="setHistoryStatusFilter('ไม่อนุมัติ')" data-status="ไม่อนุมัติ" class="hist-status-btn bg-red-100 text-red-900 hover:bg-red-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
+              ❌ ไม่อนุมัติ
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile/iPad Cards + Desktop Table -->
+        <div id="historyMobileCards" class="space-y-3 lg:hidden"></div>
+
+        <div class="hidden lg:block bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white text-sm">
+                  <th class="py-3 px-4 font-bold">วัน-เวลา</th>
+                  <th class="py-3 px-4 font-bold">ผู้เบิก (รหัส / แผนก)</th>
+                  <th class="py-3 px-4 font-bold">รหัส / ชื่ออะไหล่</th>
+                  <th class="py-3 px-4 font-bold text-center">จำนวน</th>
+                  <th class="py-3 px-4 font-bold">เครื่องจักร / จุดประสงค์</th>
+                  <th class="py-3 px-4 font-bold text-center">สถานะ</th>
+                  <th class="py-3 px-4 font-bold text-center">เปลี่ยนสถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- หน้าต่างที่ 4: ระบบคืนของแบบมี 5ส (5S Part Return System)          -->
+      <!-- ================================================================= -->
+      <section id="view-4" class="hidden space-y-4 sm:space-y-5">
+        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="bg-amber-500 text-slate-950 font-extrabold px-3 py-1.5 rounded-xl text-base flex-shrink-0">
+              5ส
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">ระบบคืนอะไหล่ตามมาตรฐาน 5ส</h2>
+              <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+                ป้องกันการวางอะไหล่ผิดช่องและป้องกันของชำรุดปะปนในตู้ กรุณาตรวจสอบสภาพและทำตามจุดวางคืนที่ระบบกำหนด
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="openQrScanner('return')" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold px-4 py-3 rounded-xl shadow flex items-center justify-center gap-2 flex-shrink-0 text-sm min-h-[48px]">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+            </svg>
+            <span>สแกน QR ของที่จะคืน</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+          <!-- Left (6 cols): Select Part & Condition -->
+          <div class="lg:col-span-6 bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 border-b border-slate-200 pb-2">
+              ขั้นตอนที่ 1: เลือกรายการและสภาพอะไหล่ที่คืน
+            </h3>
+
+            <div>
+              <span class="text-xs font-bold text-blue-800 block mb-1.5">รายการที่คุณเพิ่งเบิกไป (แตะเพื่อคืนด่วน):</span>
+              <div id="recentUserIssuesForReturn" class="space-y-2 max-h-48 overflow-y-auto"></div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200">
+              <label for="returnPartSelect" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
+                หรือเลือกจากรายการอะไหล่ทั้งหมด:
+              </label>
+              <select id="returnPartSelect" onchange="selectPartForReturn(this.value)" class="w-full p-3 font-semibold border-2 border-slate-300 rounded-xl bg-slate-50 focus:border-blue-600 focus:outline-none min-h-[48px]">
+                <option value="">-- เลือกอะไหล่ที่ต้องการคืน --</option>
+              </select>
+            </div>
+
+            <!-- Selected Return Part Info + Condition -->
+            <div id="returnSelectedPartBox" class="hidden bg-slate-50 border-2 border-slate-300 rounded-xl p-4 space-y-3">
+              <div class="flex items-center gap-3">
+                <img id="returnPartImg" src="" alt="รูปพาร์ต" class="w-16 h-16 rounded-lg object-cover border border-slate-300 bg-white flex-shrink-0" />
+                <div class="min-w-0">
+                  <div id="returnPartId" class="text-xs font-extrabold text-blue-800">PART-ID</div>
+                  <div id="returnPartName" class="text-sm sm:text-base font-bold text-slate-900 truncate">ชื่ออะไหล่</div>
+                  <div id="returnPartLoc" class="text-xs font-bold text-slate-600 mt-0.5">พิกัดเดิม: ตู้ A1</div>
+                </div>
+              </div>
+
+              <div>
+                <label for="returnConditionSelect" class="block text-xs font-bold text-slate-700 mb-1">
+                  ระบุสภาพชิ้นส่วนที่นำมาคืน:
+                </label>
+                <select id="returnConditionSelect" onchange="updateReturn5SGuidance()" class="w-full p-3 font-bold border-2 border-slate-300 rounded-xl bg-white min-h-[48px]">
+                  <option value="sealed">1. ยังไม่แกะซีล / สภาพสมบูรณ์ 100%</option>
+                  <option value="opened">2. แกะซองแล้ว / ยังไม่ได้ใช้งาน (ชิ้นส่วนย่อย)</option>
+                  <option value="damaged">3. ชำรุด / ซากอะไหล่เก่า (Scrap)</option>
+                </select>
+              </div>
+
+              <!-- Dynamic 5S Poka-Yoke Instruction Banner -->
+              <div id="return5sInstruction" class="p-3.5 rounded-xl font-bold text-xs sm:text-sm"></div>
+            </div>
+          </div>
+
+          <!-- Right (6 cols): 5S Checklist & Submit -->
+          <div class="lg:col-span-6 bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-800 border-b border-slate-200 pb-2">
+              ขั้นตอนที่ 2: ตรวจเช็กมาตรฐาน 5ส ก่อนส่งคืน
+            </h3>
+
+            <div>
+              <label class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">จำนวนที่นำมาคืน:</label>
+              <div class="flex items-center gap-2 max-w-xs">
+                <button type="button" onclick="adjustReturnQty(-1)" class="w-12 h-12 bg-slate-200 hover:bg-slate-300 rounded-xl text-xl font-extrabold flex-shrink-0">-</button>
+                <input type="number" id="returnQtyInput" value="1" min="1" class="w-full h-12 text-center text-xl font-extrabold border-2 border-slate-300 rounded-xl" />
+                <button type="button" onclick="adjustReturnQty(1)" class="w-12 h-12 bg-slate-200 hover:bg-slate-300 rounded-xl text-xl font-extrabold flex-shrink-0">+</button>
+              </div>
+            </div>
+
+            <!-- Mandatory 5S Checkboxes -->
+            <div class="space-y-2.5 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800">กรุณาติ๊กยืนยันตามหลัก 5ส ให้ครบทั้ง 3 ข้อ:</p>
+
+              <label class="flex items-start gap-3 cursor-pointer p-2.5 rounded-xl hover:bg-white transition min-h-[48px]">
+                <input type="checkbox" id="chk5s1" onchange="validateReturnForm()" class="w-6 h-6 mt-0.5 accent-emerald-600 rounded flex-shrink-0" />
+                <span class="text-xs sm:text-sm font-semibold text-slate-800">
+                  <strong class="text-blue-800">1. สะสาง &amp; สะอาด (Seiri &amp; Seiso):</strong> เช็ดทำความสะอาดคราบน้ำมัน จาระบี และฝุ่นผงออกจากชิ้นงานเรียบร้อยแล้ว
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 cursor-pointer p-2.5 rounded-xl hover:bg-white transition min-h-[48px]">
+                <input type="checkbox" id="chk5s2" onchange="validateReturnForm()" class="w-6 h-6 mt-0.5 accent-emerald-600 rounded flex-shrink-0" />
+                <span class="text-xs sm:text-sm font-semibold text-slate-800">
+                  <strong class="text-emerald-700">2. สะดวก (Seiton):</strong> ตรวจสอบรหัสและขนาดตรงกับป้าย ไม่นำน็อตหรืออะไหล่คนละเบอร์มาวางปนกัน
+                </span>
+              </label>
+
+              <label class="flex items-start gap-3 cursor-pointer p-2.5 rounded-xl hover:bg-white transition min-h-[48px]">
+                <input type="checkbox" id="chk5s3" onchange="validateReturnForm()" class="w-6 h-6 mt-0.5 accent-emerald-600 rounded flex-shrink-0" />
+                <span class="text-xs sm:text-sm font-semibold text-slate-800">
+                  <strong class="text-amber-700">3. สุขลักษณะ &amp; สร้างนิสัย (Seiketsu &amp; Shitsuke):</strong> นำวางในจุดที่ระบบกำหนด (กล่องพักคืนสีเหลือง / ช่องเดิม / ถังซาก)
+                </span>
+              </label>
+            </div>
+
+            <button type="button" id="confirmReturnBtn" onclick="submitReturnOrder()" disabled class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 disabled:bg-slate-300 disabled:text-slate-500 text-slate-950 font-extrabold text-base sm:text-lg rounded-xl shadow-lg transition min-h-[52px] cursor-pointer disabled:cursor-not-allowed">
+              ยืนยันการคืนอะไหล่ (5ส)
+            </button>
+          </div>
+        </div>
+
+        <!-- Return Log Table -->
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5">
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-800 mb-3">ประวัติการคืนของตามระบบ 5ส</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-800 text-xs sm:text-sm">
+                  <th class="py-2.5 px-3 font-bold">เวลาคืน</th>
+                  <th class="py-2.5 px-3 font-bold">ผู้คืน (รหัส)</th>
+                  <th class="py-2.5 px-3 font-bold">รหัส / ชื่ออะไหล่</th>
+                  <th class="py-2.5 px-3 font-bold text-center">จำนวน</th>
+                  <th class="py-2.5 px-3 font-bold">จุดนำส่งคืน 5ส</th>
+                  <th class="py-2.5 px-3 font-bold text-center">ผลต่อสต็อก</th>
+                </tr>
+              </thead>
+              <tbody id="returnLogTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- QR CODE CAMERA SCANNER MODAL                                          -->
+  <!-- ===================================================================== -->
+  <div id="qrModal" class="hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-slate-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between">
+        <h3 class="text-sm sm:text-lg font-extrabold">📷 สแกน QR Code หน้ากล่องพาร์ต</h3>
+        <button type="button" onclick="closeQrScanner()" class="bg-slate-700 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-sm min-h-[38px]">
+          ปิด
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3">
+        <div id="qrReaderBox" class="w-full rounded-xl overflow-hidden bg-black min-h-[220px]"></div>
+        <p id="qrScannerStatus" class="text-center text-xs sm:text-sm font-semibold text-slate-600">
+          นำกล้องหลังส่องไปที่ QR Code บนป้ายหน้ากล่องอะไหล่
+        </p>
+
+        <!-- Image file fallback inside modal for iOS Safari local files -->
+        <div class="border-t border-slate-200 pt-3 space-y-2">
+          <label class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer min-h-[44px]">
+            <span>🖼️ ถ่ายรูปหรือเลือกรูป QR Code จากเครื่อง</span>
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanQrFromModalFile(event)" />
+          </label>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="simulateQrResult('BRG-6204-2RS')" class="bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2.5 px-2 rounded-lg text-xs border border-blue-200 min-h-[40px]">
+              จำลองสแกน BRG-6204-2RS
+            </button>
+            <button type="button" onclick="simulateQrResult('FIT-PU08-02')" class="bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2.5 px-2 rounded-lg text-xs border border-blue-200 min-h-[40px]">
+              จำลองสแกน FIT-PU08-02
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC                                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. EMPLOYEE DATABASE (รหัสพนักงาน S-XXX แผนก VSM3 จำนวน 10 คน)
+    // -----------------------------------------------------------------------
+    const EMPLOYEES = {}; // รายชื่อพนักงานอยู่ใน Google Sheets (แท็บ employees) ไม่ฝังในหน้าเว็บ
+
+    // -----------------------------------------------------------------------
+    // 2. SPARE PARTS & TRANSACTION DATA
+    // -----------------------------------------------------------------------
+    const DEFAULT_PARTS = [
+      {
+        id: "BRG-6204-2RS",
+        name: "ตลับลูกปืนฝายาง 6204-2RS (20x47x14mm)",
+        category: "ชิ้นส่วนเครื่องจักร",
+        location: "ตู้ A1 - ชั้น 2 - กล่อง 04",
+        stock: 14,
+        min: 5,
+        max: 4,
+        unit: "ตลับ",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%231e293b%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3EBearing%206204-2RS%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: "BLT-M8X25-304",
+        name: "น็อตหกเหลี่ยมสแตนเลส M8x25 (เกลียวมิล)",
+        category: "วัสดุสิ้นเปลือง",
+        location: "ตู้ B1 - ชั้น 1 - กล่อง 02",
+        stock: 45,
+        min: 20,
+        max: 15,
+        unit: "ตัว",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23334155%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3EHex%20Bolt%20M8x25%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: "FIT-PU08-02",
+        name: "ข้อต่อลมตรง 8mm เกลียว 1/4 นิ้ว (PC8-02)",
+        category: "ชิ้นส่วนเครื่องจักร",
+        location: "ตู้ A2 - ชั้น 3 - กล่อง 08",
+        stock: 6,
+        min: 5,
+        max: 4,
+        unit: "ตัว",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%230f172a%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%2338bdf8%27%20text-anchor%3D%27middle%27%3EAir%20Fitting%208mm%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: "SEN-E3Z-D61",
+        name: "โฟโต้เซนเซอร์ตรวจจับวัตถุ E3Z-D61 (NPN)",
+        category: "อุปกรณ์ไฟฟ้า",
+        location: "ตู้ C1 - ชั้น 1 - กล่อง 01",
+        stock: 4,
+        min: 2,
+        max: 2,
+        unit: "ตัว",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%231e3a8a%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%23fde047%27%20text-anchor%3D%27middle%27%3EPhoto%20Sensor%20E3Z%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: "RLY-MY2N-24V",
+        name: "รีเลย์ควบคุม 24VDC 8 ขา พร้อมฐาน (MY2N)",
+        category: "อุปกรณ์ไฟฟ้า",
+        location: "ตู้ C1 - ชั้น 2 - กล่อง 03",
+        stock: 2,
+        min: 3,
+        max: 2,
+        unit: "ชุด",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%23172554%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%2393c5fd%27%20text-anchor%3D%27middle%27%3ERelay%2024VDC%20MY2N%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: "WRN-HEX-SET",
+        name: "ชุดประแจหกเหลี่ยมหัวบอล 1.5-10mm",
+        category: "เครื่องมือช่าง",
+        location: "ตู้ D1 - ชั้น 1 - ช่อง 01",
+        stock: 3,
+        min: 2,
+        max: 1,
+        unit: "ชุด",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%233f3f46%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%23fbbf24%27%20text-anchor%3D%27middle%27%3EHex%20Key%20Set%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: "TAP-PTFE-12",
+        name: "เทปพันเกลียวท่อลมความหนาแน่นสูง 12mm",
+        category: "วัสดุสิ้นเปลือง",
+        location: "ตู้ B2 - ชั้น 2 - กล่อง 06",
+        stock: 18,
+        min: 8,
+        max: 5,
+        unit: "ม้วน",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%230369a1%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EPTFE%20Thread%20Tape%3C/text%3E%3C/svg%3E"
+      },
+      {
+        id: "ZIP-TIE-200",
+        name: "สายรัดเคเบิ้ลไทร์สีดำ 8 นิ้ว (แพ็ค 100 เส้น)",
+        category: "อื่นๆ",
+        location: "ตู้ D2 - ชั้น 3 - กล่อง 04",
+        stock: 0,
+        min: 3,
+        max: 2,
+        unit: "แพ็ค",
+        img: "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27400%27%20height%3D%27400%27%20fill%3D%27%2327272a%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27205%27%20font-size%3D%2728%27%20font-family%3D%27sans-serif%27%20font-weight%3D%27bold%27%20fill%3D%27%23e4e4e7%27%20text-anchor%3D%27middle%27%3ECable%20Tie%208%20inch%3C/text%3E%3C/svg%3E"
+      }
+    ];
+
+    const DEFAULT_HISTORY = [
+      {
+        id: "REQ-2026-001",
+        timestamp: "30/11/2026 09:15",
+        empId: "S-001",
+        userName: "อาจารย์อนาวิล เพ็ชรบูรนิล",
+        dept: "VSM3",
+        partId: "BRG-6204-2RS",
+        partName: "ตลับลูกปืนฝายาง 6204-2RS",
+        qty: 2,
+        unit: "ตลับ",
+        machine: "MC-VSM3-01 (เครื่องกลึง CNC-01)",
+        purpose: "ซ่อมด่วนเครื่องจักรขัดข้อง (Breakdown)",
+        status: "จ่ายของแล้ว"
+      },
+      {
+        id: "REQ-2026-002",
+        timestamp: "30/11/2026 10:40",
+        empId: "S-002",
+        userName: "นายพรประสิทธิ์ สีหไตร",
+        dept: "VSM3",
+        partId: "SEN-E3Z-D61",
+        partName: "โฟโต้เซนเซอร์ตรวจจับวัตถุ E3Z-D61",
+        qty: 1,
+        unit: "ตัว",
+        machine: "MC-VSM3-04 (สายพานลำเลียง Line-A)",
+        purpose: "เปลี่ยนอะไหล่สึกหรอตามสภาพ",
+        status: "อนุมัติ-รอจ่ายของ"
+      },
+      {
+        id: "REQ-2026-003",
+        timestamp: "30/11/2026 13:20",
+        empId: "S-003",
+        userName: "นางสาวเบญญาภา ละวะใจ",
+        dept: "VSM3",
+        partId: "BLT-M8X25-304",
+        partName: "น็อตหกเหลี่ยมสแตนเลส M8x25",
+        qty: 10,
+        unit: "ตัว",
+        machine: "MC-VSM3-02 (เครื่องกัด Milling-02)",
+        purpose: "บำรุงรักษาตามรอบ (Preventive Maintenance)",
+        status: "รอตรวจสอบ"
+      },
+      {
+        id: "REQ-2026-004",
+        timestamp: "29/11/2026 16:05",
+        empId: "S-002",
+        userName: "นายพรประสิทธิ์ สีหไตร",
+        dept: "VSM3",
+        partId: "WRN-HEX-SET",
+        partName: "ชุดประแจหกเหลี่ยมหัวบอล 1.5-10mm",
+        qty: 2,
+        unit: "ชุด",
+        machine: "งานซ่อมบำรุงทั่วไป (General PM)",
+        purpose: "ปรับปรุงเครื่องจักร / Kaizen",
+        status: "ไม่อนุมัติ"
+      }
+    ];
+
+    const DEFAULT_RETURNS = [
+      {
+        id: "RET-2026-001",
+        timestamp: "30/11/2026 11:05",
+        empId: "S-001",
+        userName: "อาจารย์อนาวิล เพ็ชรบูรนิล",
+        partId: "BLT-M8X25-304",
+        partName: "น็อตหกเหลี่ยมสแตนเลส M8x25",
+        qty: 4,
+        unit: "ตัว",
+        dropTarget: "กล่องพักของคืนสีเหลือง (Quarantine Box)",
+        stockEffect: "รอสโตร์ตรวจคัดแยกก่อนเข้าตู้"
+      }
+    ];
+
+
+    // -----------------------------------------------------------------------
+    // LIVE MODE: เชื่อมต่อ Google Sheets ผ่าน Apps Script (ตั้งค่าใน config.js)
+    // -----------------------------------------------------------------------
+    const LIVE = typeof API_URL === "string" && API_URL.trim() !== "";
+    const POLL_MS = typeof POLL_INTERVAL_MS === "number" ? POLL_INTERVAL_MS : 5000;
+    let pollTimer = null, busy = false, lastSig = "";
+
+    function placeholderImg(p) {
+      const t = String(p.id).replace(/[<>&"']/g, "");
+      const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><rect width='400' height='400' fill='#1e293b'/><text x='200' y='205' font-size='28' font-family='sans-serif' font-weight='bold' fill='#f8fafc' text-anchor='middle'>" + t + "</text></svg>";
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
+    const IMG_BY_ID = {};
+    DEFAULT_PARTS.forEach(p => { IMG_BY_ID[p.id] = p.img; });
+    function withImg(p) { p.img = p.img || IMG_BY_ID[p.id] || placeholderImg(p); return p; }
+
+    function setSync(ok) {
+      const el = document.getElementById("syncBadge");
+      if (!el || !LIVE) return;
+      el.classList.remove("hidden");
+      if (ok) {
+        const t = new Date().toTimeString().slice(0, 8);
+        el.className = "text-[10px] font-bold text-emerald-300 mt-0.5 truncate";
+        el.textContent = "🟢 ออนไลน์"; el.title = "ซิงก์ล่าสุด " + t;
+      } else {
+        el.className = "text-[10px] font-bold text-red-300 mt-0.5 truncate";
+        el.textContent = "🔴 ออฟไลน์";
+      }
+    }
+
+    async function api(action, payload) {
+      const ctl = new AbortController();
+      const to = setTimeout(() => ctl.abort(), 25000);
+      try {
+        const body = Object.assign({ action: action, empId: currentEmp ? currentEmp.id : "" }, payload || {});
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(body),
+          signal: ctl.signal
+        });
+        const data = await res.json();
+        setSync(true);
+        return data;
+      } catch (e) {
+        setSync(false);
+        return { ok: false, network: true, error: "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่" };
+      } finally {
+        clearTimeout(to);
+      }
+    }
+
+    const APP_VERSION = "0.1.0-cf-test";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const FRONT_API = "0.1";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
+    let dataVer = null, backendVer = "";
+    function updateVersionBadge() {
+      const el = document.getElementById("verBadge");
+      if (!el) return;
+      let t = "หน้าเว็บ v" + APP_VERSION + (backendVer ? " · หลังบ้าน v" + backendVer : "");
+      if (backendVer && backendVer.split(".").slice(0, 2).join(".") !== FRONT_API) t += " ⚠ เวอร์ชันไม่ตรงกัน กรุณารีเฟรชหน้า (Ctrl+F5)";
+      el.textContent = t;
+    }
+    updateVersionBadge();
+    async function loadAll(useSince) {
+      const r = await api("getAll", useSince && dataVer !== null ? { since: dataVer } : {});
+      if (!r.ok) { if (!r.network) showToast(r.error, "error"); return false; }
+      if (r.apiVersion) { backendVer = r.apiVersion; updateVersionBadge(); }
+      if (r.unchanged) return true;
+      dataVer = r.dataVersion === undefined ? null : r.dataVersion;
+      parts = r.parts.map(withImg);
+      historyLogs = r.history;
+      returnLogs = r.returns;
+      window.__machines = r.machines || [];
+      return true;
+    }
+
+    async function pollOnce() {
+      if (!LIVE || !currentEmp || busy || document.hidden) return;
+      const before = lastSig;
+      const ok = await loadAll(true);
+      if (!ok) return;
+      const sig = JSON.stringify([parts.map(p => [p.id, p.stock, p.min, p.max, p.name, p.location]), historyLogs.map(h => [h.id, h.status]), returnLogs.length]);
+      if (sig === before) return;
+      lastSig = sig;
+      refreshPartDatalist();
+      const shown = i => !document.getElementById("view-" + i).classList.contains("hidden");
+      if (shown(2)) renderInventory();
+      if (shown(3)) renderHistory();
+      if (shown(4)) renderReturnLogTable();
+    }
+    function startPolling() {
+      stopPolling();
+      pollTimer = setInterval(pollOnce, POLL_MS);
+    }
+    function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = null; }
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pollOnce(); });
+    window.addEventListener("online", () => pollOnce());
+
+    // -----------------------------------------------------------------------
+    // 3. STATE MANAGEMENT
+    // -----------------------------------------------------------------------
+    let parts = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3cf_parts_v2")) || DEFAULT_PARTS);
+    let historyLogs = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3cf_history_v2")) || DEFAULT_HISTORY);
+    let returnLogs = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3cf_returns_v2")) || DEFAULT_RETURNS);
+    let currentEmp = JSON.parse(localStorage.getItem("vsm3cf_active_emp")) || null;
+
+    let selectedIssuePartId = null;
+    let selectedReturnPartId = null;
+    let invCategoryFilter = "ทั้งหมด";
+    let histUserFilter = "self";
+    let histStatusFilter = "ทั้งหมด";
+
+    let html5QrCodeInstance = null;
+    let qrScanTargetMode = "issue";
+
+    function saveState() {
+      if (LIVE) {
+        if (currentEmp) localStorage.setItem("vsm3cf_active_emp", JSON.stringify(currentEmp));
+        else localStorage.removeItem("vsm3cf_active_emp");
+        return;
+      }
+      localStorage.setItem("vsm3cf_parts_v2", JSON.stringify(parts));
+      localStorage.setItem("vsm3cf_history_v2", JSON.stringify(historyLogs));
+      localStorage.setItem("vsm3cf_returns_v2", JSON.stringify(returnLogs));
+      if (currentEmp) {
+        localStorage.setItem("vsm3cf_active_emp", JSON.stringify(currentEmp));
+      } else {
+        localStorage.removeItem("vsm3cf_active_emp");
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. LOGIN & LOGOUT HANDLERS
+    // -----------------------------------------------------------------------
+    async function handleLogin() {
+      const rawCode = document.getElementById("loginEmpInput").value.trim().toUpperCase();
+      const errBox = document.getElementById("loginErrorMsg");
+
+      if (!LIVE) { showToast("ยังไม่ได้ตั้งค่า API_URL ในไฟล์ config.js", "error"); return; }
+      if (busy || !rawCode) return;
+      busy = true;
+      const r = await api("login", { empId: rawCode });
+      busy = false;
+      if (!r.ok) {
+        if (r.network) showToast(r.error, "error"); else errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+      currentEmp = r.emp;
+      saveState();
+      enterMainApp();
+      return;
+
+      if (!EMPLOYEES[rawCode]) {
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      errBox.classList.add("hidden");
+      currentEmp = EMPLOYEES[rawCode];
+      saveState();
+      enterMainApp();
+    }
+
+    async function enterMainApp() {
+      if (!currentEmp) return;
+      if (LIVE) {
+        const v = await api("login", { empId: currentEmp.id });
+        if (v.ok) { currentEmp = v.emp; if (v.apiVersion) { backendVer = v.apiVersion; updateVersionBadge(); } saveState(); }
+        else if (!v.network) {
+          currentEmp = null; saveState();
+          document.getElementById("loginScreen").classList.remove("hidden");
+          document.getElementById("mainAppWrapper").classList.add("hidden");
+          showToast(v.error, "error");
+          return;
+        }
+        await loadAll();
+        lastSig = "";
+      }
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("mainAppWrapper").classList.remove("hidden");
+
+      // Update Header Info (แผนก VSM3 + รหัส + ชื่อผู้เข้าใช้)
+      document.getElementById("headerEmpIdBadge").innerText = currentEmp.id;
+      document.getElementById("headerUserName").innerText = currentEmp.name + (isApprover() ? " • ผู้อนุมัติ" : "");
+      document.getElementById("issueAutoUserField").value = `${currentEmp.name} • รหัส ${currentEmp.id} • แผนก ${currentEmp.dept}`;
+
+      refreshPartDatalist();
+      switchTab(1);
+      showToast(`ยินดีต้อนรับ ${currentEmp.name} (${currentEmp.id})`, "info");
+      if (LIVE) { setSync(true); startPolling(); }
+    }
+
+    function handleLogout() {
+      stopPolling();
+      closeQrScanner();
+      currentEmp = null;
+      saveState();
+
+      document.getElementById("loginEmpInput").value = "";
+      document.getElementById("loginErrorMsg").classList.add("hidden");
+      document.getElementById("mainAppWrapper").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. NAVIGATION TABS
+    // -----------------------------------------------------------------------
+    function switchTab(tabNum) {
+      closeQrScanner();
+      for (let i = 1; i <= 4; i++) {
+        const view = document.getElementById(`view-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const badge = btn.querySelector("span:first-child");
+
+        if (i === tabNum) {
+          view.classList.remove("hidden");
+          btn.classList.remove("tab-inactive");
+          btn.classList.add("tab-active");
+          badge.classList.remove("bg-slate-300", "text-slate-800");
+          badge.classList.add("bg-amber-400", "text-slate-900");
+        } else {
+          view.classList.add("hidden");
+          btn.classList.remove("tab-active");
+          btn.classList.add("tab-inactive");
+          badge.classList.remove("bg-amber-400", "text-slate-900");
+          badge.classList.add("bg-slate-300", "text-slate-800");
+        }
+      }
+
+      if (tabNum === 2) renderInventory();
+      if (tabNum === 3) renderHistory();
+      if (tabNum === 4) renderReturnTab();
+    }
+
+    function refreshPartDatalist() {
+      const dl = document.getElementById("partDatalist");
+      dl.innerHTML = parts
+        .map(p => `<option value="${p.id}">${p.name} (คงเหลือ: ${p.stock} ${p.unit})</option>`)
+        .join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. TAB 1: ISSUE PART (เบิกของ + ค้นหา + Min-Max)
+    // -----------------------------------------------------------------------
+    function handleIssueSearch(query) {
+      const dropdown = document.getElementById("issueDropdown");
+      const q = query.trim().toLowerCase();
+
+      if (!q) {
+        dropdown.classList.add("hidden");
+        return;
+      }
+
+      const exact = parts.find(p => p.id.toLowerCase() === q);
+      if (exact && selectedIssuePartId !== exact.id) {
+        selectPartForIssue(exact.id);
+        return;
+      }
+
+      const matches = parts.filter(
+        p => p.id.toLowerCase().includes(q) || p.name.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="p-4 text-slate-500 font-semibold text-center text-sm">ไม่พบรหัสหรือชื่ออะไหล่ "${escapeHtml(query)}"</div>`;
+      } else {
+        dropdown.innerHTML = matches
+          .map(
+            p => `
+            <button type="button" onclick="selectPartForIssue('${p.id}')" class="w-full text-left p-3 hover:bg-blue-50 flex items-center justify-between gap-3 transition">
+              <div class="flex items-center gap-3">
+                <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-11 h-11 rounded-lg object-cover border border-slate-200" />
+                <div>
+                  <div class="font-extrabold text-blue-900 text-sm">${escapeHtml(p.id)}</div>
+                  <div class="text-xs sm:text-sm font-semibold text-slate-800">${escapeHtml(p.name)}</div>
+                  <div class="text-[11px] text-slate-500">📍 ${escapeHtml(p.location)}</div>
+                </div>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <span class="text-[11px] font-bold block text-slate-500">คงเหลือ</span>
+                <span class="text-base font-extrabold ${p.stock === 0 ? 'text-red-600' : p.stock <= p.min ? 'text-amber-600' : 'text-emerald-600'}">
+                  ${p.stock} ${p.unit}
+                </span>
+              </div>
+            </button>
+          `
+          )
+          .join("");
+      }
+      dropdown.classList.remove("hidden");
+    }
+
+    function clearIssueSearch() {
+      document.getElementById("issueSearchInput").value = "";
+      document.getElementById("issueDropdown").classList.add("hidden");
+      selectedIssuePartId = null;
+      document.getElementById("issuePartDetailCard").classList.add("hidden");
+      document.getElementById("issuePartEmptyState").classList.remove("hidden");
+      validateIssueQty();
+    }
+
+    function selectPartForIssue(partId) {
+      const part = parts.find(p => p.id.toLowerCase() === partId.trim().toLowerCase());
+      document.getElementById("issueDropdown").classList.add("hidden");
+
+      if (!part) {
+        showToast(`ไม่พบรหัสพาร์ต "${partId}" ในฐานข้อมูล`, "error");
+        return;
+      }
+
+      selectedIssuePartId = part.id;
+      document.getElementById("issueSearchInput").value = part.id;
+
+      document.getElementById("issuePartEmptyState").classList.add("hidden");
+      document.getElementById("issuePartDetailCard").classList.remove("hidden");
+
+      document.getElementById("issueCategoryBadge").innerText = part.category;
+      document.getElementById("issuePartImg").src = part.img;
+      document.getElementById("issuePartIdText").innerText = part.id;
+      document.getElementById("issuePartNameText").innerText = part.name;
+      document.getElementById("issuePartLocText").innerText = part.location;
+      document.getElementById("issuePartStockText").innerText = part.stock;
+      document.getElementById("issuePartUnitText").innerText = part.unit;
+      document.getElementById("issuePartMaxText").innerText = part.max >= 9999 ? "ไม่จำกัด" : part.max;
+      document.getElementById("issuePartMaxUnitText").innerText = part.unit;
+
+      const statusBadge = document.getElementById("issueStockStatusBadge");
+      if (part.stock === 0) {
+        statusBadge.className = "bg-red-100 text-red-800 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm";
+        statusBadge.innerText = "🔴 หมดสต็อก (Out of Stock)";
+      } else if (part.stock <= part.min) {
+        statusBadge.className = "bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm";
+        statusBadge.innerText = `🟡 ใกล้หมด (Min: ${part.min})`;
+      } else {
+        statusBadge.className = "bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm";
+        statusBadge.innerText = "🟢 สต็อกปกติพร้อมเบิก";
+      }
+
+      document.getElementById("issueQtyInput").value = 1;
+      validateIssueQty();
+    }
+
+    function adjustIssueQty(delta) {
+      const input = document.getElementById("issueQtyInput");
+      let val = parseInt(input.value, 10) || 1;
+      val = Math.max(1, val + delta);
+      input.value = val;
+      validateIssueQty();
+    }
+
+    function setIssueQty(val) {
+      document.getElementById("issueQtyInput").value = val;
+      validateIssueQty();
+    }
+
+    function validateIssueQty() {
+      const confirmBtn = document.getElementById("confirmIssueBtn");
+      const errorBox = document.getElementById("issueQtyErrorBox");
+      const qty = parseInt(document.getElementById("issueQtyInput").value, 10);
+
+      if (!selectedIssuePartId) {
+        confirmBtn.disabled = true;
+        errorBox.classList.add("hidden");
+        return;
+      }
+
+      const part = parts.find(p => p.id === selectedIssuePartId);
+      if (!part) return;
+
+      if (part.stock <= 0) {
+        errorBox.innerText = `❌ อะไหล่รายการนี้หมดสต็อก (คงเหลือ 0 ${part.unit}) ระบบได้แจ้งเตือนแอดมินสั่งซื้อแล้ว`;
+        errorBox.classList.remove("hidden");
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      if (isNaN(qty) || qty < 1) {
+        errorBox.innerText = "⚠️ กรุณาระบุจำนวนเบิกอย่างน้อย 1 ชิ้น";
+        errorBox.classList.remove("hidden");
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      if (qty > part.max) {
+        errorBox.innerText = `⛔ เกินโควตาเบิกสูงสุดต่อครั้ง (Max Limit: ${part.max >= 9999 ? "ไม่จำกัด" : part.max} ${part.unit}/ครั้ง) ห้ามเบิกเกินกำหนด`;
+        errorBox.classList.remove("hidden");
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      if (qty > part.stock) {
+        errorBox.innerText = `⚠️ จำนวนเบิกเกินยอดคงเหลือจริงในตู้ (มีในตู้เพียง ${part.stock} ${part.unit})`;
+        errorBox.classList.remove("hidden");
+        confirmBtn.disabled = true;
+        return;
+      }
+
+      errorBox.classList.add("hidden");
+      confirmBtn.disabled = false;
+    }
+
+    async function submitIssueOrder() {
+      if (!selectedIssuePartId || !currentEmp || busy) return;
+      const part = parts.find(p => p.id === selectedIssuePartId);
+      const qty = parseInt(document.getElementById("issueQtyInput").value, 10);
+      const machine = document.getElementById("issueMachineSelect").value;
+      const purpose = document.getElementById("issuePurposeSelect").value;
+
+      if (!part || !(qty >= 1) || qty > part.max || qty > part.stock) return;
+
+      if (LIVE) {
+        busy = true;
+        const r = await api("issue", { partId: part.id, qty: qty, machine: machine, purpose: purpose });
+        busy = false;
+        if (!r.ok) {
+          showToast("❌ " + r.error, "error");
+          if (!r.network) {
+            await loadAll();
+            refreshPartDatalist();
+            if (parts.find(p => p.id === part.id)) selectPartForIssue(part.id);
+          }
+          return;
+        }
+        part.stock = r.part.stock;
+        historyLogs.unshift(r.record);
+      } else {
+
+      // 1. Real-time stock deduction
+      part.stock -= qty;
+
+      // 2. Append to Withdrawal History
+      const now = new Date();
+      const timeStr = now.toLocaleDateString("th-TH") + " " + now.toTimeString().slice(0, 5);
+      historyLogs.unshift({
+        id: "REQ-" + Math.floor(100000 + Math.random() * 900000),
+        timestamp: timeStr,
+        empId: currentEmp.id,
+        userName: currentEmp.name,
+        dept: currentEmp.dept,
+        partId: part.id,
+        partName: part.name,
+        qty: qty,
+        unit: part.unit,
+        machine: machine,
+        purpose: purpose,
+        status: "อนุมัติ-รอจ่ายของ"
+      });
+      }
+
+      saveState();
+      refreshPartDatalist();
+      selectPartForIssue(part.id);
+
+      showToast(`✅ บันทึกการเบิก ${part.id} จำนวน ${qty} ${part.unit} สำเร็จ (อัปเดตสต็อก Real-time แล้ว)`, "success");
+
+      // 3. Check Min Stock Alert Trigger for Admin
+      const minBanner = document.getElementById("adminMinAlertBanner");
+      if (part.stock <= part.min) {
+        minBanner.classList.remove("hidden");
+        minBanner.innerHTML = `🔔 แจ้งเตือนแอดมิน: อะไหล่ <u>${escapeHtml(part.name)} (${escapeHtml(part.id)})</u> คงเหลือ <strong>${part.stock} ${escapeHtml(part.unit)}</strong> (ต่ำกว่าเกณฑ์ Min: ${part.min}) กรุณาดำเนินการสั่งซื้อเพิ่ม!`;
+        setTimeout(() => {
+          showToast(`🔔 แจ้งเตือน Min Stock: ${part.id} เหลือ ${part.stock} ${part.unit}`, "warning");
+        }, 600);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. TAB 2: INVENTORY (คลังสินค้า + หมวดหมู่ + ปุ่มกล้องสแกน + Export CSV)
+    // -----------------------------------------------------------------------
+    function setInvCategory(cat) {
+      invCategoryFilter = cat;
+      document.querySelectorAll(".inv-cat-btn").forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = "inv-cat-btn bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition shadow";
+        } else {
+          btn.className = "inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition";
+        }
+      });
+      renderInventory();
+    }
+
+    function renderInventory() {
+      const grid = document.getElementById("inventoryGrid");
+      const query = document.getElementById("invSearchInput").value.trim().toLowerCase();
+
+      const filtered = parts.filter(p => {
+        const matchCat = invCategoryFilter === "ทั้งหมด" || p.category === invCategoryFilter;
+        const matchQuery =
+          !query ||
+          p.id.toLowerCase().includes(query) ||
+          p.name.toLowerCase().includes(query) ||
+          p.location.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-500 font-bold text-base border border-slate-200">ไม่พบรายการอะไหล่ในหมวดหมู่หรือคำค้นหานี้</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(p => {
+          let badgeClass = "bg-emerald-100 text-emerald-800";
+          let badgeText = "ปกติ";
+          if (p.stock === 0) {
+            badgeClass = "bg-red-100 text-red-800";
+            badgeText = "หมดสต็อก";
+          } else if (p.stock <= p.min) {
+            badgeClass = "bg-amber-100 text-amber-900";
+            badgeText = "ใกล้หมด (Min)";
+          }
+
+          return `
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden flex flex-col justify-between hover:border-blue-500 transition">
+              <div>
+                <div class="relative h-40 bg-slate-100 border-b border-slate-200">
+                  <img src="${p.img}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" />
+                  <span class="absolute top-2.5 left-2.5 bg-slate-900/85 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                    ${escapeHtml(p.category)}
+                  </span>
+                  <span class="absolute top-2.5 right-2.5 ${badgeClass} text-xs font-extrabold px-2.5 py-1 rounded-lg shadow-sm">
+                    ${badgeText}
+                  </span>
+                </div>
+                <div class="p-4 space-y-1.5">
+                  <div class="text-sm font-extrabold text-blue-800">${escapeHtml(p.id)}</div>
+                  <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHtml(p.name)}</h3>
+                  <div class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg inline-block">
+                    📍 ${escapeHtml(p.location)}
+                  </div>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] text-slate-500 font-bold block">คงเหลือ / Min / Max</span>
+                  <span class="text-xl font-extrabold ${p.stock === 0 ? 'text-red-600' : p.stock <= p.min ? 'text-amber-600' : 'text-emerald-700'}">
+                    ${p.stock}
+                  </span>
+                  <span class="text-xs font-bold text-slate-500">
+                    ${p.unit} (Min:${p.min} / Max:${p.max >= 9999 ? "ไม่จำกัด" : p.max})
+                  </span>
+                </div>
+                <button type="button" onclick="goToIssuePart('${p.id}')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm shadow transition">
+                  เบิกรายการนี้
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function goToIssuePart(partId) {
+      switchTab(1);
+      selectPartForIssue(partId);
+    }
+
+    function exportInventoryCSV() {
+      let csv = "\uFEFFรหัสพาร์ต,ชื่ออะไหล่,หมวดหมู่,พิกัดตู้,คงเหลือปัจจุบัน,หน่วย,Min Stock,Max เบิกต่อครั้ง\n";
+      parts.forEach(p => {
+        csv += `"${p.id}","${p.name}","${p.category}","${p.location}",${p.stock},"${p.unit}",${p.min},${p.max}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "VSM3_MiniStore_Stock_Realtime.csv";
+      link.click();
+      showToast("📊 ส่งออกไฟล์ Excel (CSV) เรียบร้อยแล้ว", "success");
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. TAB 3: WITHDRAWAL HISTORY (ตัวเอง vs ทุกคน + 4 สถานะ)
+    // -----------------------------------------------------------------------
+    function setHistoryUserFilter(mode) {
+      histUserFilter = mode;
+      const selfBtn = document.getElementById("histUserSelfBtn");
+      const allBtn = document.getElementById("histUserAllBtn");
+
+      if (mode === "self") {
+        selfBtn.className = "px-4 py-2 rounded-lg font-bold text-sm bg-blue-800 text-white shadow transition";
+        allBtn.className = "px-4 py-2 rounded-lg font-bold text-sm text-slate-700 hover:text-slate-900 transition";
+      } else {
+        allBtn.className = "px-4 py-2 rounded-lg font-bold text-sm bg-blue-800 text-white shadow transition";
+        selfBtn.className = "px-4 py-2 rounded-lg font-bold text-sm text-slate-700 hover:text-slate-900 transition";
+      }
+      renderHistory();
+    }
+
+    function setHistoryStatusFilter(status) {
+      histStatusFilter = status;
+      document.querySelectorAll(".hist-status-btn").forEach(btn => {
+        if (btn.dataset.status === status) {
+          btn.classList.add("ring-2", "ring-offset-1", "ring-slate-900");
+        } else {
+          btn.classList.remove("ring-2", "ring-offset-1", "ring-slate-900");
+        }
+      });
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const tbody = document.getElementById("historyTableBody");
+      const mobileCards = document.getElementById("historyMobileCards");
+
+      const filtered = historyLogs.filter(item => {
+        const matchUser = histUserFilter === "all" || (currentEmp && item.empId === currentEmp.id);
+        const matchStatus = histStatusFilter === "ทั้งหมด" || item.status === histStatusFilter;
+        return matchUser && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-500 font-bold">ไม่มีรายการประวัติการเบิกตามเงื่อนไขที่เลือก</td></tr>`;
+        mobileCards.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 font-bold text-sm border border-slate-200">ไม่มีรายการประวัติการเบิกตามเงื่อนไขที่เลือก</div>`;
+        return;
+      }
+
+      const getStatusStyle = (status) => {
+        if (status === "รอตรวจสอบ") return "bg-amber-100 text-amber-900 border border-amber-300";
+        if (status === "อนุมัติ-รอจ่ายของ") return "bg-blue-100 text-blue-900 border border-blue-300";
+        if (status === "จ่ายของแล้ว") return "bg-emerald-100 text-emerald-900 border border-emerald-300";
+        if (status === "ไม่อนุมัติ") return "bg-red-100 text-red-900 border border-red-300";
+        return "bg-slate-100 text-slate-800";
+      };
+
+      mobileCards.innerHTML = filtered
+        .map(item => `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs font-semibold text-slate-500">${escapeHtml(item.timestamp)}</div>
+                <div class="font-extrabold text-blue-900 text-sm mt-0.5">${escapeHtml(item.partId)}</div>
+                <div class="font-bold text-slate-900 text-sm">${escapeHtml(item.partName)}</div>
+              </div>
+              <span class="${getStatusStyle(item.status)} px-2.5 py-1 rounded-xl text-xs font-extrabold whitespace-nowrap">
+                ${escapeHtml(item.status)}
+              </span>
+            </div>
+            <div class="flex items-center justify-between text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+              <span class="font-bold text-slate-700">${escapeHtml(item.userName)} (${escapeHtml(item.empId)})</span>
+              <span class="font-extrabold text-sm text-emerald-700">${item.qty} ${escapeHtml(item.unit)}</span>
+            </div>
+            <div class="text-xs text-slate-600 space-y-0.5">
+              <div><strong class="text-slate-800">เครื่องจักร:</strong> ${escapeHtml(item.machine)}</div>
+              <div><strong class="text-slate-800">จุดประสงค์:</strong> ${escapeHtml(item.purpose)}</div>
+            </div>
+            <div class="pt-1 flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-500">อัปเดตสถานะ:</span>
+              <select onchange="updateHistoryStatus('${item.id}', this.value)" class="font-bold border border-slate-300 rounded-xl px-3 py-2 bg-white min-h-[42px]">
+                <option value="รอตรวจสอบ" ${item.status === "รอตรวจสอบ" ? "selected" : ""}>รอตรวจสอบ</option>
+                <option value="อนุมัติ-รอจ่ายของ" ${item.status === "อนุมัติ-รอจ่ายของ" ? "selected" : ""}>อนุมัติ-รอจ่ายของ</option>
+                <option value="จ่ายของแล้ว" ${item.status === "จ่ายของแล้ว" ? "selected" : ""}>จ่ายของแล้ว</option>
+                <option value="ไม่อนุมัติ" ${item.status === "ไม่อนุมัติ" ? "selected" : ""}>ไม่อนุมัติ</option>
+              </select>
+            </div>
+          </div>
+        `)
+        .join("");
+
+      tbody.innerHTML = filtered
+        .map(item => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(item.timestamp)}</td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-900">${escapeHtml(item.userName)}</div>
+              <span class="text-[11px] font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded">${escapeHtml(item.empId)} • ${escapeHtml(item.dept)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-extrabold text-blue-900">${escapeHtml(item.partId)}</div>
+              <div class="text-xs text-slate-700">${escapeHtml(item.partName)}</div>
+            </td>
+            <td class="py-3 px-4 text-center font-extrabold text-base text-slate-900 whitespace-nowrap">
+              ${item.qty} <span class="text-xs font-semibold text-slate-500">${escapeHtml(item.unit)}</span>
+            </td>
+            <td class="py-3 px-4">
+              <div class="font-bold text-slate-800 text-xs">${escapeHtml(item.machine)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(item.purpose)}</div>
+            </td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              <span class="${getStatusStyle(item.status)} px-2.5 py-1 rounded-xl text-xs font-extrabold inline-block">
+                ${escapeHtml(item.status)}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <select onchange="updateHistoryStatus('${item.id}', this.value)" class="text-xs font-bold border border-slate-300 rounded-lg p-1.5 bg-white">
+                <option value="รอตรวจสอบ" ${item.status === "รอตรวจสอบ" ? "selected" : ""}>รอตรวจสอบ</option>
+                <option value="อนุมัติ-รอจ่ายของ" ${item.status === "อนุมัติ-รอจ่ายของ" ? "selected" : ""}>อนุมัติ-รอจ่ายของ</option>
+                <option value="จ่ายของแล้ว" ${item.status === "จ่ายของแล้ว" ? "selected" : ""}>จ่ายของแล้ว</option>
+                <option value="ไม่อนุมัติ" ${item.status === "ไม่อนุมัติ" ? "selected" : ""}>ไม่อนุมัติ</option>
+              </select>
+            </td>
+          </tr>
+        `)
+        .join("");
+
+      if (!isApprover()) {
+        document.querySelectorAll('#view-3 select[onchange^="updateHistoryStatus"]').forEach(sel => {
+          sel.disabled = true; sel.classList.add("opacity-50");
+        });
+      }
+    }
+
+
+    function isApprover() { return !!(currentEmp && currentEmp.role === "approver"); }
+
+    function exportHistoryCSV() {
+      const rows = [["เวลา","รหัสพนักงาน","ชื่อ","รหัสพาร์ต","ชื่อพาร์ต","จำนวน","หน่วย","เครื่องจักร","จุดประสงค์","สถานะ"]];
+      historyLogs.filter(i => histUserFilter === "all" || i.empId === currentEmp.id)
+        .forEach(i => rows.push([i.timestamp,i.empId,i.userName,i.partId,i.partName,i.qty,i.unit,i.machine,i.purpose,i.status]));
+      const csv = "\uFEFF" + rows.map(r => r.map(c => '"' + String(c ?? "").replace(/"/g,'""') + '"').join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+      a.download = "vsm3cf_issue_history.csv"; a.click();
+    }
+
+    async function updateHistoryStatus(reqId, newStatus) {
+      if (!isApprover()) { showToast("เฉพาะผู้อนุมัติเท่านั้นที่เปลี่ยนสถานะได้","error"); renderHistory(); return; }
+      if (LIVE) {
+        if (busy) return;
+        busy = true;
+        const r = await api("setStatus", { reqId: reqId, status: newStatus });
+        busy = false;
+        if (!r.ok) showToast("❌ " + r.error, "error");
+        else if (newStatus === "ไม่อนุมัติ") showToast(`คืนยอดสต็อก ${r.record.partId} จำนวน ${r.record.qty} ${r.record.unit} กลับเข้าคลังแล้ว`, "info");
+        await loadAll();
+        refreshPartDatalist();
+        renderHistory();
+        return;
+      }
+      const record = historyLogs.find(r => r.id === reqId);
+      if (!record) return;
+
+      const oldStatus = record.status;
+      record.status = newStatus;
+
+      if (newStatus === "ไม่อนุมัติ" && oldStatus !== "ไม่อนุมัติ") {
+        const part = parts.find(p => p.id === record.partId);
+        if (part) part.stock += record.qty;
+        showToast(`คืนยอดสต็อก ${record.partId} จำนวน ${record.qty} ${record.unit} กลับเข้าคลังแล้ว`, "info");
+      }
+
+      if (oldStatus === "ไม่อนุมัติ" && newStatus !== "ไม่อนุมัติ") {
+        const part = parts.find(p => p.id === record.partId);
+        if (part) part.stock = Math.max(0, part.stock - record.qty);
+      }
+
+      saveState();
+      renderHistory();
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. TAB 4: 5S RETURN SYSTEM (ระบบคืนของแบบมี 5ส)
+    // -----------------------------------------------------------------------
+    function renderReturnTab() {
+      const select = document.getElementById("returnPartSelect");
+      select.innerHTML =
+        `<option value="">-- เลือกอะไหล่ที่ต้องการคืน --</option>` +
+        parts.map(p => `<option value="${p.id}">${p.id} - ${p.name}</option>`).join("");
+
+      if (selectedReturnPartId) {
+        select.value = selectedReturnPartId;
+      }
+
+      const recentBox = document.getElementById("recentUserIssuesForReturn");
+      const myIssues = historyLogs
+        .filter(h => currentEmp && h.empId === currentEmp.id && h.status !== "ไม่อนุมัติ")
+        .slice(0, 4);
+
+      if (myIssues.length === 0) {
+        recentBox.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl">ยังไม่มีรายการเบิกล่าสุดของคุณ</div>`;
+      } else {
+        recentBox.innerHTML = myIssues
+          .map(
+            h => `
+            <button type="button" onclick="selectPartForReturn('${h.partId}', ${h.qty})" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50 flex items-center justify-between gap-2 transition">
+              <div>
+                <span class="text-[11px] font-bold text-slate-500">${escapeHtml(h.timestamp)}</span>
+                <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${escapeHtml(h.partId)} - ${escapeHtml(h.partName)}</div>
+              </div>
+              <span class="bg-amber-200 text-amber-950 font-extrabold text-xs px-2.5 py-1 rounded-lg flex-shrink-0">
+                คืน (${h.qty})
+              </span>
+            </button>
+          `
+          )
+          .join("");
+      }
+
+      renderReturnLogTable();
+    }
+
+    function selectPartForReturn(partId, defaultQty = 1) {
+      if (!partId) {
+        selectedReturnPartId = null;
+        document.getElementById("returnSelectedPartBox").classList.add("hidden");
+        validateReturnForm();
+        return;
+      }
+
+      const part = parts.find(p => p.id.toLowerCase() === partId.trim().toLowerCase());
+      if (!part) {
+        showToast(`ไม่พบรหัสพาร์ต "${partId}"`, "error");
+        return;
+      }
+
+      selectedReturnPartId = part.id;
+      document.getElementById("returnPartSelect").value = part.id;
+      document.getElementById("returnQtyInput").value = defaultQty;
+
+      document.getElementById("returnSelectedPartBox").classList.remove("hidden");
+      document.getElementById("returnPartImg").src = part.img;
+      document.getElementById("returnPartId").innerText = part.id;
+      document.getElementById("returnPartName").innerText = part.name;
+      document.getElementById("returnPartLoc").innerText = `พิกัดเดิมในตู้: ${part.location}`;
+
+      updateReturn5SGuidance();
+      validateReturnForm();
+    }
+
+    function updateReturn5SGuidance() {
+      if (!selectedReturnPartId) return;
+      const part = parts.find(p => p.id === selectedReturnPartId);
+      const condition = document.getElementById("returnConditionSelect").value;
+      const instBox = document.getElementById("return5sInstruction");
+
+      if (condition === "sealed") {
+        instBox.className = "p-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-100 border-2 border-emerald-500 text-emerald-950";
+        instBox.innerHTML = `🟩 จุดวางคืน 5ส: วางคืนที่ช่องพิกัดเดิม [${escapeHtml(part.location)}] ได้ทันที (ระบบจะบวกยอดคืนเข้าสต็อกพร้อมใช้งาน)`;
+      } else if (condition === "opened") {
+        instBox.className = "p-3 rounded-xl font-bold text-xs sm:text-sm bg-amber-100 border-2 border-amber-500 text-amber-950";
+        instBox.innerHTML = `🟨 จุดวางคืน 5ส (Poka-Yoke): ห้ามใส่คืนช่องเอง! กรุณาหย่อนลง "กล่องพักของคืนสีเหลือง (Quarantine Box)" เพื่อรอสโตร์ตรวจนับแยกขนาด`;
+      } else {
+        instBox.className = "p-3 rounded-xl font-bold text-xs sm:text-sm bg-red-100 border-2 border-red-500 text-red-950";
+        instBox.innerHTML = `🔴 จุดทิ้งซาก 5ส: ทิ้งลง "ถังแยกซากอะไหล่ชำรุด (Scrap Bin)" ระบบจะไม่บวกกลับเข้าสต็อกดีเพื่อป้องกันการหยิบของเสียไปใช้`;
+      }
+    }
+
+    function adjustReturnQty(delta) {
+      const input = document.getElementById("returnQtyInput");
+      let val = parseInt(input.value, 10) || 1;
+      input.value = Math.max(1, val + delta);
+    }
+
+    function validateReturnForm() {
+      const c1 = document.getElementById("chk5s1").checked;
+      const c2 = document.getElementById("chk5s2").checked;
+      const c3 = document.getElementById("chk5s3").checked;
+      document.getElementById("confirmReturnBtn").disabled = !(selectedReturnPartId && c1 && c2 && c3);
+    }
+
+    async function submitReturnOrder() {
+      if (!selectedReturnPartId || !currentEmp || busy) return;
+      const part = parts.find(p => p.id === selectedReturnPartId);
+      const qty = parseInt(document.getElementById("returnQtyInput").value, 10) || 1;
+      const condition = document.getElementById("returnConditionSelect").value;
+      if (!part) return;
+
+      if (LIVE) {
+        busy = true;
+        const r = await api("return", { partId: part.id, qty: qty, condition: condition });
+        busy = false;
+        if (!r.ok) { showToast("❌ " + r.error, "error"); return; }
+        part.stock = r.part.stock;
+        returnLogs.unshift(r.record);
+        refreshPartDatalist();
+        document.getElementById("chk5s1").checked = false;
+        document.getElementById("chk5s2").checked = false;
+        document.getElementById("chk5s3").checked = false;
+        validateReturnForm();
+        renderReturnLogTable();
+        showToast(`✅ บันทึกการคืน ${part.id} (${qty} ${part.unit}) เรียบร้อย กรุณานำวางที่: ${r.record.dropTarget}`, "success");
+        return;
+      }
+
+      let dropTarget = "";
+      let stockEffect = "";
+
+      if (condition === "sealed") {
+        part.stock += qty;
+        dropTarget = `ช่องเดิม (${part.location})`;
+        stockEffect = `+${qty} ${part.unit} เข้าสต็อกทันที`;
+      } else if (condition === "opened") {
+        dropTarget = "กล่องพักของคืนสีเหลือง (Quarantine Box)";
+        stockEffect = "รอสโตร์ตรวจคัดแยกก่อนเข้าตู้";
+      } else {
+        dropTarget = "ถังแยกซากอะไหล่ชำรุด (Scrap Bin)";
+        stockEffect = "ไม่บวกเข้าสต็อก (บันทึกซาก 5ส)";
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleDateString("th-TH") + " " + now.toTimeString().slice(0, 5);
+
+      returnLogs.unshift({
+        id: "RET-" + Math.floor(100000 + Math.random() * 900000),
+        timestamp: timeStr,
+        empId: currentEmp.id,
+        userName: currentEmp.name,
+        partId: part.id,
+        partName: part.name,
+        qty: qty,
+        unit: part.unit,
+        dropTarget: dropTarget,
+        stockEffect: stockEffect
+      });
+
+      saveState();
+      refreshPartDatalist();
+
+      document.getElementById("chk5s1").checked = false;
+      document.getElementById("chk5s2").checked = false;
+      document.getElementById("chk5s3").checked = false;
+      validateReturnForm();
+      renderReturnLogTable();
+
+      showToast(`✅ บันทึกการคืน ${part.id} (${qty} ${part.unit}) เรียบร้อย กรุณานำวางที่: ${dropTarget}`, "success");
+    }
+
+    function renderReturnLogTable() {
+      const tbody = document.getElementById("returnLogTableBody");
+      if (returnLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">ยังไม่มีประวัติการคืนอะไหล่</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = returnLogs
+        .map(
+          r => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(r.timestamp)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(r.userName)} (${escapeHtml(r.empId)})</td>
+            <td class="py-2.5 px-3">
+              <span class="font-extrabold text-blue-900">${escapeHtml(r.partId)}</span> - ${escapeHtml(r.partName)}
+            </td>
+            <td class="py-2.5 px-3 text-center font-extrabold text-slate-900">${r.qty} ${escapeHtml(r.unit)}</td>
+            <td class="py-2.5 px-3 font-bold text-amber-800">${escapeHtml(r.dropTarget)}</td>
+            <td class="py-2.5 px-3 text-center">
+              <span class="bg-slate-100 text-slate-800 font-bold px-2.5 py-1 rounded-lg text-xs">${escapeHtml(r.stockEffect)}</span>
+            </td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. QR CODE CAMERA & IMAGE FILE SCANNER (iPad / Mobile / PC)
+    // -----------------------------------------------------------------------
+    function openQrScanner(mode) {
+      qrScanTargetMode = mode;
+      document.getElementById("qrModal").classList.remove("hidden");
+      document.getElementById("qrScannerStatus").innerText = "กำลังเปิดกล้องหลัง...";
+
+      try {
+        html5QrCodeInstance = new Html5Qrcode("qrReaderBox");
+        html5QrCodeInstance
+          .start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 210, height: 210 } },
+            decodedText => {
+              handleQrScanSuccess(decodedText);
+            },
+            () => {}
+          )
+          .then(() => {
+            document.getElementById("qrScannerStatus").innerText =
+              "นำกล้องส่องไปที่ QR Code บนป้ายหน้ากล่องอะไหล่";
+          })
+          .catch(() => {
+            document.getElementById("qrScannerStatus").innerText =
+              "ไม่สามารถเปิดกล้องสดได้ (ถ้าเปิดจากแอปแชท เช่น Messenger/LINE ให้กดเปิดใน Safari หรือ Chrome หรือกดปุ่ม 'ถ่ายรูป QR Code' ด้านล่างแทน)";
+          });
+      } catch (err) {
+        document.getElementById("qrScannerStatus").innerText =
+          "ใช้ปุ่มถ่ายรูป QR Code หรือปุ่มจำลองด้านล่างเพื่อทดสอบได้ทันที";
+      }
+    }
+
+    function closeQrScanner() {
+      document.getElementById("qrModal").classList.add("hidden");
+      if (html5QrCodeInstance) {
+        html5QrCodeInstance
+          .stop()
+          .then(() => html5QrCodeInstance.clear())
+          .catch(() => {});
+        html5QrCodeInstance = null;
+      }
+    }
+
+    function scanQrFromFile(event, mode) {
+      const file = event.target.files[0];
+      if (!file) return;
+      qrScanTargetMode = mode;
+      const tempQr = new Html5Qrcode("qrReaderBox");
+      tempQr
+        .scanFile(file, true)
+        .then(decodedText => {
+          handleQrScanSuccess(decodedText);
+        })
+        .catch(() => {
+          showToast("⚠️ ไม่พบ QR Code ในรูปภาพ กรุณาถ่ายให้เห็นกรอบ QR ชัดเจน", "error");
+        });
+      event.target.value = "";
+    }
+
+    function scanQrFromModalFile(event) {
+      scanQrFromFile(event, qrScanTargetMode);
+    }
+
+    function simulateQrResult(partCode) {
+      handleQrScanSuccess(partCode);
+    }
+
+    function handleQrScanSuccess(decodedText) {
+      closeQrScanner();
+      const code = decodedText.trim();
+      showToast(`📷 สแกนพบพาร์ต: ${code}`, "info");
+
+      if (qrScanTargetMode === "issue") {
+        selectPartForIssue(code);
+      } else if (qrScanTargetMode === "inventory") {
+        document.getElementById("invSearchInput").value = code;
+        setInvCategory("ทั้งหมด");
+      } else if (qrScanTargetMode === "return") {
+        selectPartForReturn(code, 1);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 11. HELPERS & TOAST
+    // -----------------------------------------------------------------------
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+
+      let colors = "bg-slate-900 text-white border-slate-700";
+      if (type === "success") colors = "bg-emerald-700 text-white border-emerald-500";
+      if (type === "warning") colors = "bg-amber-500 text-slate-950 border-amber-600";
+      if (type === "error") colors = "bg-red-600 text-white border-red-400";
+
+      toast.className = `${colors} border-2 px-4 py-3 rounded-xl shadow-2xl font-bold text-xs sm:text-sm pointer-events-auto transition transform duration-300`;
+      toast.innerText = message;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.innerText = String(text);
+      return div.innerHTML;
+    }
+
+    // Initialize App on Load
+    window.onload = function () {
+      if (currentEmp && LIVE) {
+        enterMainApp();
+      } else {
+        document.getElementById("loginScreen").classList.remove("hidden");
+        document.getElementById("mainAppWrapper").classList.add("hidden");
+      }
+    };
+  </script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => Promise.resolve().catch(() => {}));
+}
+</script>
+<script>
+/* ===== part detail modal (added) ===== */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='.pd-card{cursor:pointer}#pdOv{position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,.78);display:none;align-items:center;justify-content:center;padding:12px}#pdOv.on{display:flex}#pdBox{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative;font-family:inherit}#pdImgWrap{background:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:200px;border-radius:20px 20px 0 0}#pdImg{max-width:100%;max-height:55vh;object-fit:contain;display:block}#pdClose{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(15,23,42,.8);color:#fff;font-size:20px;cursor:pointer;z-index:2}#pdBody{padding:16px 18px 18px}#pdBody table{width:100%;border-collapse:collapse;font-size:14px}#pdBody td{padding:7px 0;word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid #e2e8f0;vertical-align:top}#pdBody td:first-child{color:#64748b;width:42%;font-weight:600}#pdAct{display:flex;gap:8px;margin-top:14px}#pdAct button{flex:1;padding:12px;border-radius:12px;border:0;font-weight:800;font-size:15px;cursor:pointer}#pdGo{background:#1d4ed8;color:#fff}#pdCl{background:#e2e8f0;color:#0f172a}.pd-badge{display:inline-block;padding:2px 10px;border-radius:8px;font-size:12px;font-weight:800}';
+  document.head.appendChild(css);
+  var ov=document.createElement('div');ov.id='pdOv';
+  ov.innerHTML='<div id="pdBox" role="dialog" aria-modal="true"><button id="pdClose" aria-label="ปิด">✕</button><a id="pdLink" target="_blank" rel="noopener" title="แตะเพื่อเปิดรูปเต็มขนาดในแท็บใหม่"><div id="pdImgWrap"><img id="pdImg" alt=""></div></a><div id="pdBody"><div id="pdCode" style="font-weight:800;color:#1e40af;font-size:15px"></div><h2 id="pdName" style="font-size:19px;font-weight:800;margin:2px 0 10px;color:#0f172a"></h2><table id="pdTbl"></table><div id="pdAct"><button id="pdGo">เบิกรายการนี้</button><button id="pdCl">ปิด</button></div></div></div>';
+  document.body.appendChild(ov);
+  var cur=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function status(p){var s=Number(p.stock)||0,m=Number(p.min)||0;if(s<=0)return['หมดสต็อก','#fee2e2','#991b1b'];if(s<=m)return['ใกล้หมด (Min)','#fef3c7','#78350f'];return['ปกติ','#d1fae5','#065f46']}
+  var detCache={};
+  function setCell(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v}
+  function fillDetail(d,err){
+    var dash='<span style="color:#94a3b8">-</span>';
+    if(err){['pdType','pdDraw','pdMach','pdSup','pdCost'].forEach(function(i){setCell(i,'<span style="color:#b91c1c">โหลดไม่สำเร็จ</span>')});return}
+    d=d||{};
+    setCell('pdType',d.type?esc(d.type):dash);
+    setCell('pdDraw',d.drawing?esc(d.drawing):dash);
+    setCell('pdMach',d.machine?esc(d.machine):dash);
+    setCell('pdSup',d.supplier?esc(d.supplier):dash);
+    setCell('pdCost',(d.unitCost===''||d.unitCost==null)?dash:Number(d.unitCost).toLocaleString('en-US')+' บาท');
+  }
+  function loadDetail(p){
+    if(detCache[p.id]){fillDetail(detCache[p.id].d);return}
+    var emp=(typeof currentEmp!=='undefined'&&currentEmp)?currentEmp.id:'';
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'detail',empId:emp,partId:p.id})})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(!j.ok)throw new Error(j.error||'error');
+        detCache[p.id]={d:j.detail};
+        if(cur&&cur.id===p.id)fillDetail(j.detail);
+      })
+      .catch(function(){if(cur&&cur.id===p.id)fillDetail(null,true)});
+  }
+  function open(p){
+    cur=p;var im=document.getElementById('pdImg'),lk=document.getElementById('pdLink');
+    if(p.img){im.style.display='block';im.src=p.img;im.alt=p.name||p.id;lk.href=p.img;lk.style.pointerEvents='auto'}
+    else{im.removeAttribute('src');im.style.display='none';lk.removeAttribute('href');lk.style.pointerEvents='none'}
+    document.getElementById('pdImgWrap').style.minHeight=p.img?'200px':'90px';
+    document.getElementById('pdImgWrap').setAttribute('data-noimg',p.img?'':'1');
+    document.getElementById('pdCode').textContent=p.id;
+    document.getElementById('pdName').textContent=p.name||'(ไม่มีชื่อ)';
+    var st=status(p);
+    var tb=document.getElementById('pdTbl');
+    function row(k,v,id){return '<tr><td>'+k+'</td><td'+(id?' id="'+id+'"':'')+'>'+v+'</td></tr>'}
+    var wait='<span style="color:#94a3b8">กำลังโหลด...</span>';
+    tb.innerHTML=
+      row('หมวดหมู่',esc(p.category||'-'))+
+      row('ประเภท (Type)',wait,'pdType')+
+      row('ตำแหน่งจัดเก็บ','📍 '+esc(p.location||'-'))+
+      row('คงเหลือ','<b style="font-size:18px">'+esc(p.stock)+'</b> '+esc(p.unit||'')+' &nbsp;<span class="pd-badge" style="background:'+st[1]+';color:'+st[2]+'">'+st[0]+'</span>')+
+      row('Min / Max',esc(p.min)+' / '+(p.max>=9999?'ไม่จำกัด':esc(p.max))+' '+esc(p.unit||''))+
+      row('Drawing No.',wait,'pdDraw')+
+      row('ใช้กับเครื่องจักร',wait,'pdMach')+
+      row('ผู้ขาย (Supplier)',wait,'pdSup')+
+      row('ราคาต่อหน่วย',wait,'pdCost');
+    loadDetail(p);
+    var go=document.getElementById('pdGo');go.disabled=(Number(p.stock)||0)<=0;go.style.opacity=go.disabled?'.45':'1';go.textContent=go.disabled?'หมดสต็อก — เบิกไม่ได้':'เบิกรายการนี้';
+    ov.classList.add('on');document.body.style.overflow='hidden';
+  }
+  function close(){ov.classList.remove('on');document.body.style.overflow='';cur=null}
+  document.getElementById('pdClose').onclick=close;document.getElementById('pdCl').onclick=close;
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)close()});
+  document.getElementById('pdGo').onclick=function(){var id=cur&&cur.id;close();if(id&&typeof goToIssuePart==='function')goToIssuePart(id)};
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#pdOv'))return;
+    if(e.target.closest('button,a,input,select,textarea'))return;
+    var card=e.target.closest('div.rounded-2xl');if(!card)return;
+    var go=card.querySelector('button[onclick^="goToIssuePart"]');if(!go)return;
+    var m=(go.getAttribute('onclick')||'').match(/goToIssuePart\('([^']+)'\)/);if(!m)return;
+    var p=(typeof parts!=='undefined'?parts:[]).find(function(x){return x.id===m[1]});
+    if(p)open(p);
+  });
+  /* mark cards as clickable */
+  new MutationObserver(function(){document.querySelectorAll('div.rounded-2xl').forEach(function(c){if(!c.classList.contains('pd-card')&&c.querySelector('button[onclick^="goToIssuePart"]'))c.classList.add('pd-card')})}).observe(document.body,{childList:true,subtree:true});
+  window.openPartDetail=function(id){var p=parts.find(function(x){return x.id===id});if(p)open(p)};
+})();
+
+</script>
+</body>
+</html>
