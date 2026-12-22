@@ -32,6 +32,11 @@ textarea{min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:
 .item .sub{font-size:12px;color:#64748b}
 .item.done{background:#f0fdf4;border-color:#86efac}
 .cnt{width:90px;flex:0 0 90px;text-align:center;font-weight:700}
+.th{width:56px;height:56px;flex:0 0 56px;border-radius:10px;object-fit:cover;background:#e2e8f0;cursor:pointer}
+.noimg{width:56px;height:56px;flex:0 0 56px;border-radius:10px;background:#fee2e2;color:#991b1b;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.cam{background:#0ea5e9;padding:12px;min-width:48px}
+.item{flex-wrap:wrap}
+@media(max-width:520px){.item .info{flex-basis:calc(100% - 70px)}}
 .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;background:#e2e8f0;margin-left:4px}
 .tag.a{background:#fde68a}.tag.off{background:#fecaca}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -67,6 +72,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <div class="row" style="margin-top:8px">
       <select id="cCat"><option value="">ทุกหมวด</option></select>
       <select id="cFilter"><option value="">ทั้งหมด</option><option value="todo">ยังไม่ได้นับในรอบนี้</option><option value="done">นับแล้วในรอบนี้</option></select>
+      <select id="cImg"><option value="">รูป: ทั้งหมด</option><option value="no">ไม่มีรูป</option><option value="yes">มีรูปแล้ว</option></select>
     </div>
     <div class="sub" id="cInfo" style="margin-top:6px;font-size:12px;color:#64748b"></div>
   </div>
@@ -142,6 +148,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 
 </main></div>
 <div id="toast"></div>
+<input type="file" id="camInput" accept="image/*" capture="environment" style="display:none">
 <script src="config.js"></script>
 <script>
 (function(){
@@ -205,24 +212,26 @@ $("cReason").addEventListener("input",()=>{
   try{localStorage.setItem("vsm3cf_adm_reason",$("cReason").value)}catch(e){}
 });
 function renderCount(){
-  const q=$("cSearch").value.trim().toLowerCase(),cat=$("cCat").value,f=$("cFilter").value,rs=reasonVal();
+  const q=$("cSearch").value.trim().toLowerCase(),cat=$("cCat").value,f=$("cFilter").value,im=$("cImg").value,rs=reasonVal();
   const doneSet=k=>counted[k]===rs&&rs!=="";
   let list=parts.filter(p=>{
     if(cat&&p.category!==cat)return false;
     if(q&&!((p.id+" "+p.name+" "+p.location).toLowerCase().includes(q)))return false;
     if(f==="done"&&!doneSet(p.id))return false;
     if(f==="todo"&&doneSet(p.id))return false;
+    if(im==="no"&&p.img)return false;
+    if(im==="yes"&&!p.img)return false;
     return true;
   });
-  const total=parts.length,nd=parts.filter(p=>doneSet(p.id)).length;
-  $("cInfo").textContent="นับแล้วในรอบนี้ "+nd+" / "+total+" รายการ · แสดง "+Math.min(list.length,60)+" จาก "+list.length;
+  const total=parts.length,nd=parts.filter(p=>doneSet(p.id)).length,ni=parts.filter(p=>!p.img).length;
+  $("cInfo").textContent="นับแล้วในรอบนี้ "+nd+" / "+total+" รายการ · ไม่มีรูป "+ni+" รายการ · แสดง "+Math.min(list.length,60)+" จาก "+list.length;
   $("cList").innerHTML=list.slice(0,60).map(p=>
-    '<div class="item'+(doneSet(p.id)?' done':'')+'" data-id="'+esc(p.id)+'"><div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div>'+
+    '<div class="item'+(doneSet(p.id)?' done':'')+'" data-id="'+esc(p.id)+'">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div>'+
     '<div class="sub">'+esc(p.location||"-")+' · ในระบบ <b>'+esc(p.stock)+'</b> '+esc(p.unit)+(doneSet(p.id)?' · ✓ นับแล้ว':'')+'</div></div>'+
     '<input class="cnt" type="number" min="0" inputmode="numeric" placeholder="นับได้" value="'+(doneSet(p.id)?esc(p.stock):'')+'">'+
-    '<button class="btn ok sv">บันทึก</button></div>').join("")||'<div class="card">ไม่พบรายการ</div>';
+    '<button class="btn cam" title="ถ่าย/เปลี่ยนรูป">📷</button><button class="btn ok sv">บันทึก</button></div>').join("")||'<div class="card">ไม่พบรายการ</div>';
 }
-["cSearch","cCat","cFilter","cReason"].forEach(i=>$(i).addEventListener("input",renderCount));
+["cSearch","cCat","cFilter","cImg","cReason"].forEach(i=>$(i).addEventListener("input",renderCount));
 $("cList").addEventListener("click",async e=>{
   const b=e.target.closest(".sv");if(!b)return;
   const it=b.closest(".item"),id=it.dataset.id,v=it.querySelector(".cnt").value.trim();
@@ -235,6 +244,31 @@ $("cList").addEventListener("click",async e=>{
   const p=parts.find(x=>x.id===id);if(p)p.stock=r.part.stock;
   counted[id]=reasonVal();try{localStorage.setItem("vsm3cf_adm_counted",JSON.stringify(counted))}catch(e){}
   toast("บันทึกแล้ว: "+id+" = "+v);renderCount();
+});
+// ---------- ถ่ายรูป / อัปรูป
+let camPart=null;
+$("cList").addEventListener("click",e=>{
+  const b=e.target.closest(".cam");if(!b)return;
+  camPart=b.closest(".item").dataset.id;$("camInput").value="";$("camInput").click();
+});
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{ok(im)};im.onerror=()=>no(new Error("เปิดรูปไม่ได้"));im.src=u;});}
+async function shrink(file){   // ย่อรูปในเครื่องก่อนส่ง (ด้านยาวสุด 1280px, JPEG, ไม่เกิน ~550 KB)
+  const im=await loadImg(file);let w=im.naturalWidth,h=im.naturalHeight,max=1280;
+  if(Math.max(w,h)>max){const r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r);}
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  for(const q of [0.82,0.7,0.6,0.5,0.4]){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(b&&b.size<=550*1024)return b;}
+  throw new Error("ย่อรูปแล้วยังใหญ่เกินไป");
+}
+$("camInput").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f||!camPart)return;
+  const id=camPart;toast("กำลังย่อและอัปรูป "+id+" …",20000);
+  try{
+    const blob=await shrink(f);
+    const r=await fetch(API_URL+"img/"+encodeURIComponent(id),{method:"PUT",headers:{"X-Emp-Id":emp.id,"Content-Type":"image/jpeg"},body:blob}).then(r=>r.json());
+    if(!r.ok)throw new Error(r.error||"อัปรูปไม่สำเร็จ");
+    const p=parts.find(x=>x.id===id);if(p)p.img=r.img;
+    toast("อัปรูปแล้ว: "+id+" ("+Math.round(blob.size/1024)+" KB)");renderCount();
+  }catch(err){toast(String(err.message||err),5000)}
 });
 // ---------- นำเข้า
 // แยกข้อความที่คัดลอกจาก Excel (TAB) หรือ CSV เป็นแถว/ช่อง รองรับช่องที่มีขึ้นบรรทัดใหม่ซึ่ง Excel ใส่ "..." ครอบไว้
@@ -322,7 +356,7 @@ function renderPartList(){
   const q=$("pSearch").value.trim().toLowerCase();
   if(!q){$("pList").innerHTML='<div class="sub" style="color:#64748b">พิมพ์เพื่อค้นหา</div>';return}
   $("pList").innerHTML=parts.filter(p=>(p.id+" "+p.name).toLowerCase().includes(q)).slice(0,20).map(p=>
-    '<div class="item"><div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div><div class="sub">'+esc(p.category)+' · '+esc(p.location)+'</div></div><button class="btn gray ed" data-id="'+esc(p.id)+'">แก้ไข</button></div>').join("")||'<div class="sub">ไม่พบ</div>';
+    '<div class="item">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div><div class="sub">'+esc(p.category)+' · '+esc(p.location)+'</div></div><button class="btn gray ed" data-id="'+esc(p.id)+'">แก้ไข</button></div>').join("")||'<div class="sub">ไม่พบ</div>';
 }
 $("pSearch").addEventListener("input",renderPartList);
 function openPart(p){
