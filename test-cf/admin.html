@@ -44,6 +44,25 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 .msg{padding:10px;border-radius:10px;margin:8px 0;font-size:14px}
 .msg.e{background:#fee2e2;color:#991b1b}.msg.o{background:#dcfce7;color:#166534}.msg.i{background:#e0f2fe;color:#075985}
 .hide{display:none}
+/* ---- ฉลาก QR ---- */
+#printArea{display:none}
+.qrsheet{width:210mm;padding:10mm 15mm;display:grid;grid-template-columns:repeat(3,60mm);grid-auto-rows:30mm;align-content:start;background:#fff}
+.lbl{width:60mm;height:30mm;display:flex;border:0.2mm dashed #94a3b8;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.lbl .q{width:30mm;height:30mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1mm}
+.lbl .q svg{width:23mm;height:23mm;display:block}
+.lbl .q b{font:700 3.2mm/1.1 Arial,sans-serif;margin-top:0.6mm;letter-spacing:0.1mm;white-space:nowrap}
+.lbl .ph{width:30mm;height:30mm;display:flex;align-items:center;justify-content:center;border-left:0.2mm solid #e2e8f0;padding:1mm}
+.lbl .ph img{max-width:28mm;max-height:28mm;object-fit:contain}
+.lbl .ph span{font:2.4mm/1.2 sans-serif;color:#64748b;text-align:center;word-break:break-word}
+#qrPreview .qrsheet{transform-origin:top left;box-shadow:0 1px 4px #0003;margin-top:8px}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  .qrsheet{break-after:page;page-break-after:always}
+  .qrsheet:last-child{break-after:auto;page-break-after:auto}
+}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:90%;display:none}
 </style>
 </head>
@@ -58,6 +77,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
   <button data-t="parts">อะไหล่</button>
   <button data-t="emps">พนักงาน</button>
   <button data-t="mach">เครื่องจักร</button>
+  <button data-t="qr">พิมพ์ QR</button>
   <button data-t="audit">ประวัติแก้ไข</button>
 </nav>
 <main>
@@ -141,6 +161,28 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
   </div>
 </section>
 
+<section id="t-qr" class="hide">
+  <div class="card">
+    <h2>พิมพ์ฉลาก QR (A4 · ดวงละ 6×3 ซม. · 27 ดวงต่อแผ่น)</h2>
+    <div class="msg i">ครึ่งซ้าย = QR + รหัสพาร์ต, ครึ่งขวา = รูปพาร์ต · สแกนด้วยกล้องมือถือจะเปิดหน้าเบิกพาร์ตนั้น หรือสแกนในปุ่มสแกนของระบบก็ได้ · ตอนสั่งพิมพ์ให้เลือกขนาด 100% (ไม่ย่อ/ไม่ Fit)</div>
+    <label>ลิงก์ที่ใส่ใน QR (หน้าเว็บที่จะเปิดเมื่อสแกน)</label>
+    <input id="qBase">
+    <div class="row" style="margin-top:8px">
+      <input id="qSearch" placeholder="ค้นหา รหัส / ชื่อ / ตำแหน่ง (เช่น B-01)">
+      <select id="qCat"><option value="">ทุกหมวด</option></select>
+      <select id="qImg"><option value="">รูป: ทั้งหมด</option><option value="yes">มีรูปแล้ว</option><option value="no">ไม่มีรูป</option></select>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn gray" id="qAll">เลือกทั้งหมดที่แสดง</button>
+      <button class="btn gray" id="qNone">ล้างที่เลือก</button>
+      <button class="btn ok" id="qPrint">🖨 พิมพ์ฉลากที่เลือก</button>
+    </div>
+    <div class="sub" id="qInfo" style="margin-top:6px;font-size:13px;color:#334155"></div>
+  </div>
+  <div id="qList"></div>
+  <div class="card"><h2>ตัวอย่างฉลาก</h2><div id="qPreview" style="overflow:auto"></div></div>
+</section>
+
 <section id="t-audit" class="hide">
   <div class="card"><h2>ประวัติการแก้ไขของแอดมิน (ล่าสุด 200 รายการ)</h2><button class="btn gray" id="aReload">โหลดใหม่</button>
     <div style="overflow-x:auto;margin-top:8px"><table id="aTable"></table></div></div>
@@ -148,8 +190,10 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 
 </main></div>
 <div id="toast"></div>
+<div id="printArea"></div>
 <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none">
 <script src="config.js"></script>
+<script src="qrlib.js"></script>
 <script>
 (function(){
 "use strict";
@@ -194,11 +238,12 @@ async function reloadParts(){
 $("nav").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   [...$("nav").children].forEach(x=>x.classList.toggle("on",x===b));
-  ["count","import","parts","emps","mach","audit"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.t));
+  ["count","import","parts","emps","mach","qr","audit"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.t));
   if(b.dataset.t==="emps")loadEmps();
   if(b.dataset.t==="mach")renderMach();
   if(b.dataset.t==="audit")loadAudit();
   if(b.dataset.t==="parts")renderPartList();
+  if(b.dataset.t==="qr")renderQrList();
 });
 // ---------- นับสต็อก
 function fillCats(){
@@ -420,6 +465,62 @@ $("mAdd").onclick=async()=>{
   const r=await api("adminUpsertMachine",{name:n,active:true});
   if(!r.ok){toast(r.error);return}
   $("mName").value="";await reloadParts();renderMach();toast("เพิ่มแล้ว");
+};
+// ---------- พิมพ์ฉลาก QR
+const QR_SEL_KEY="vsm3cf_adm_qrsel";
+let qrSel=new Set();try{qrSel=new Set(JSON.parse(localStorage.getItem(QR_SEL_KEY)||"[]"))}catch(e){}
+function saveQrSel(){try{localStorage.setItem(QR_SEL_KEY,JSON.stringify([...qrSel]))}catch(e){}}
+(function(){
+  let base="https://ministorevsm3.github.io/Mini-Store-VSM3/";
+  try{base=localStorage.getItem("vsm3cf_adm_qrbase")||base}catch(e){}
+  $("qBase").value=base;
+  $("qBase").addEventListener("change",()=>{try{localStorage.setItem("vsm3cf_adm_qrbase",$("qBase").value.trim())}catch(e){};renderQrPreview()});
+})();
+function qrUrl(id){let b=$("qBase").value.trim()||"https://ministorevsm3.github.io/Mini-Store-VSM3/";return b+(b.indexOf("?")>=0?"&":"?")+"p="+encodeURIComponent(id)}
+function qrFiltered(){
+  const q=$("qSearch").value.trim().toLowerCase(),cat=$("qCat").value,im=$("qImg").value;
+  return parts.filter(p=>{
+    if(cat&&p.category!==cat)return false;
+    if(im==="yes"&&!p.img)return false; if(im==="no"&&p.img)return false;
+    if(q&&!((p.id+" "+p.name+" "+(p.location||"")).toLowerCase().includes(q)))return false;
+    return true;
+  });
+}
+function renderQrList(){
+  const cats=[...new Set(parts.map(p=>p.category||"").filter(Boolean))].sort(),cur=$("qCat").value;
+  $("qCat").innerHTML='<option value="">ทุกหมวด</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join("");$("qCat").value=cats.includes(cur)?cur:"";
+  const list=qrFiltered();
+  $("qInfo").innerHTML="เลือกไว้ <b>"+qrSel.size+"</b> ดวง ("+Math.ceil(qrSel.size/27)+" แผ่น A4) · แสดง "+Math.min(list.length,100)+" จาก "+list.length;
+  $("qList").innerHTML=list.slice(0,100).map(p=>'<label class="item" style="cursor:pointer"><input type="checkbox" class="qc" data-id="'+esc(p.id)+'" '+(qrSel.has(p.id)?"checked":"")+' style="width:24px;height:24px;flex:0 0 24px">'+
+    (p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+
+    '<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div><div class="sub">'+esc(p.location||"-")+' · '+esc(p.category||"")+'</div></div></label>').join("")||'<div class="card">ไม่พบรายการ</div>';
+  renderQrPreview();
+}
+["qSearch","qCat","qImg"].forEach(i=>$(i).addEventListener("input",renderQrList));
+$("qList").addEventListener("change",e=>{const c=e.target.closest(".qc");if(!c)return;if(c.checked)qrSel.add(c.dataset.id);else qrSel.delete(c.dataset.id);saveQrSel();
+  $("qInfo").querySelector("b").textContent=qrSel.size;renderQrPreview();});
+$("qAll").onclick=()=>{qrFiltered().forEach(p=>qrSel.add(p.id));saveQrSel();renderQrList()};
+$("qNone").onclick=()=>{qrSel.clear();saveQrSel();renderQrList()};
+function labelHtml(p){
+  return '<div class="lbl"><div class="q">'+window.makeQrSvg(qrUrl(p.id),"M")+'<b>'+esc(p.id)+'</b></div>'+
+    '<div class="ph">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'<span>'+esc(p.name)+'</span>')+'</div></div>';
+}
+function sheetsHtml(list){let h="";for(let i=0;i<list.length;i+=27)h+='<div class="qrsheet">'+list.slice(i,i+27).map(labelHtml).join("")+'</div>';return h}
+function selectedParts(){return parts.filter(p=>qrSel.has(p.id)).sort((a,b)=>String(a.location||"").localeCompare(String(b.location||""))||a.id.localeCompare(b.id))}
+function renderQrPreview(){
+  const list=selectedParts().slice(0,6);
+  if(!list.length){$("qPreview").innerHTML='<div class="sub" style="color:#64748b">เลือกพาร์ตด้านบนเพื่อดูตัวอย่าง</div>';return}
+  $("qPreview").innerHTML='<div class="qrsheet" style="padding:4mm;width:auto;display:inline-grid">'+list.map(labelHtml).join("")+'</div>'+(qrSel.size>6?'<div class="sub">แสดง 6 ดวงแรก</div>':'');
+}
+$("qPrint").onclick=async()=>{
+  const list=selectedParts();
+  if(!list.length){toast("ยังไม่ได้เลือกพาร์ต");return}
+  $("printArea").innerHTML=sheetsHtml(list);
+  toast("กำลังโหลดรูป "+list.length+" ดวง …",15000);
+  const imgs=[...$("printArea").querySelectorAll("img")];
+  await Promise.race([Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,15000))]);
+  toast("เปิดหน้าต่างพิมพ์ · เลือกขนาด 100% / ไม่ย่อ",4000);
+  setTimeout(()=>window.print(),300);
 };
 // ---------- ประวัติแก้ไข
 async function loadAudit(){

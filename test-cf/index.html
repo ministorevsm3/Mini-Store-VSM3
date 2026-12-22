@@ -2709,7 +2709,7 @@
       }
     }
 
-    const APP_VERSION = "0.1.0-cf-test";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const APP_VERSION = "0.2.0-cf-test";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
     const FRONT_API = "0.1";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
     let dataVer = null, backendVer = "";
     function updateVersionBadge() {
@@ -3673,7 +3673,7 @@
 
     function handleQrScanSuccess(decodedText) {
       closeQrScanner();
-      const code = decodedText.trim();
+      const code = qrToPartId(decodedText);
       showToast(`📷 สแกนพบพาร์ต: ${code}`, "info");
 
       if (qrScanTargetMode === "issue") {
@@ -3808,6 +3808,36 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   /* mark cards as clickable */
   new MutationObserver(function(){document.querySelectorAll('div.rounded-2xl').forEach(function(c){if(!c.classList.contains('pd-card')&&c.querySelector('button[onclick^="goToIssuePart"]'))c.classList.add('pd-card')})}).observe(document.body,{childList:true,subtree:true});
   window.openPartDetail=function(id){var p=parts.find(function(x){return x.id===id});if(p)open(p)};
+})();
+
+</script>
+<script>
+
+function qrToPartId(t){
+  t=String(t||"").trim();
+  try{ if(/^https?:\/\//i.test(t)){ const u=new URL(t); const v=u.searchParams.get("p"); if(v) return v.trim(); } }catch(e){}
+  const m=/[?&]p=([^&#]+)/.exec(t); if(m){ try{return decodeURIComponent(m[1]).trim();}catch(e){return m[1].trim();} }
+  return t;
+}
+(function(){
+  let want=null; try{ want=new URLSearchParams(location.search).get("p"); }catch(e){}
+  if(!want) return;
+  want=want.trim();
+  try{ history.replaceState(null,"",location.pathname); }catch(e){}
+  try{ sessionStorage.setItem("vsm3cf_pending_part",want); }catch(e){}
+  let tries=0;
+  const t=setInterval(function(){
+    tries++;
+    if(typeof currentEmp!=="undefined" && currentEmp && typeof parts!=="undefined" && parts && parts.length){
+      clearInterval(t);
+      try{ sessionStorage.removeItem("vsm3cf_pending_part"); }catch(e){}
+      if(parts.some(function(p){return p.id.toLowerCase()===want.toLowerCase();})) goToIssuePart(want);
+      else showToast('ไม่พบรหัสพาร์ต "'+want+'" ในระบบ', "error");
+    } else if(tries===4 && !(typeof currentEmp!=="undefined" && currentEmp)){
+      try{ showToast("เข้าสู่ระบบก่อน แล้วระบบจะเปิดพาร์ต "+want+" ให้", "info"); }catch(e){}
+    }
+    if(tries>2400) clearInterval(t);   // รอได้ถึง ~12 นาที (เผื่อเวลาล็อกอิน)
+  },300);
 })();
 
 </script>
