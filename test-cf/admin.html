@@ -125,7 +125,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
   </div>
   <div class="card hide" id="pForm">
     <h2 id="pTitle">อะไหล่</h2>
-    <div class="row"><div><label>รหัสพาร์ต</label><input id="fId"></div><div><label>หน่วย</label><input id="fUnit" placeholder="เช่น ชิ้น"></div></div>
+    <div class="row"><div><label>รหัสพาร์ต</label><input id="fId" autocomplete="off"><div id="fIdWarn" class="msg e hide" style="margin:6px 0 0;font-size:13px"></div></div><div><label>หน่วย</label><input id="fUnit" placeholder="เช่น ชิ้น"></div></div>
     <label>ชื่อ</label><input id="fName">
     <div class="row"><div><label>หมวด</label><input id="fCat"></div><div><label>ตำแหน่งเก็บ</label><input id="fLoc"></div></div>
     <div class="row">
@@ -407,7 +407,7 @@ $("pSearch").addEventListener("input",renderPartList);
 function openPart(p){
   editingPart=p?p.id:null;$("pForm").classList.remove("hide");
   $("pTitle").textContent=p?"แก้ไข "+p.id:"เพิ่มอะไหล่ใหม่";
-  $("fId").value=p?p.id:"";$("fId").disabled=!!p;
+  $("fId").value=p?p.id:"";$("fId").disabled=!!p;$("fIdWarn").classList.add("hide");
   $("fName").value=p?p.name:"";$("fCat").value=p?p.category:"";$("fLoc").value=p?p.location:"";
   $("fUnit").value=p?p.unit:"";$("fMin").value=p?p.min:"";
   $("fIssueMax").value=p&&p.max<9999?p.max:"";$("fMaxStock").value=p?p.maxStock:"";
@@ -418,14 +418,33 @@ function openPart(p){
 $("pList").addEventListener("click",e=>{const b=e.target.closest(".ed");if(b)openPart(parts.find(p=>p.id===b.dataset.id))});
 $("pNew").onclick=()=>openPart(null);
 $("fCancel").onclick=()=>$("pForm").classList.add("hide");
+function findPartId(id){id=String(id||"").trim().toLowerCase();return id?parts.find(x=>x.id.toLowerCase()===id):null}
+$("fId").addEventListener("input",()=>{
+  if(editingPart)return;
+  const ex=findPartId($("fId").value),w=$("fIdWarn");
+  if(ex){w.innerHTML="⚠ รหัสนี้มีอยู่แล้ว: <b>"+esc(ex.id)+"</b> · "+esc(ex.name)+" · "+esc(ex.location||"-")+' <a href="#" id="fGoEdit">เปิดแก้ไขพาร์ตนี้แทน</a>';w.classList.remove("hide");
+    $("fGoEdit").onclick=e=>{e.preventDefault();openPart(ex)};}
+  else w.classList.add("hide");
+});
+async function savePart(part,overwrite){
+  const r=await api("adminUpsertPart",{part:part,mode:editingPart?"edit":"add",overwrite:!!overwrite});
+  if(r.exists&&!overwrite){
+    const x=r.existing||{};
+    const msg="⚠ รหัส "+x.id+" มีอยู่แล้วในระบบ\n\n"+
+      "พาร์ตเดิม: "+(x.name||"-")+"\nตำแหน่ง: "+(x.location||"-")+" · คงเหลือ "+x.stock+" "+(x.unit||"")+(x.active===false?"\n(พาร์ตนี้ถูกปิดใช้งานอยู่)":"")+
+      "\n\nกด OK = เขียนทับข้อมูลพาร์ตเดิมด้วยข้อมูลใหม่ (ชื่อ หมวด ตำแหน่ง ฯลฯ · สต็อกเดิมไม่เปลี่ยน)\nกด Cancel = ยกเลิก กลับไปแก้รหัส";
+    if(confirm(msg))return savePart(part,true);
+    toast("ยกเลิกแล้ว ยังไม่ได้บันทึก");$("fId").focus();return;
+  }
+  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
+  toast(overwrite?"เขียนทับพาร์ต "+part.id+" แล้ว":"บันทึกแล้ว");$("pForm").classList.add("hide");await reloadParts();renderPartList();renderCount();
+}
 $("fSave").onclick=async()=>{
   const part={id:$("fId").value.trim(),name:$("fName").value.trim(),category:$("fCat").value.trim(),location:$("fLoc").value.trim(),
     unit:$("fUnit").value.trim(),min:$("fMin").value,issueMax:$("fIssueMax").value,maxStock:$("fMaxStock").value,
     stock:$("fStock").value,img:$("fImg").value.trim(),active:$("fActive").checked};
   if(!part.id||!part.name){toast("กรุณากรอกรหัสและชื่อ");return}
-  const r=await api("adminUpsertPart",{part:part});
-  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
-  toast("บันทึกแล้ว");$("pForm").classList.add("hide");await reloadParts();renderPartList();renderCount();
+  await savePart(part,false);
 };
 // ---------- พนักงาน
 async function loadEmps(){
@@ -498,7 +517,8 @@ function renderQrList(){
 }
 ["qSearch","qCat","qImg"].forEach(i=>$(i).addEventListener("input",renderQrList));
 $("qList").addEventListener("change",e=>{const c=e.target.closest(".qc");if(!c)return;if(c.checked)qrSel.add(c.dataset.id);else qrSel.delete(c.dataset.id);saveQrSel();
-  $("qInfo").querySelector("b").textContent=qrSel.size;renderQrPreview();});
+  updQrInfo();renderQrPreview();});
+function updQrInfo(){const n=qrFiltered().length;$("qInfo").innerHTML="เลือกไว้ <b>"+qrSel.size+"</b> ดวง ("+Math.ceil(qrSel.size/27)+" แผ่น A4) · แสดง "+Math.min(n,100)+" จาก "+n;}
 $("qAll").onclick=()=>{qrFiltered().forEach(p=>qrSel.add(p.id));saveQrSel();renderQrList()};
 $("qNone").onclick=()=>{qrSel.clear();saveQrSel();renderQrList()};
 function labelHtml(p){
