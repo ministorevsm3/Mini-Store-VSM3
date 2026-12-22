@@ -471,12 +471,12 @@ const QR_SEL_KEY="vsm3cf_adm_qrsel";
 let qrSel=new Set();try{qrSel=new Set(JSON.parse(localStorage.getItem(QR_SEL_KEY)||"[]"))}catch(e){}
 function saveQrSel(){try{localStorage.setItem(QR_SEL_KEY,JSON.stringify([...qrSel]))}catch(e){}}
 (function(){
-  let base="https://ministorevsm3.github.io/Mini-Store-VSM3/";
+  let base=new URL("./",location.href).href;   // ค่าเริ่มต้น = โฟลเดอร์ของระบบที่กำลังใช้ (ทดสอบ → test-cf, จริง → หน้าหลัก)
   try{base=localStorage.getItem("vsm3cf_adm_qrbase")||base}catch(e){}
   $("qBase").value=base;
   $("qBase").addEventListener("change",()=>{try{localStorage.setItem("vsm3cf_adm_qrbase",$("qBase").value.trim())}catch(e){};renderQrPreview()});
 })();
-function qrUrl(id){let b=$("qBase").value.trim()||"https://ministorevsm3.github.io/Mini-Store-VSM3/";return b+(b.indexOf("?")>=0?"&":"?")+"p="+encodeURIComponent(id)}
+function qrUrl(id){let b=$("qBase").value.trim()||new URL("./",location.href).href;return b+(b.indexOf("?")>=0?"&":"?")+"p="+encodeURIComponent(id)}
 function qrFiltered(){
   const q=$("qSearch").value.trim().toLowerCase(),cat=$("qCat").value,im=$("qImg").value;
   return parts.filter(p=>{
