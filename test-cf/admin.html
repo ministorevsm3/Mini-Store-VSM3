@@ -81,6 +81,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <textarea id="iText" placeholder="รหัสพาร์ต[TAB]จำนวน&#10;AB-001	12&#10;AB-002	0"></textarea>
     <label>หรือเลือกไฟล์ CSV / TXT</label>
     <input type="file" id="iFile" accept=".csv,.txt,.tsv">
+    <label><input type="checkbox" id="iBlank0" checked style="width:auto"> ช่องจำนวนที่ว่าง ให้นับเป็น 0</label>
     <label>เหตุผล / รอบการนับ</label>
     <input id="iReason" placeholder="เช่น นำเข้าผลนับสต็อก 21/12/69">
     <div style="margin-top:10px"><button class="btn" id="iPreview">ดูตัวอย่าง</button></div>
@@ -236,15 +237,21 @@ $("cList").addEventListener("click",async e=>{
   toast("บันทึกแล้ว: "+id+" = "+v);renderCount();
 });
 // ---------- นำเข้า
+let skipInfo={placeholder:0,blankTo0:0};
 function parseRows(t){
-  const out=[];
+  const out=[],blank0=$("iBlank0").checked;
+  skipInfo={placeholder:0,blankTo0:0};
   t.replace(/^\uFEFF/,"").split(/\r?\n/).forEach(line=>{
     if(!line.trim())return;
     let c=line.indexOf("\t")>=0?line.split("\t"):line.split(",");
     c=c.map(x=>x.trim().replace(/^"|"$/g,""));
-    out.push({id:c[0]||"",stock:c.length>1?c[1]:""});
+    const id=c[0]||"";
+    if(!id||/^x+$/i.test(id)||id==="-"){skipInfo.placeholder++;return;}   // แถวเว้นที่ไว้ เช่น XXX
+    let st=c.length>1?c[1].replace(/,/g,""):"";
+    out.push({id:id,stock:st});
   });
   if(out.length&&!/^\d+$/.test(String(out[0].stock))&&out[0].stock!=="")out.shift(); // ข้ามบรรทัดหัวตาราง
+  if(blank0)out.forEach(r=>{if(r.stock===""){r.stock="0";skipInfo.blankTo0++;}});
   return out;
 }
 $("iFile").addEventListener("change",e=>{
@@ -264,7 +271,9 @@ async function doImport(commit){
   }
   lastRows=rows;
   const s=r.summary;
-  let h='<div class="card"><h2>ตัวอย่างก่อนบันทึก</h2><div class="msg i">จะแก้ <b>'+s.changes+'</b> · เท่าเดิม '+s.same+' · ไม่พบรหัส <b>'+s.unknown+'</b> · แถวผิด <b>'+s.bad+'</b></div>';
+  let h='<div class="card"><h2>ตัวอย่างก่อนบันทึก</h2><div class="msg i">จะแก้ <b>'+s.changes+'</b> · เท่าเดิม '+s.same+' · ไม่พบรหัส <b>'+s.unknown+'</b> · แถวผิด <b>'+s.bad+'</b>'+
+    (skipInfo.blankTo0?'<br>ช่องว่างที่นับเป็น 0: '+skipInfo.blankTo0+' แถว':'')+
+    (skipInfo.placeholder?'<br>ข้ามแถวที่ไม่มีรหัสหรือเป็น XXX: '+skipInfo.placeholder+' แถว':'')+'</div>';
   if(r.unknown.length)h+='<div class="msg e">รหัสที่ไม่มีในระบบ: '+r.unknown.slice(0,50).map(esc).join(", ")+(r.unknown.length>50?" …":"")+'</div>';
   if(r.bad.length)h+='<div class="msg e">แถวที่ผิด: '+r.bad.slice(0,30).map(b=>"แถว "+b.row+" "+esc(b.id||"")+" ("+esc(b.why)+")").join("; ")+'</div>';
   if(r.changes.length)h+='<div style="overflow-x:auto"><table><tr><th>รหัส</th><th>ชื่อ</th><th>เดิม</th><th>ใหม่</th></tr>'+
