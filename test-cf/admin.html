@@ -76,7 +76,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 <section id="t-import" class="hide">
   <div class="card">
     <h2>นำเข้าสต็อกจาก Excel</h2>
-    <div class="msg i">ใน Excel ให้คัดลอก 2 คอลัมน์ (รหัสพาร์ต, จำนวน) แล้ววางลงช่องด้านล่าง หรือเลือกไฟล์ CSV ระบบจะแสดงตัวอย่างก่อน ยังไม่บันทึกจนกว่าจะกดยืนยัน</div>
+    <div class="msg i">ใน Excel คัดลอกทั้งตาราง (รวมแถวหัวตารางที่มี “Code” และ “Q'ty”) หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, จำนวน) แล้ววางลงช่องด้านล่าง → กด “ดูตัวอย่าง” → ถ้าไม่มีข้อผิดพลาด จะมีปุ่ม “ยืนยันบันทึก” ขึ้นด้านล่าง</div>
     <label>วางข้อมูลที่นี่</label>
     <textarea id="iText" placeholder="รหัสพาร์ต[TAB]จำนวน&#10;AB-001	12&#10;AB-002	0"></textarea>
     <label>หรือเลือกไฟล์ CSV / TXT</label>
@@ -237,17 +237,44 @@ $("cList").addEventListener("click",async e=>{
   toast("บันทึกแล้ว: "+id+" = "+v);renderCount();
 });
 // ---------- นำเข้า
+// แยกข้อความที่คัดลอกจาก Excel (TAB) หรือ CSV เป็นแถว/ช่อง รองรับช่องที่มีขึ้นบรรทัดใหม่ซึ่ง Excel ใส่ "..." ครอบไว้
+function splitTable(t){
+  const firstLine=t.split(/\r?\n/)[0]||"";
+  const sep=firstLine.indexOf("\t")>=0?"\t":",";
+  const rows=[];let row=[],f="",i=0,q=false,start=true;
+  while(i<t.length){
+    const ch=t[i];
+    if(q){
+      if(ch==='"'){ if(t[i+1]==='"'){f+='"';i+=2;continue;} q=false;i++;continue; }
+      f+=ch;i++;continue;
+    }
+    if(start&&ch==='"'){q=true;start=false;i++;continue;}
+    if(ch===sep){row.push(f);f="";start=true;i++;continue;}
+    if(ch==="\r"){i++;continue;}
+    if(ch==="\n"){row.push(f);rows.push(row);row=[];f="";start=true;i++;continue;}
+    f+=ch;start=false;i++;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
 let skipInfo={placeholder:0,blankTo0:0};
 function parseRows(t){
   const out=[],blank0=$("iBlank0").checked;
-  skipInfo={placeholder:0,blankTo0:0};
-  t.replace(/^\uFEFF/,"").split(/\r?\n/).forEach(line=>{
-    if(!line.trim())return;
-    let c=line.indexOf("\t")>=0?line.split("\t"):line.split(",");
-    c=c.map(x=>x.trim().replace(/^"|"$/g,""));
-    const id=c[0]||"";
+  skipInfo={placeholder:0,blankTo0:0,cols:""};
+  let ci=0,si=1,headerFound=false;
+  splitTable(t.replace(/^\uFEFF/,"")).forEach(c0=>{
+    if(!c0.join("").trim())return;
+    let c=c0.map(x=>x.trim());
+    if(!headerFound&&c.length>2){   // วางมาหลายคอลัมน์: หาคอลัมน์รหัสและจำนวนจากหัวตาราง
+      const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
+      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสพาร์ต"||x==="partcode");
+      const b=low.findIndex(x=>x==="q'ty"||x==="qty"||x==="stock"||x==="จำนวน"||x==="คงเหลือ");
+      if(a>=0&&b>=0){ci=a;si=b;headerFound=true;skipInfo.cols="ใช้คอลัมน์ “"+c[a]+"” เป็นรหัส และ “"+c[b]+"” เป็นจำนวน";return;}
+    }
+    if(c.length>2&&!headerFound){skipInfo.cols="NOHEADER";}
+    const id=c[ci]||"";
     if(!id||/^x+$/i.test(id)||id==="-"){skipInfo.placeholder++;return;}   // แถวเว้นที่ไว้ เช่น XXX
-    let st=c.length>1?c[1].replace(/,/g,""):"";
+    let st=c.length>si?String(c[si]).replace(/,/g,""):"";
     out.push({id:id,stock:st});
   });
   if(out.length&&!/^\d+$/.test(String(out[0].stock))&&out[0].stock!=="")out.shift(); // ข้ามบรรทัดหัวตาราง
@@ -262,6 +289,7 @@ let lastRows=null;
 async function doImport(commit){
   const rows=lastRows||parseRows($("iText").value);
   if(!rows.length){toast("ไม่มีข้อมูล");return}
+  if(skipInfo.cols==="NOHEADER"){$("iResult").innerHTML='<div class="msg e">วางมาหลายคอลัมน์แต่ไม่พบหัวตาราง “Code” และ “Q\'ty” กรุณาคัดลอกแถวหัวตารางมาด้วย หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, จำนวน)</div>';return}
   const r=await api("adminImportStock",{rows:rows,commit:!!commit,reason:$("iReason").value.trim()});
   const box=$("iResult");
   if(!r.ok){box.innerHTML='<div class="msg e">'+esc(r.error||"ผิดพลาด")+'</div>';return}
@@ -272,6 +300,7 @@ async function doImport(commit){
   lastRows=rows;
   const s=r.summary;
   let h='<div class="card"><h2>ตัวอย่างก่อนบันทึก</h2><div class="msg i">จะแก้ <b>'+s.changes+'</b> · เท่าเดิม '+s.same+' · ไม่พบรหัส <b>'+s.unknown+'</b> · แถวผิด <b>'+s.bad+'</b>'+
+    (skipInfo.cols?'<br>'+esc(skipInfo.cols):'')+
     (skipInfo.blankTo0?'<br>ช่องว่างที่นับเป็น 0: '+skipInfo.blankTo0+' แถว':'')+
     (skipInfo.placeholder?'<br>ข้ามแถวที่ไม่มีรหัสหรือเป็น XXX: '+skipInfo.placeholder+' แถว':'')+'</div>';
   if(r.unknown.length)h+='<div class="msg e">รหัสที่ไม่มีในระบบ: '+r.unknown.slice(0,50).map(esc).join(", ")+(r.unknown.length>50?" …":"")+'</div>';
@@ -280,7 +309,7 @@ async function doImport(commit){
     r.changes.slice(0,200).map(c=>'<tr><td>'+esc(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+c.old+'</td><td><b>'+c.new+'</b></td></tr>').join("")+'</table>'+(r.changes.length>200?'<div class="sub">แสดง 200 แรก</div>':'')+'</div>';
   const can=!s.bad&&!s.unknown&&s.changes>0;
   h+=can?'<button class="btn ok" id="iCommit" style="margin-top:10px">ยืนยันบันทึก '+s.changes+' รายการ</button>':
-    '<div class="msg e">'+(s.changes?'ต้องแก้แถวที่ผิด/รหัสที่ไม่มีก่อนจึงจะบันทึกได้':'ไม่มีรายการที่ต้องแก้')+'</div>';
+    '<div class="msg e">'+(s.changes?'ต้องแก้แถวที่ผิด/รหัสที่ไม่มีก่อนจึงจะบันทึกได้':'ตัวเลขในไฟล์ตรงกับระบบทุกรายการแล้ว จึงไม่มีอะไรต้องบันทึก (ปุ่มบันทึกจะขึ้นเมื่อมีตัวเลขที่ต่างจากระบบ)')+'</div>';
   box.innerHTML=h+'</div>';
   if(can)$("iCommit").onclick=()=>{
     if(!$("iReason").value.trim()){toast("กรุณากรอกเหตุผลก่อนบันทึก");$("iReason").focus();return}
