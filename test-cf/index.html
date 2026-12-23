@@ -1807,7 +1807,7 @@
   </style>
   <script src="config.js"></script>
   <link rel="manifest" href="../manifest.webmanifest" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#14245a" />
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../icon.svg" />
 
@@ -1878,6 +1878,28 @@ header nav.safe-bottom-nav{position:fixed}
 }
 @media (max-width:360px){#coLogo{display:none}}
 </style>
+
+<style id="brandTheme">
+/* หน้าล็อกอิน */
+#loginScreen{background:radial-gradient(1200px 600px at 85% 10%,#2a47a8 0%,transparent 60%),linear-gradient(150deg,#080f26 0%,#14245a 55%,#1d3484 100%)!important;position:relative;overflow:hidden}
+#loginScreen::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 26px,transparent 26px 80px)}
+#loginScreen > div{position:relative;border:none!important;box-shadow:0 20px 50px rgba(0,0,0,.45)!important}
+#loginScreen > div > div:first-child{background:linear-gradient(100deg,#0d1735 0%,#14245a 50%,#233e94 100%)!important;border-bottom:4px solid #f5b51c!important;position:relative;overflow:hidden}
+#loginScreen > div > div:first-child::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 18px,transparent 18px 52px)}
+#loginScreen > div > div:first-child > *{position:relative}
+#loginLogo{width:76px;height:76px;border-radius:20px;margin:0 auto;display:block;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#loginScreen .bg-blue-600{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.25)}
+#loginCo{display:flex;justify-content:center;padding-top:4px;border-top:1px solid #e2e8f0;margin-top:4px}
+#loginCo img{height:20px;margin-top:14px;opacity:.95}
+/* สีหลักให้เป็นโทนน้ำเงินเดียวกับโลโก้ */
+.bg-blue-700{background-color:#233e94!important}
+.hover\:bg-blue-800:hover,.bg-blue-800{background-color:#1a2d6b!important}
+.text-blue-800,.text-blue-700{color:#233e94!important}
+.focus\:border-blue-600:focus{border-color:#233e94!important}
+.tab-active{background:linear-gradient(135deg,#233e94,#14245a)!important}
+header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;backdrop-filter:blur(4px)}
+#loginScreen button.bg-blue-700{background:linear-gradient(135deg,#2e4fb8,#1a2d6b)!important}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <div id="testBanner" style="background:#f97316;color:#fff;text-align:center;font:700 12px sans-serif;padding:4px 8px">โหมดทดสอบ (หลังบ้าน Cloudflare · 507 พาร์ต) — ข้อมูลแยกจากระบบจริง · <span id="verBadge"></span></div>
@@ -1889,11 +1911,7 @@ header nav.safe-bottom-nav{position:fixed}
     <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
       <!-- Login Header -->
       <div class="bg-slate-900 text-white p-6 text-center space-y-2 border-b-4 border-amber-500">
-        <div class="w-16 h-16 bg-amber-500 text-slate-950 rounded-2xl flex items-center justify-center mx-auto shadow-lg">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-          </svg>
-        </div>
+        <img src="ministore-icon.svg" alt="Mini Store" id="loginLogo">
         <div class="inline-block bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">
           แผนก VSM3 • MINI STORE
         </div>
@@ -1931,6 +1949,7 @@ header nav.safe-bottom-nav{position:fixed}
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
         </button>
+        <div id="loginCo"><img src="tenneco-logo.png" alt="Tenneco"></div>
       </div>
     </div>
   </div>
