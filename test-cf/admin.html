@@ -90,6 +90,21 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 .rep .meta{font-size:10pt;color:#333}
 .rep .sign{display:flex;justify-content:space-around;margin-top:14mm;font-size:10pt}
 .rep tr{break-inside:avoid}
+#imgDlg{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:70;display:none;align-items:center;justify-content:center;padding:12px}
+#imgDlg .box{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:94vh;overflow:auto;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#imgDlg h3{margin:0 0 4px;font-size:18px}
+#imgDlg .pid{font-size:13px;color:#475569;margin-bottom:10px}
+#imgDlg .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#imgDlg .cmp>div{border:2px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center}
+#imgDlg .cmp>div.new{border-color:#16a34a;background:#f0fdf4}
+#imgDlg .cmp b{display:block;font-size:13px;margin-bottom:6px}
+#imgDlg .cmp img{width:100%;height:240px;object-fit:contain;background:#f1f5f9;border-radius:8px}
+#imgDlg .cmp .none{height:240px;display:flex;align-items:center;justify-content:center;background:#fee2e2;color:#991b1b;border-radius:8px;font-weight:700}
+#imgDlg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#imgDlg .acts .btn{flex:1;min-width:150px}
+#imgDlg .note{font-size:12px;color:#64748b;margin-top:8px}
+@media(max-width:520px){#imgDlg .cmp img,#imgDlg .cmp .none{height:160px}}
+.undo{background:#f59e0b;color:#1f2937;padding:12px 10px;min-width:48px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:90%;display:none}
 </style>
 </head>
@@ -255,6 +270,13 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 
 </main></div>
 <div id="toast"></div>
+<div id="imgDlg"><div class="box">
+  <h3 id="idTitle">ยืนยันรูปใหม่</h3>
+  <div class="pid" id="idPart"></div>
+  <div class="cmp"><div><b id="idLblA">รูปปัจจุบัน</b><div id="idA"></div></div><div class="new"><b id="idLblB">รูปใหม่</b><div id="idB"></div></div></div>
+  <div class="acts" id="idActs"></div>
+  <div class="note" id="idNote"></div>
+</div></div>
 <div id="printArea"></div>
 <input type="file" id="camInput" accept="image/*" capture="environment" style="display:none">
 <script src="config.js"></script>
@@ -263,6 +285,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 (function(){
 "use strict";
 const KEY="vsm3cf_active_emp";
+let imgPrev={};
 let emp=null, parts=[], dataVer=null, counted={}, machines=[], employees=[], editingPart=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -290,6 +313,7 @@ async function init(){
   parts=r.parts||[];dataVer=r.dataVersion;machines=r.machines||[];
   $("app").classList.remove("hide");
   fillCats();renderCount();
+  api("adminImgPrev",{}).then(r=>{if(r&&r.ok){imgPrev=r.prev||{};renderCount()}});
   $("cReason").value=localStorage.getItem("vsm3cf_adm_reason")||"";
   try{counted=JSON.parse(localStorage.getItem("vsm3cf_adm_counted")||"{}")}catch(e){counted={}}
   renderCount();
@@ -343,7 +367,7 @@ function renderCount(){
     '<div class="item'+(doneSet(p.id)?' done':'')+(isLow(p)?' lowi':'')+'" data-id="'+esc(p.id)+'">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div>'+
     '<div class="sub">'+esc(p.location||"-")+' · ในระบบ <b>'+esc(p.stock)+'</b> '+esc(p.unit)+(doneSet(p.id)?' · ✓ นับแล้ว':'')+(isLow(p)?'<span class="low">⚠ ควรสั่ง '+reorderQty(p)+' '+esc(p.unit)+'</span>':'')+'</div></div>'+
     '<input class="cnt" type="number" min="0" inputmode="numeric" placeholder="นับได้" value="'+(doneSet(p.id)?esc(p.stock):'')+'">'+
-    '<button class="btn cam" title="ถ่าย/เปลี่ยนรูป">📷</button><button class="btn ok sv">บันทึก</button>'+
+    '<button class="btn cam" title="ถ่าย/เปลี่ยนรูป">📷</button>'+(imgPrev[p.id]?'<button class="btn undo" title="ย้อนกลับไปใช้รูปก่อนหน้า">↩</button>':'')+'<button class="btn ok sv">บันทึก</button>'+
     '<div class="mm">จุดสั่งซื้อ Min <input class="mn" type="number" min="0" inputmode="numeric" value="'+(Number(p.min)>0?esc(p.min):'')+'" placeholder="-"> Max <input class="mx" type="number" min="0" inputmode="numeric" value="'+esc(p.maxStock)+'" placeholder="-"><button class="btn gray svmm">บันทึก Min/Max</button>'+
     '<span style="margin-left:auto">'+(Number(p.min)>0?'เหลือ ≤ '+esc(p.min)+' จะแจ้งเตือน':'ยังไม่ได้ตั้ง Min')+'</span></div></div>').join("")||'<div class="card">ไม่พบรายการ</div>';
 }
@@ -466,16 +490,56 @@ async function shrink(file){   // ย่อรูปในเครื่อง�
   for(const q of [0.82,0.7,0.6,0.5,0.4]){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(b&&b.size<=550*1024)return b;}
   throw new Error("ย่อรูปแล้วยังใหญ่เกินไป");
 }
+// กล่องยืนยันรูป: เทียบรูปเดิมกับรูปใหม่ก่อนบันทึก (กันถ่ายผิด / ถ่ายทับผิดพาร์ต)
+function imgBox(url){return url?'<img src="'+esc(url)+'" alt="">':'<div class="none">ไม่มีรูป</div>'}
+function showImgDlg(o){
+  $("idTitle").textContent=o.title;$("idPart").innerHTML=o.part;
+  $("idLblA").textContent=o.lblA;$("idLblB").textContent=o.lblB;
+  $("idA").innerHTML=imgBox(o.a);$("idB").innerHTML=o.bHtml||imgBox(o.b);
+  $("idNote").textContent=o.note||"";
+  $("idActs").innerHTML="";
+  o.acts.forEach(a=>{const b=document.createElement("button");b.className="btn "+(a.cls||"");b.textContent=a.t;b.onclick=a.fn;$("idActs").appendChild(b)});
+  $("imgDlg").style.display="flex";
+}
+function hideImgDlg(){$("imgDlg").style.display="none";const u=$("idB").querySelector("img");if(u&&u.src.startsWith("blob:"))URL.revokeObjectURL(u.src)}
+$("imgDlg").addEventListener("click",e=>{if(e.target.id==="imgDlg"){hideImgDlg();toast("ยกเลิกแล้ว · รูปเดิมยังอยู่ ไม่มีอะไรเปลี่ยน")}});
+function partLine(p){return '<b style="font-size:16px;color:#0f172a">'+esc(p.id)+'</b> · '+esc(p.name)+' <span style="color:#64748b">('+esc(p.location||"-")+')</span>'}
 $("camInput").addEventListener("change",async e=>{
   const f=e.target.files[0];if(!f||!camPart)return;
-  const id=camPart;toast("กำลังย่อและอัปรูป "+id+" …",20000);
-  try{
-    const blob=await shrink(f);
-    const r=await fetch(API_URL+"img/"+encodeURIComponent(id),{method:"PUT",headers:{"X-Emp-Id":emp.id,"Content-Type":"image/jpeg"},body:blob}).then(r=>r.json());
-    if(!r.ok)throw new Error(r.error||"อัปรูปไม่สำเร็จ");
-    const p=parts.find(x=>x.id===id);if(p)p.img=r.img;
-    toast("อัปรูปแล้ว: "+id+" ("+Math.round(blob.size/1024)+" KB)");renderCount();
-  }catch(err){toast(String(err.message||err),5000)}
+  const id=camPart,p=parts.find(x=>x.id===id);if(!p)return;
+  let blob;
+  try{toast("กำลังย่อรูป …",10000);blob=await shrink(f);toast("ตรวจรูปก่อนบันทึก",1500)}catch(err){toast(String(err.message||err),5000);return}
+  showImgDlg({title:"ยืนยันเปลี่ยนรูปพาร์ตนี้?",part:partLine(p),lblA:"รูปปัจจุบัน (จะเก็บไว้ ย้อนกลับได้)",a:p.img,lblB:"รูปใหม่ที่เพิ่งถ่าย",b:URL.createObjectURL(blob),
+    note:"ตรวจให้แน่ใจว่ารูปใหม่เป็นพาร์ต "+id+" จริง · ถ้าบันทึกไปแล้วพบว่าผิด กดปุ่ม ↩ ที่รายการนี้เพื่อย้อนกลับได้",
+    acts:[
+      {t:"✅ ใช้รูปใหม่",cls:"ok",fn:async function(){
+        this.disabled=true;this.textContent="กำลังบันทึก…";
+        try{
+          const r=await fetch(API_URL+"img/"+encodeURIComponent(id),{method:"PUT",headers:{"X-Emp-Id":emp.id,"Content-Type":"image/jpeg"},body:blob}).then(r=>r.json());
+          if(!r.ok)throw new Error(r.error||"อัปรูปไม่สำเร็จ");
+          p.img=r.img;if(r.prev)imgPrev[id]=r.prev;else delete imgPrev[id];
+          hideImgDlg();toast("บันทึกรูปใหม่แล้ว: "+id+" ("+Math.round(blob.size/1024)+" KB) · ถ้าผิดกด ↩ เพื่อย้อนกลับ",5000);renderCount();
+        }catch(err){this.disabled=false;this.textContent="✅ ใช้รูปใหม่";toast(String(err.message||err),5000)}
+      }},
+      {t:"📷 ถ่ายใหม่",cls:"",fn:()=>{hideImgDlg();camPart=id;$("camInput").value="";$("camInput").click()}},
+      {t:"✖ ยกเลิก (ใช้รูปเดิม)",cls:"gray",fn:()=>{hideImgDlg();toast("ยกเลิกแล้ว · รูปเดิมยังอยู่ ไม่มีอะไรเปลี่ยน")}}
+    ]});
+});
+// ปุ่ม ↩ ย้อนกลับไปใช้รูปก่อนหน้า
+$("cList").addEventListener("click",e=>{
+  const b=e.target.closest(".undo");if(!b)return;
+  const id=b.closest(".item").dataset.id,p=parts.find(x=>x.id===id);if(!p||!imgPrev[id])return;
+  showImgDlg({title:"ย้อนกลับไปใช้รูปก่อนหน้า?",part:partLine(p),lblA:"รูปตอนนี้",a:p.img,lblB:"รูปก่อนหน้า (จะกลับมาใช้)",b:imgPrev[id],
+    note:"รูปตอนนี้จะถูกเก็บไว้แทน ถ้าเปลี่ยนใจกด ↩ อีกครั้งเพื่อสลับกลับได้",
+    acts:[
+      {t:"↩ ใช้รูปก่อนหน้า",cls:"ok",fn:async function(){
+        this.disabled=true;
+        const r=await api("adminRestoreImage",{partId:id,expectImg:p.img});
+        if(!r.ok){this.disabled=false;toast(r.error||"ย้อนกลับไม่สำเร็จ",5000);return}
+        p.img=r.img;imgPrev[id]=r.prev;hideImgDlg();toast("ย้อนกลับรูปแล้ว: "+id);renderCount();
+      }},
+      {t:"✖ ยกเลิก",cls:"gray",fn:()=>hideImgDlg()}
+    ]});
 });
 // ---------- นำเข้า
 // แยกข้อความที่คัดลอกจาก Excel (TAB) หรือ CSV เป็นแถว/ช่อง รองรับช่องที่มีขึ้นบรรทัดใหม่ซึ่ง Excel ใส่ "..." ครอบไว้
