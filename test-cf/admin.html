@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>แอดมิน · Mini Store VSM3</title>
+<title>แอดมิน · Mini Store (VSM3 · VSM4)</title>
 <link rel="icon" href="ministore-icon.svg">
 <style>
 *{box-sizing:border-box}
@@ -70,7 +70,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 </head>
 <body>
 <div id="banner">โหมดทดสอบ · หน้าแอดมิน (หลังบ้าน Cloudflare) · <span id="ver"></span></div>
-<header><img src="ministore-icon.svg" alt="" style="width:34px;height:34px;border-radius:9px"><h1>⚙ แอดมิน · Mini Store VSM3</h1><span class="co"><img src="tenneco-logo.png" alt="Tenneco"></span><span id="who"></span><a href="./">← กลับหน้าเบิกของ</a></header>
+<header><img src="ministore-icon.svg" alt="" style="width:34px;height:34px;border-radius:9px"><h1>⚙ แอดมิน · Mini Store</h1><span class="co"><img src="tenneco-logo.png" alt="Tenneco"></span><span id="who"></span><a href="./">← กลับหน้าเบิกของ</a></header>
 <div id="denied" class="hide"><main><div class="card" style="text-align:center"><img src="ministore-icon.svg" alt="" style="width:64px;height:64px;border-radius:16px;margin:6px auto 10px;display:block"><div class="msg e" id="deniedMsg"></div><a href="./">กลับหน้าเบิกของ</a></div></main></div>
 <div id="app" class="hide">
 <nav id="nav">
@@ -532,7 +532,7 @@ function empParse(t){
 }
 $("ieFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$("ieText").value=rd.result};rd.readAsText(f,"utf-8");});
 $("ieTpl").onclick=()=>{
-  const csv="\uFEFFรหัสพนักงาน,ชื่อ-นามสกุล,สิทธิ์,แอดมิน,แผนก,สถานะ\nS-101,นายตัวอย่าง หนึ่ง,ผู้เบิก,ไม่,VSM3,ใช้งาน\nS-102,นางสาวตัวอย่าง สอง,ผู้อนุมัติ,ใช่,VSM3,ใช้งาน\n";
+  const csv="\uFEFFรหัสพนักงาน,ชื่อ-นามสกุล,สิทธิ์,แอดมิน,แผนก,สถานะ\nS-101,นายตัวอย่าง หนึ่ง,ผู้เบิก,ไม่,VSM3,ใช้งาน\nS-102,นางสาวตัวอย่าง สอง,ผู้อนุมัติ,ใช่,VSM4,ใช้งาน\n";
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="แบบฟอร์มรายชื่อพนักงาน.csv";a.click();
 };
 let ieLast=null;

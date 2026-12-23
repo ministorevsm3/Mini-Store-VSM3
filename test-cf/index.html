@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Mini Store - ระบบเบิกจ่ายอะไหล่ (แผนก VSM3)</title>
+  <title>Mini Store - ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)</title>
   <!-- Tailwind CSS -->
   
   <!-- HTML5 QR Code Scanner Library -->
@@ -1913,9 +1913,9 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
       <div class="bg-slate-900 text-white p-6 text-center space-y-2 border-b-4 border-amber-500">
         <img src="ministore-icon.svg" alt="Mini Store" id="loginLogo">
         <div class="inline-block bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">
-          แผนก VSM3 • MINI STORE
+          VSM3 • VSM4 • MINI STORE
         </div>
-        <h1 class="text-2xl font-extrabold tracking-tight">ระบบเบิกจ่ายอะไหล่ 5ส</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight">ระบบเบิก-คืนอุปกรณ์ 5ส</h1>
         <p class="text-sm text-slate-300">กรุณากรอกรหัสพนักงานเพื่อเข้าสู่ระบบ</p>
       </div>
 
@@ -1970,7 +1970,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
               Mini Store
             </h1>
             <p class="text-[11px] text-slate-300 hidden sm:block truncate">
-              ระบบบริหารจัดการอะไหล่ &amp; มาตรฐาน 5ส
+              ระบบเบิก-คืนอุปกรณ์ 5ส · VSM3 / VSM4
             </p>
           </div>
           <div id="coLogo" class="flex-shrink-0"><img src="tenneco-logo.png" alt="Tenneco"></div>
@@ -1980,7 +1980,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <div class="bg-slate-800 border border-slate-700 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-right max-w-[175px] sm:max-w-xs">
             <div class="flex items-center justify-end gap-1.5">
-              <span class="bg-blue-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded tracking-wider">
+              <span id="headerDeptBadge" class="bg-blue-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded tracking-wider">
                 แผนก VSM3
               </span>
               <span id="headerEmpIdBadge" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded">
@@ -2903,6 +2903,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
 
       // Update Header Info (แผนก VSM3 + รหัส + ชื่อผู้เข้าใช้)
       document.getElementById("headerEmpIdBadge").innerText = currentEmp.id;
+      document.getElementById("headerDeptBadge").innerText = "แผนก " + (currentEmp.dept || "VSM3");
       document.getElementById("headerUserName").innerText = currentEmp.name + (isApprover() ? " • ผู้อนุมัติ" : "");
       document.getElementById("adminLink").style.display = currentEmp.admin ? "inline-block" : "none";
       document.getElementById("issueAutoUserField").value = `${currentEmp.name} • รหัส ${currentEmp.id} • แผนก ${currentEmp.dept}`;
