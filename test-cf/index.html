@@ -1810,6 +1810,52 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="icon" href="../icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="../icon.svg" />
+
+<style id="mobileCompact">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:640px){
+  html{font-size:13.5px}
+  input,select,textarea{font-size:16px!important}   /* iPhone จะซูมเองถ้าช่องกรอกเล็กกว่า 16px */
+  #testBanner{font-size:10px!important;padding:2px 6px!important;line-height:1.3}
+  /* ส่วนหัว */
+  header > div.safe-top-pad{padding-top:5px!important;padding-bottom:5px!important;gap:6px!important}
+  header h1{display:none}
+  header .bg-amber-500.p-2{padding:5px!important;border-radius:10px!important}
+  header .bg-amber-500.p-2 svg{width:20px!important;height:20px!important}
+  header .bg-slate-800.border{padding:3px 8px!important;max-width:62vw!important;border-radius:10px!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 6px}
+  header .bg-slate-800.border .bg-blue-600{display:none}
+  header .bg-slate-800.border > div:first-child{order:2}
+  #headerUserName{order:1;margin-top:0!important;font-size:12px!important;max-width:44vw}
+  #adminLink{order:3;margin-top:0!important;font-size:10px!important;padding:1px 6px!important}
+  #syncBadge{order:4;font-size:10px!important}
+  #syncBadge *{font-size:10px!important}
+  button[onclick="handleLogout()"]{min-height:34px!important;padding:6px 9px!important;border-radius:10px!important}
+  button[onclick="handleLogout()"] span{display:none}
+  /* แถบเมนูล่าง */
+  nav.safe-bottom-nav > div{gap:4px!important;padding:4px!important}
+  nav.safe-bottom-nav button{min-height:40px!important;padding:5px 2px!important;gap:1px!important;border-radius:10px!important;font-size:11px!important}
+  nav.safe-bottom-nav button > span:first-child{width:16px!important;height:16px!important;font-size:10px!important}
+  /* การ์ด/กล่องทั่วไป */
+  main .rounded-2xl.p-4, main .rounded-2xl.p-5, main .p-4.sm\:p-5{padding:.75rem!important}
+  main .space-y-5 > * + *{margin-top:.75rem!important}
+  /* คลังสินค้า: 2 คอลัมน์ รูปเตี้ยลง */
+  #inventoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.5rem!important}
+  #inventoryGrid .h-40{height:6.5rem!important}
+  #inventoryGrid .p-4{padding:.5rem .55rem!important}
+  #inventoryGrid .px-4{padding-left:.55rem!important;padding-right:.55rem!important}
+  #inventoryGrid .pb-4{padding-bottom:.55rem!important}
+  #inventoryGrid h3{font-size:.85rem!important;line-height:1.25!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #inventoryGrid .text-xl{font-size:1.05rem!important}
+  #inventoryGrid span.absolute{font-size:9px!important;padding:2px 6px!important;top:5px!important}
+  #inventoryGrid span.absolute.left-2\.5{left:5px!important}
+  #inventoryGrid span.absolute.right-2\.5{right:5px!important}
+  #inventoryGrid .border-t.flex{flex-direction:column;align-items:stretch!important;gap:6px!important}
+  #inventoryGrid .border-t.flex button{width:100%;padding:7px!important}
+  /* ตาราง: เลื่อนซ้าย-ขวาแทนการตัดคำทีละตัว */
+  .overflow-x-auto > table{min-width:600px;font-size:12px}
+  .overflow-x-auto > table td,.overflow-x-auto > table th{padding:6px 8px!important}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <div id="testBanner" style="background:#f97316;color:#fff;text-align:center;font:700 12px sans-serif;padding:4px 8px">โหมดทดสอบ (หลังบ้าน Cloudflare · 507 พาร์ต) — ข้อมูลแยกจากระบบจริง · <span id="verBadge"></span></div>
@@ -3840,6 +3886,14 @@ function qrToPartId(t){
   },300);
 })();
 
+</script>
+<script>
+(function(){ // แถบโหมดทดสอบแบบสั้นบนมือถือ
+  function fit(){var b=document.getElementById('testBanner');if(!b)return;var v=document.getElementById('verBadge');var vt=v?v.outerHTML:'';
+    if(window.innerWidth<=640){ if(!b.dataset.full) b.dataset.full=b.innerHTML; b.innerHTML='โหมดทดสอบ (Cloudflare) · '+vt; }
+    else if(b.dataset.full){ b.innerHTML=b.dataset.full; } }
+  fit(); window.addEventListener('resize',fit);
+})();
 </script>
 </body>
 </html>
