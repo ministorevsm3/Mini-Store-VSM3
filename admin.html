@@ -228,14 +228,14 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <h3 style="margin:10px 0 4px">นำเข้าจาก Excel (2 คอลัมน์: LINE, หมายเลขเครื่อง)</h3>
     <div class="sub" style="color:#64748b">คัดลอกตารางรวมแถวหัว “LINE” และ “หมายเลขเครื่อง” แล้ววาง · ช่องเดียวใส่หลายเครื่องคั่นด้วย , ได้ (เช่น G-283,G-284) · ลำดับในไฟล์ = ลำดับในแถบเลือก</div>
     <textarea id="mBulk" placeholder="LINE&#9;ชื่อเครื่อง&#10;LINE A&#9;เครื่องกลึง CNC Okuma&#10;LINE A&#9;เครื่องเจียร&#10;LINE B&#9;เครื่องปั๊ม"></textarea>
-    <label><input type="checkbox" id="mOff" checked style="width:auto"> ปิดใช้งานเครื่องที่ไม่มีในรายการนี้ (เช่น เครื่องตัวอย่างเดิม)</label>
+    <label><input type="checkbox" id="mOff" style="width:auto"> แทนที่ทั้งหมด: ปิดใช้งานเครื่องที่ไม่มีในรายการที่วาง (ติ๊กเฉพาะตอนวางรายชื่อครบทุก LINE)</label>
     <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mBulkPrev">ดูตัวอย่าง</button><button class="btn ok hide" id="mBulkGo">ยืนยันนำเข้า</button></div>
     <div id="mBulkOut"></div>
   </div>
   <div class="card"><h2>เครื่องจักรที่ใช้งานอยู่ <span id="mCount" class="sub" style="color:#64748b;font-weight:600"></span></h2>
-    <div id="mList"></div>
     <label>เพิ่มทีละเครื่อง</label>
-    <div class="row"><input id="mLine" list="mLines" placeholder="LINE เช่น LINE A" style="flex:0 0 160px"><datalist id="mLines"></datalist><input id="mName" placeholder="ชื่อเครื่อง"><button class="btn ok" id="mAdd" style="flex:0 0 auto">เพิ่ม</button></div>
+    <div class="row" style="margin-bottom:10px"><input id="mLine" list="mLines" placeholder="LINE (เลือกหรือพิมพ์)" style="flex:0 0 190px"><datalist id="mLines"></datalist><input id="mName" placeholder="หมายเลขเครื่อง เช่น G-283"><button class="btn ok" id="mAdd" style="flex:0 0 auto">เพิ่ม</button></div>
+    <div id="mList"></div>
   </div>
 </section>
 
@@ -891,16 +891,22 @@ $("mList").addEventListener("click",async e=>{
   await reloadParts();renderMach();
 });
 function machRows(){
-  const out=[];let li=0,ni=1,hdr=false;
+  const out=[];let li=0,ni=1,hdr=false,prevLine="";
+  const H_LINE=["line","ไลน์","สายการผลิต"],H_M=["ชื่อเครื่อง","เครื่องจักร","ชื่อเครื่องจักร","หมายเลขเครื่อง","เลขเครื่อง","เครื่อง","รหัสเครื่อง","machine","machineno","machines","name","no","no."];
   splitTable($("mBulk").value.replace(/^\uFEFF/,"")).forEach(c0=>{
-    const c=c0.map(x=>x.trim());if(!c.join(""))return;
+    const c=c0.map(x=>String(x).replace(/\u00a0/g," ").trim());if(!c.join(""))return;
     if(!hdr){const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
-      const a=low.findIndex(x=>x==="line"||x==="ไลน์"),b=low.findIndex(x=>["ชื่อเครื่อง","เครื่องจักร","ชื่อเครื่องจักร","หมายเลขเครื่อง","เลขเครื่อง","เครื่อง","รหัสเครื่อง","machine","machineno","name"].includes(x));
-      if(a>=0&&b>=0){li=a;ni=b;hdr=true;return}}
-    if(!hdr&&/^line$/i.test(c[li]||""))return;   // แถวหัวตารางที่ใช้ชื่อคอลัมน์อื่น
-    // ช่องเดียวมีหลายเครื่อง (คั่นด้วย , หรือขึ้นบรรทัดใหม่) -> แยกเป็นทีละเครื่อง
-    String(c[ni]||"").split(/[,\n;]+/).map(x=>x.trim()).filter(Boolean).forEach(n=>out.push({line:c[li]||"",name:n}));
-    if(!String(c[ni]||"").trim())out.push({line:c[li]||"",name:""});
+      const a=low.findIndex(x=>H_LINE.includes(x)),b=low.findIndex(x=>H_M.includes(x));
+      if(a>=0&&b>=0){li=a;ni=b;hdr=true;return}
+      if(a>=0&&low.length===1)return;}
+    if(!hdr&&/^line$/i.test(c[li]||""))return;          // แถวหัวตาราง
+    let line=(c[li]||"").replace(/\s+/g," ");
+    if(!line)line=prevLine;                              // เซลล์ LINE ผสาน/ว่าง -> ใช้ LINE แถวบน
+    prevLine=line;
+    const cell=c.length>ni?c[ni]:"";
+    const names=String(cell).split(/[,，、;\n]+/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+    if(!names.length){ if(c.length>ni) out.push({line,name:""}); return; }
+    names.forEach(n=>out.push({line,name:n}));
   });
   return out;
 }
