@@ -1900,6 +1900,16 @@ header nav.safe-bottom-nav{position:fixed}
 header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;backdrop-filter:blur(4px)}
 #loginScreen button.bg-blue-700{background:linear-gradient(135deg,#2e4fb8,#1a2d6b)!important}
 </style>
+<style id="noLoginFlash">
+html.has-session #loginScreen{display:none!important}
+#bootSplash{display:none}
+html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:radial-gradient(circle at 80% 10%,rgba(80,120,255,.25),transparent 45%),linear-gradient(135deg,#0d1735,#233e94);color:#fff;font-weight:800}
+#bootSplash img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#bootSplash .sp{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#fbbf24;border-radius:50%;animation:bsspin .8s linear infinite}
+@keyframes bsspin{to{transform:rotate(360deg)}}
+</style>
+<script>try{var _s=JSON.parse(localStorage.getItem("vsm3cf_active_emp"));if(_s&&_s.id){document.documentElement.classList.add("has-session");setTimeout(function(){document.documentElement.classList.remove("has-session")},15000)}}catch(e){}</script>
 </head>
 <body class="min-h-screen flex flex-col">
 <div id="testBanner" style="background:#f97316;color:#fff;text-align:center;font:700 12px sans-serif;padding:4px 8px">โหมดทดสอบ (หลังบ้าน Cloudflare · 507 พาร์ต) — ข้อมูลแยกจากระบบจริง · <span id="verBadge"></span></div>
@@ -1907,6 +1917,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
   <!-- ===================================================================== -->
   <!-- 0. LOGIN SCREEN (เข้าสู่ระบบด้วยรหัสพนักงาน S-XXX เท่านั้น)           -->
   <!-- ===================================================================== -->
+  <div id="bootSplash"><img src="ministore-icon.svg" alt=""><div class="sp"></div><div style="font-size:14px;opacity:.85">กำลังโหลดข้อมูล…</div></div>
   <div id="loginScreen" class="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex items-center justify-center p-4 safe-top-pad">
     <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
       <!-- Login Header -->
@@ -2890,6 +2901,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
         if (v.ok) { currentEmp = v.emp; if (v.apiVersion) { backendVer = v.apiVersion; updateVersionBadge(); } saveState(); }
         else if (!v.network) {
           currentEmp = null; saveState();
+          document.documentElement.classList.remove("has-session");
           document.getElementById("loginScreen").classList.remove("hidden");
           document.getElementById("mainAppWrapper").classList.add("hidden");
           showToast(v.error, "error");
@@ -2900,6 +2912,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
       }
       document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("mainAppWrapper").classList.remove("hidden");
+      document.documentElement.classList.remove("has-session");
 
       // Update Header Info (แผนก VSM3 + รหัส + ชื่อผู้เข้าใช้)
       document.getElementById("headerEmpIdBadge").innerText = currentEmp.id;
