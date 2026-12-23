@@ -2067,7 +2067,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
             <!-- Manual Part ID / Name Search Input -->
             <div class="lg:col-span-7 relative">
               <label for="issueSearchInput" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                พิมพ์รหัส Part หรือชื่ออะไหล่เพื่อค้นหา
+                พิมพ์รหัสพาร์ตหรือชื่ออะไหล่เพื่อค้นหา
               </label>
               <div class="relative flex items-center gap-2">
                 <div class="relative flex-grow">
@@ -2077,7 +2077,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
                     list="partDatalist"
                     oninput="handleIssueSearch(this.value)"
                     onfocus="handleIssueSearch(this.value)"
-                    placeholder="พิมพ์รหัส เช่น BRG-6204, BLT-M8 หรือชื่อ..."
+                    placeholder="พิมพ์รหัสพาร์ต เช่น 12001-0008 หรือชื่ออะไหล่..."
                     class="w-full font-semibold pl-10 pr-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none bg-slate-50 min-h-[48px]"
                   />
                   <datalist id="partDatalist"></datalist>
@@ -2085,7 +2085,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
                 </div>
-                <button type="button" onclick="clearIssueSearch()" class="text-slate-700 hover:text-slate-900 bg-slate-200 hover:bg-slate-300 px-3.5 py-3 rounded-xl font-bold text-sm min-h-[48px] flex-shrink-0 transition">
+                <button type="button" onclick="clearIssueSearch()" class="text-white bg-red-600 hover:bg-red-700 active:scale-95 px-3.5 py-3 rounded-xl font-bold text-sm min-h-[48px] flex-shrink-0 transition shadow-sm">
                   ล้าง
                 </button>
               </div>
@@ -2093,22 +2093,8 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
             </div>
           </div>
 
-          <!-- Quick Demo Scan Chips -->
-          <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
-            <span class="text-xs font-bold text-slate-500 flex-shrink-0">เลือกด่วน:</span>
-            <button type="button" onclick="selectPartForIssue('BRG-6204-2RS')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              BRG-6204-2RS (ลูกปืน)
-            </button>
-            <button type="button" onclick="selectPartForIssue('BLT-M8X25-304')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              BLT-M8X25-304 (น็อต M8)
-            </button>
-            <button type="button" onclick="selectPartForIssue('FIT-PU08-02')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              FIT-PU08-02 (ข้อต่อลม)
-            </button>
-            <button type="button" onclick="selectPartForIssue('SEN-E3Z-D61')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              SEN-E3Z-D61 (เซนเซอร์)
-            </button>
-          </div>
+          <!-- ปุ่มเลือกด่วน: พาร์ตที่เบิกบ่อย (สร้างจากประวัติจริง) -->
+          <div id="quickPicks" class="mt-3.5 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1 hidden"></div>
         </div>
 
         <!-- Main 2-Column Checkout Panel -->
@@ -2550,14 +2536,6 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
             <span>🖼️ ถ่ายรูปหรือเลือกรูป QR Code จากเครื่อง</span>
             <input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanQrFromModalFile(event)" />
           </label>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="simulateQrResult('BRG-6204-2RS')" class="bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2.5 px-2 rounded-lg text-xs border border-blue-200 min-h-[40px]">
-              จำลองสแกน BRG-6204-2RS
-            </button>
-            <button type="button" onclick="simulateQrResult('FIT-PU08-02')" class="bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2.5 px-2 rounded-lg text-xs border border-blue-200 min-h-[40px]">
-              จำลองสแกน FIT-PU08-02
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -3932,6 +3910,31 @@ function qrToPartId(t){
     else if(b.dataset.full){ b.innerHTML=b.dataset.full; } }
   fit(); window.addEventListener('resize',fit);
 })();
+</script>
+<script>
+
+(function(){ // ปุ่มเลือกด่วน: 6 พาร์ตที่เบิกบ่อยที่สุดจากประวัติ (ถ้ายังไม่มีประวัติ ใช้พาร์ตที่มีของ)
+  var last="";
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function render(){
+    if(typeof parts==="undefined"||!parts||!parts.length)return;
+    var hist=(typeof historyLogs!=="undefined"&&historyLogs)||[];
+    var sig=parts.length+"|"+hist.length+"|"+(hist[0]&&hist[0].id);
+    if(sig===last)return; last=sig;
+    var byId={};parts.forEach(function(p){byId[p.id]=p});
+    var cnt={};hist.forEach(function(h){if(byId[h.partId])cnt[h.partId]=(cnt[h.partId]||0)+1});
+    var ids=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,6), label="เบิกบ่อย:";
+    if(ids.length<3){ parts.filter(function(p){return p.stock>0&&ids.indexOf(p.id)<0}).slice(0,6-ids.length).forEach(function(p){ids.push(p.id)}); if(!Object.keys(cnt).length)label="เลือกด่วน:"; }
+    var box=document.getElementById("quickPicks"); if(!box)return;
+    if(!ids.length){box.classList.add("hidden");return}
+    box.innerHTML='<span class="text-xs font-bold text-slate-500 flex-shrink-0">'+label+'</span>'+ids.map(function(id){var p=byId[id];var nm=p.name.length>18?p.name.slice(0,18)+"…":p.name;
+      return '<button type="button" data-id="'+esc(id)+'" class="qpick text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition" title="'+esc(p.name)+'">'+esc(id)+' <span class="font-semibold text-slate-500">('+esc(nm)+')</span></button>'}).join("");
+    box.classList.remove("hidden");
+  }
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".qpick");if(b)selectPartForIssue(b.getAttribute("data-id"))});
+  setInterval(render,2000); setTimeout(render,500);
+})();
+
 </script>
 </body>
 </html>
