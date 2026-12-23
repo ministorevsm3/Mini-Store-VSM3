@@ -81,6 +81,15 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 .kpi.red b{color:#dc2626}
 #rOut table td.n,#rOut table th.n,#printArea .rep td.n,#printArea .rep th.n{text-align:right}
 #rOut h3{margin:14px 0 6px}
+#rOut table.rp-t th,#rOut table.rp-t td{white-space:nowrap;vertical-align:middle;line-height:1.5;padding:7px 10px}
+#rOut table.rp-t td.nm{max-width:380px;overflow:hidden;text-overflow:ellipsis}
+#rOut table.rp-t tr:nth-child(even) td{background:#f8fafc}
+.rp-pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.rp-pager .btn{background:#e2e8f0;color:#0f172a;padding:6px 12px;min-height:34px;font-size:13px}
+.rp-pager .btn.on{background:#233e94;color:#fff}
+.rp-pager .btn:disabled{opacity:.4;cursor:default}
+.rp-dots{color:#94a3b8;padding:0 2px}
+.rp-info{margin-left:auto;font-size:12px;color:#64748b}
 .rep{font-family:Sarabun,"Noto Sans Thai",Tahoma,sans-serif;color:#000;font-size:11pt}
 .rep h1{font-size:16pt;margin:0 0 2mm}
 .rep h3{font-size:12.5pt;margin:6mm 0 2mm}
@@ -90,6 +99,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 .rep .meta{font-size:10pt;color:#333}
 .rep .sign{display:flex;justify-content:space-around;margin-top:14mm;font-size:10pt}
 .rep tr{break-inside:avoid}
+.rep td,.rep th{vertical-align:middle;line-height:1.45}
 #imgDlg{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:70;display:none;align-items:center;justify-content:center;padding:12px}
 #imgDlg .box{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:94vh;overflow:auto;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 #imgDlg h3{margin:0 0 4px;font-size:18px}
@@ -500,9 +510,23 @@ async function loadReport(){
   $("rOut").innerHTML='<div class="card">กำลังสรุป…</div>';$("rPrint").disabled=true;
   const r=await api("adminReport",{from,to});
   if(!r.ok){$("rOut").innerHTML='<div class="card msg e">'+esc(r.error||"ดึงรายงานไม่สำเร็จ")+'</div>';return}
-  lastReport=r;window.__lastReport=r;$("rPrint").disabled=false;
+  lastReport=r;window.__lastReport=r;rpPage={ro:1,pr:1,em:1,de:1};$("rPrint").disabled=false;
   // อัปเดต stock/min ในหน้านี้ให้ตรงด้วย
   $("rOut").innerHTML=reportHtml(r,false);
+}
+const RP_SIZE=50; let rpPage={ro:1,pr:1,em:1,de:1};
+function pageSlice(key,list,forPrint){
+  if(forPrint) return {rows:list,start:0,pager:""};
+  const pages=Math.max(1,Math.ceil(list.length/RP_SIZE)); if(rpPage[key]>pages)rpPage[key]=pages; const p=rpPage[key]||1;
+  const start=(p-1)*RP_SIZE, rows=list.slice(start,start+RP_SIZE);
+  let pager="";
+  if(pages>1){
+    const btn=(n,t,dis,on)=>'<button type="button" class="btn rp-pg'+(on?' on':'')+'" data-k="'+key+'" data-p="'+n+'"'+(dis?' disabled':'')+'>'+t+'</button>';
+    const nums=[];for(let i=1;i<=pages;i++){ if(i===1||i===pages||Math.abs(i-p)<=2) nums.push(i); else if(nums[nums.length-1]!=="…") nums.push("…"); }
+    pager='<div class="rp-pager">'+btn(p-1,"‹ ก่อนหน้า",p===1)+nums.map(i=>i==="…"?'<span class="rp-dots">…</span>':btn(i,i,false,i===p)).join("")+btn(p+1,"ถัดไป ›",p===pages)+
+      '<span class="rp-info">แสดง '+(start+1)+'–'+(start+rows.length)+' จาก '+list.length+' รายการ</span></div>';
+  }
+  return {rows,start,pager};
 }
 function reportHtml(r,forPrint){
   const T=r.totals,n=v=>'<td class="n">'+esc(v)+'</td>';
@@ -510,27 +534,37 @@ function reportHtml(r,forPrint){
       [T.records,T.qty,T.parts,T.people,T.returns,T.reorderCount].map(v=>'<td>'+v+'</td>').join("")+'</tr></table>'
     :'<div class="kpis">'+[[T.records,"ใบเบิก"],[T.qty,"ชิ้นที่เบิกออก"],[T.parts,"พาร์ตที่ถูกเบิก"],[T.people,"ผู้เบิก (คน)"],[T.returns,"รายการคืน"],[T.reorderCount,"พาร์ตต้องสั่งเพิ่ม",1]]
       .map(k=>'<div class="kpi'+(k[2]&&k[0]?' red':'')+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("")+'</div>';
-  const pr=r.parts.length?'<table><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th class="n">ครั้ง</th><th class="n">เบิก</th><th class="n">คืนสภาพดี</th><th class="n">ใช้จริง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th></tr>'+
-      r.parts.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.partId)+'</td><td>'+esc(x.partName)+'</td>'+n(x.times)+n(x.issued)+n(x.returnedGood||"-")+'<td class="n"><b>'+esc(x.netOut)+'</b></td>'+n(x.stock==null?"-":x.stock)+n(x.min||"-")+n(x.max===""?"-":x.max)+'<td class="n"'+(x.reorder?' style="color:#dc2626;font-weight:800"':'')+'>'+(x.reorder||"-")+'</td><td>'+esc(x.unit)+'</td></tr>').join("")+'</table>'
+  const P=pageSlice("pr",r.parts,forPrint);
+  const pr=r.parts.length?'<table class="rp-t"><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th class="n">ครั้ง</th><th class="n">เบิก</th><th class="n">คืนดี</th><th class="n">ใช้จริง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th></tr>'+
+      P.rows.map((x,i)=>'<tr><td>'+(P.start+i+1)+'</td><td>'+esc(x.partId)+'</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partName)+'</td>'+n(x.times)+n(x.issued)+n(x.returnedGood||"-")+'<td class="n"><b>'+esc(x.netOut)+'</b></td>'+n(x.stock==null?"-":x.stock)+n(x.min||"-")+n(x.max===""?"-":x.max)+'<td class="n"'+(x.reorder?' style="color:#dc2626;font-weight:800"':'')+'>'+(x.reorder||"-")+'</td><td>'+esc(x.unit)+'</td></tr>').join("")+'</table>'+P.pager
     :'<div class="sub">ไม่มีการเบิกในช่วงนี้</div>';
-  const ro=r.reorder.length?'<table><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th>ตำแหน่ง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ใช้ไปในช่วงนี้</th><th class="n">จำนวนที่ควรสั่ง</th><th>หน่วย</th>'+(forPrint?'<th>สั่งจริง</th>':'')+'</tr>'+
-      r.reorder.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.partId)+'</td><td>'+esc(x.partName)+'</td><td>'+esc(x.location||"-")+'</td>'+n(x.stock)+n(x.min)+n(x.max===""?"-":x.max)+n(x.usedInRange||"-")+'<td class="n"><b>'+esc(x.qty)+'</b></td><td>'+esc(x.unit)+'</td>'+(forPrint?'<td style="width:18mm"></td>':'')+'</tr>').join("")+'</table>'
+  const R=pageSlice("ro",r.reorder,forPrint);
+  const ro=r.reorder.length?'<table class="rp-t"><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th>ตำแหน่ง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th>'+(forPrint?'<th>สั่งจริง</th>':'')+'</tr>'+
+      R.rows.map((x,i)=>'<tr><td>'+(R.start+i+1)+'</td><td>'+esc(x.partId)+'</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partName)+'</td><td>'+esc(x.location||"-")+'</td>'+n(x.stock)+n(x.min)+n(x.max===""?"-":x.max)+'<td class="n"><b>'+esc(x.qty)+'</b></td><td>'+esc(x.unit)+'</td>'+(forPrint?'<td style="width:18mm"></td>':'')+'</tr>').join("")+'</table>'+R.pager
     :'<div class="sub">ไม่มีพาร์ตที่ถึงจุดสั่งซื้อ'+(T.noMinCount?' (มี '+T.noMinCount+' พาร์ตที่ยังไม่ได้ตั้ง Min จึงยังไม่ถูกเตือน)':'')+'</div>';
-  const em=r.employees.length?'<table><tr><th>#</th><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th class="n">ครั้ง</th><th class="n">ชิ้น</th></tr>'+
-      r.employees.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.empId)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.dept||"")+'</td>'+n(x.times)+n(x.qty)+'</tr>').join("")+'</table>':'<div class="sub">-</div>';
-  const de=r.issues.length?'<table><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>พาร์ต</th><th class="n">จำนวน</th><th>เครื่องจักร</th><th>สถานะ</th></tr>'+
-      r.issues.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td>'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td><td>'+esc(x.status)+'</td></tr>').join("")+'</table>':'<div class="sub">-</div>';
-  const sec=(t,b)=>forPrint?'<h3>'+t+'</h3>'+b:'<div class="card"><h3 style="margin-top:0">'+t+'</h3><div style="overflow-x:auto">'+b+'</div></div>';
+  const E=pageSlice("em",r.employees,forPrint);
+  const em=r.employees.length?'<table class="rp-t"><tr><th>#</th><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th class="n">ครั้ง</th><th class="n">ชิ้น</th></tr>'+
+      E.rows.map((x,i)=>'<tr><td>'+(E.start+i+1)+'</td><td>'+esc(x.empId)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.dept||"")+'</td>'+n(x.times)+n(x.qty)+'</tr>').join("")+'</table>'+E.pager:'<div class="sub">-</div>';
+  const D=pageSlice("de",r.issues,forPrint);
+  const de=r.issues.length?'<table class="rp-t"><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>พาร์ต</th><th class="n">จำนวน</th><th>เครื่องจักร</th><th>สถานะ</th></tr>'+
+      D.rows.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td><td>'+esc(x.status)+'</td></tr>').join("")+'</table>'+D.pager:'<div class="sub">-</div>';
+  const sec=(t,b,cnt)=>forPrint?'<h3>'+t+'</h3>'+b:'<div class="card"><h3 style="margin-top:0">'+t+(cnt?' <span style="font-weight:600;color:#64748b;font-size:14px">('+cnt+' รายการ)</span>':'')+'</h3><div style="overflow-x:auto">'+b+'</div></div>';
   const now=new Date();
   const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออะไหล่ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
-    '<div class="card"><b>ช่วง: '+esc(rangeText(r))+'</b>'+kp.replace('<div class="kpis">','<div class="kpis">')+'</div>';
+    '<div class="card"><b>ช่วง: '+esc(rangeText(r))+'</b>'+kp+'</div>';
   return head+(forPrint?kp:'')+
-    sec("1) ของที่ต้องสั่งเพิ่ม (คงเหลือถึงจุดสั่งซื้อ ณ ตอนนี้)",ro)+
-    sec("2) สรุปการเบิกรายพาร์ต (เรียงจากใช้มากไปน้อย)",pr)+
-    sec("3) สรุปรายผู้เบิก",em)+
-    sec("4) รายละเอียดใบเบิก"+(r.issues.length>=500?" (500 รายการล่าสุด)":""),de)+
+    sec("1) ของที่ต้องสั่งเพิ่ม (คงเหลือถึงจุดสั่งซื้อ ณ ตอนนี้)",ro,r.reorder.length)+
+    sec("2) สรุปการเบิกรายพาร์ต (เรียงจากใช้มากไปน้อย)",pr,r.parts.length)+
+    sec("3) สรุปรายผู้เบิก",em,r.employees.length)+
+    sec("4) รายละเอียดใบเบิก"+(r.issues.length>=500?" (500 รายการล่าสุด)":""),de,r.issues.length)+
     (forPrint?'<div class="sign"><div>ผู้จัดทำ ....................................<br><br>(.........................................)</div><div>ผู้ตรวจสอบ / อนุมัติสั่งซื้อ ....................................<br><br>(.........................................)</div></div>':'');
 }
+$("rOut").addEventListener("click",e=>{
+  const b=e.target.closest(".rp-pg");if(!b||b.disabled||!lastReport)return;
+  const card=b.closest(".card"),top=card?card.getBoundingClientRect().top+window.scrollY-70:null;
+  rpPage[b.dataset.k]=Number(b.dataset.p);$("rOut").innerHTML=reportHtml(lastReport,false);
+  if(top!=null)window.scrollTo({top});
+});
 $("rPrint").addEventListener("click",()=>{
   if(!lastReport)return;
   $("printArea").innerHTML='<style>@page{size:A4;margin:12mm 10mm}</style><div class="rep">'+reportHtml(lastReport,true)+'</div>';
