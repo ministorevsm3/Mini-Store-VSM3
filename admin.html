@@ -223,9 +223,16 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 </section>
 
 <section id="t-mach" class="hide">
-  <div class="card"><h2>เครื่องจักร</h2><div id="mList"></div>
-    <label>เพิ่มเครื่องจักรใหม่</label>
-    <div class="row"><input id="mName" placeholder="ชื่อเครื่องจักร"><button class="btn ok" id="mAdd" style="flex:0 0 auto">เพิ่ม</button></div>
+  <div class="card"><h2>เครื่องจักร (ตัวเลือก "นำไปใช้กับเครื่องจักรใด" ในหน้าเบิก)</h2>
+    <div class="msg i">รายการนี้คือตัวเลือกในหน้าเบิก · ถ้ายังไม่มีเลย หน้าเบิกจะใช้รายการตัวอย่างเดิม · "งานซ่อมบำรุงทั่วไป (General PM)" จะต่อท้ายให้อัตโนมัติ</div>
+    <div id="mCount" class="sub" style="color:#64748b;margin-bottom:6px"></div>
+    <div id="mList"></div>
+    <label>เพิ่มทีละเครื่อง</label>
+    <div class="row"><input id="mName" placeholder="เช่น MC-VSM3-01 (เครื่องกลึง CNC-01)"><button class="btn ok" id="mAdd" style="flex:0 0 auto">เพิ่ม</button></div>
+    <label style="margin-top:12px">หรือวางหลายเครื่องพร้อมกัน (บรรทัดละ 1 เครื่อง หรือคัดลอก 2 คอลัมน์ รหัส + ชื่อ จาก Excel)</label>
+    <textarea id="mBulk" placeholder="MC-VSM3-01&#9;เครื่องกลึง CNC-01&#10;MC-VSM3-02&#9;เครื่องกัด Milling-02&#10;MC-VSM4-01 เครื่องเจียร"></textarea>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mBulkPrev">ดูตัวอย่าง</button><button class="btn ok hide" id="mBulkGo">ยืนยันเพิ่ม</button></div>
+    <div id="mBulkOut"></div>
   </div>
 </section>
 
@@ -865,6 +872,7 @@ $("iePreview").onclick=()=>{ieLast=null;empImport(false)};
 $("ieUpd").addEventListener("change",()=>{if($("ieResult").innerHTML){ieLast=null;empImport(false)}});
 // ---------- เครื่องจักร
 function renderMach(){
+  $("mCount").textContent=machines.length?"ใช้งานอยู่ "+machines.length+" เครื่อง":"";
   $("mList").innerHTML=machines.map(m=>'<div class="item"><div class="info nm">'+esc(m)+'</div><button class="btn warn md" data-n="'+esc(m)+'">ปิดใช้งาน</button></div>').join("")||'<div class="sub">ยังไม่มีเครื่องจักร</div>';
 }
 $("mList").addEventListener("click",async e=>{
@@ -874,6 +882,36 @@ $("mList").addEventListener("click",async e=>{
   if(!r.ok){toast(r.error);return}
   await reloadParts();renderMach();
 });
+function bulkMachNames(){
+  const out=[],seen=new Set(machines.map(m=>m.toUpperCase()));
+  splitTable($("mBulk").value).forEach(c0=>{
+    const c=c0.map(x=>x.trim()).filter(Boolean);if(!c.length)return;
+    if(/^(รหัส|code|machine|เครื่องจักร|ชื่อ)/i.test(c[0])&&out.length===0&&c0.length>1)return; // แถวหัวตาราง
+    let n=c.length>1?c[0]+" ("+c.slice(1).join(" ")+")":c[0];
+    n=n.replace(/\s+/g," ").slice(0,80);
+    const k=n.toUpperCase();
+    out.push({name:n,dup:seen.has(k)});seen.add(k);
+  });
+  return out;
+}
+$("mBulkPrev").onclick=()=>{
+  const l=bulkMachNames();
+  if(!l.length){$("mBulkOut").innerHTML='<div class="msg e">ไม่มีข้อมูล</div>';$("mBulkGo").classList.add("hide");return}
+  const add=l.filter(x=>!x.dup);
+  $("mBulkOut").innerHTML='<div class="msg i">จะเพิ่ม <b>'+add.length+'</b> เครื่อง'+(l.length-add.length?' · ซ้ำ/มีอยู่แล้ว '+(l.length-add.length)+' (ข้าม)':'')+'</div><table><tr><th>#</th><th>ชื่อที่จะแสดงในหน้าเบิก</th><th></th></tr>'+
+    l.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+(x.dup?'<span style="color:#94a3b8">ข้าม (ซ้ำ)</span>':'<b style="color:#16a34a">เพิ่ม</b>')+'</td></tr>').join("")+'</table>';
+  $("mBulkGo").classList.toggle("hide",!add.length);
+  $("mBulkGo").textContent="ยืนยันเพิ่ม "+add.length+" เครื่อง";
+};
+$("mBulkGo").onclick=async()=>{
+  const add=bulkMachNames().filter(x=>!x.dup);if(!add.length)return;
+  const b=$("mBulkGo");b.disabled=true;let ok=0,bad=[];
+  for(const x of add){b.textContent="กำลังเพิ่ม "+(ok+bad.length+1)+"/"+add.length+" …";const r=await api("adminUpsertMachine",{name:x.name,active:true});if(r.ok)ok++;else bad.push(x.name+": "+(r.error||"ผิดพลาด"));}
+  b.disabled=false;b.classList.add("hide");
+  $("mBulkOut").innerHTML='<div class="msg '+(bad.length?'e':'o')+'">เพิ่มแล้ว '+ok+' เครื่อง'+(bad.length?' · ไม่สำเร็จ: '+bad.map(esc).join("; "):'')+'</div>';
+  if(!bad.length)$("mBulk").value="";
+  await reloadParts();renderMach();
+};
 $("mAdd").onclick=async()=>{
   const n=$("mName").value.trim();if(!n)return;
   const r=await api("adminUpsertMachine",{name:n,active:true});

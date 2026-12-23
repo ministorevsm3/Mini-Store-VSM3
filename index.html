@@ -2763,7 +2763,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       }
     }
 
-    const APP_VERSION = "1.0.0";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const APP_VERSION = "1.0.1";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
     const FRONT_API = "0.1";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
     let dataVer = null, backendVer = "";
     function updateVersionBadge() {
@@ -3125,6 +3125,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       const purpose = document.getElementById("issuePurposeSelect").value;
 
       if (!part || !(qty >= 1) || qty > part.max || qty > part.stock) return;
+      if (!machine) { showToast("กรุณาเลือกเครื่องจักรที่นำไปใช้", "error"); return; }
 
       if (LIVE) {
         busy = true;
@@ -4017,6 +4018,26 @@ function qrToPartId(t){
   }
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".qpick");if(b)selectPartForIssue(b.getAttribute("data-id"))});
   setInterval(render,2000); setTimeout(render,500);
+})();
+
+</script>
+<script>
+
+(function(){
+  var GENERAL = "งานซ่อมบำรุงทั่วไป (General PM)", last = "";
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fill(){
+    var sel = document.getElementById("issueMachineSelect"); if (!sel) return;
+    var list = (window.__machines || []).slice();
+    if (!list.length) return;                       // ยังไม่ได้ตั้งเครื่องจักรในหลังบ้าน -> คงรายการเดิม
+    if (list.indexOf(GENERAL) < 0) list.push(GENERAL);
+    var sig = list.join("|"); if (sig === last) return; last = sig;
+    var cur = sel.value;
+    sel.innerHTML = '<option value="" disabled' + (list.indexOf(cur) < 0 ? ' selected' : '') + '>— เลือกเครื่องจักร —</option>' +
+      list.map(function(m){ return '<option value="' + esc(m) + '"' + (m === cur ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join("");
+    if (typeof validateIssueForm === "function") try { validateIssueForm(); } catch (e) {}
+  }
+  setInterval(fill, 1500); setTimeout(fill, 300);
 })();
 
 </script>
