@@ -138,7 +138,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <label>ค้นหา (รหัส / ชื่อ / ตำแหน่งเก็บ)</label>
     <input id="cSearch" placeholder="พิมพ์เพื่อค้นหา" autocomplete="off">
     <div class="row" style="margin-top:8px">
-      <select id="cCat"><option value="">ทุกหมวด</option></select>
+      <select id="cCat"><option value="">ทุกประเภท</option></select>
       <select id="cFilter"><option value="">ทั้งหมด</option><option value="todo">ยังไม่ได้นับในรอบนี้</option><option value="done">นับแล้วในรอบนี้</option><option value="low">⚠ ถึงจุดสั่งซื้อ (≤ Min)</option><option value="nomin">ยังไม่ได้ตั้ง Min</option></select>
       <select id="cImg"><option value="">รูป: ทั้งหมด</option><option value="no">ไม่มีรูป</option><option value="yes">มีรูปแล้ว</option></select>
     </div>
@@ -161,6 +161,13 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <div style="margin-top:10px"><button class="btn" id="iPreview">ดูตัวอย่าง</button></div>
   </div>
   <div id="iResult"></div>
+  <div class="card">
+    <h2>อัปเดตประเภทพาร์ต (TYPE) จาก Excel</h2>
+    <div class="msg i">ใน Excel ชีต <b>Code_tooling</b> คัดลอกทั้งตาราง (รวมแถวหัวที่มี “Code” และ “TYPE”) หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, ประเภท) แล้ววางด้านล่าง → ดูตัวอย่าง → ยืนยัน · ใช้แยกหมวดในหน้าคลังสินค้า</div>
+    <textarea id="tText" placeholder="รหัสพาร์ต[TAB]ประเภท&#10;12001-0008	NUT&amp;BOLT&#10;11001-0001	CLG"></textarea>
+    <div style="margin-top:10px"><button class="btn" id="tPreview">ดูตัวอย่าง</button></div>
+    <div id="tResult"></div>
+  </div>
 </section>
 
 <section id="t-parts" class="hide">
@@ -175,7 +182,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <h2 id="pTitle">อะไหล่</h2>
     <div class="row"><div><label>รหัสพาร์ต</label><input id="fId" autocomplete="off"><div id="fIdWarn" class="msg e hide" style="margin:6px 0 0;font-size:13px"></div></div><div><label>หน่วย</label><input id="fUnit" placeholder="เช่น ชิ้น"></div></div>
     <label>ชื่อ</label><input id="fName">
-    <div class="row"><div><label>หมวด</label><input id="fCat"></div><div><label>ตำแหน่งเก็บ</label><input id="fLoc"></div></div>
+    <div class="row"><div><label>ประเภท (TYPE)</label><input id="fCat" list="catList" placeholder="เลือกหรือพิมพ์ใหม่"><datalist id="catList"></datalist></div><div><label>ตำแหน่งเก็บ</label><input id="fLoc"></div></div>
     <div class="row">
       <div><label>Min (จุดสั่งซื้อ)</label><input id="fMin" type="number" min="0" inputmode="numeric"></div>
       <div><label>เบิกได้สูงสุดต่อครั้ง (ว่าง = ไม่จำกัด)</label><input id="fIssueMax" type="number" min="0" inputmode="numeric"></div>
@@ -346,8 +353,9 @@ $("nav").addEventListener("click",e=>{
 function fillCats(){
   const cats=[...new Set(parts.map(p=>p.category||"").filter(Boolean))].sort();
   const cur=$("cCat").value;
-  $("cCat").innerHTML='<option value="">ทุกหมวด</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join("");
+  $("cCat").innerHTML='<option value="">ทุกประเภท</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join("");
   $("cCat").value=cats.includes(cur)?cur:"";
+  if($("catList"))$("catList").innerHTML=cats.map(c=>'<option value="'+esc(c)+'">').join("");
 }
 function reasonVal(){return $("cReason").value.trim()}
 $("cReason").addEventListener("input",()=>{
@@ -663,6 +671,48 @@ async function doImport(commit){
   };
 }
 $("iPreview").addEventListener("click",()=>{lastRows=null;doImport(false)});
+// ---------- อัปเดตประเภท (TYPE)
+function parseTypeRows(t){
+  const out=[];let ci=0,ti=1,hdr=false,noHdr=false;
+  splitTable(t.replace(/^\uFEFF/,"")).forEach(c0=>{
+    if(!c0.join("").trim())return;
+    const c=c0.map(x=>x.trim());
+    if(!hdr){
+      const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
+      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสพาร์ต"||x==="partcode");
+      const b=low.findIndex(x=>x==="type"||x==="ประเภท"||x==="หมวด"||x==="category");
+      if(a>=0&&b>=0){ci=a;ti=b;hdr=true;return;}
+      if(c.length>2)noHdr=true;
+    }
+    const id=c[ci]||"";
+    if(!id||/^x+$/i.test(id)||id==="-")return;
+    out.push({id:id,category:c.length>ti?c[ti]:""});
+  });
+  return {rows:out,noHdr:noHdr&&!hdr};
+}
+let lastTypeRows=null;
+async function doTypeImport(commit){
+  const box=$("tResult");
+  const pr=lastTypeRows?{rows:lastTypeRows}:parseTypeRows($("tText").value);
+  if(pr.noHdr){box.innerHTML='<div class="msg e">วางมาหลายคอลัมน์แต่ไม่พบหัวตาราง “Code” และ “TYPE” กรุณาคัดลอกแถวหัวมาด้วย หรือคัดลอกเฉพาะ 2 คอลัมน์</div>';return}
+  if(!pr.rows.length){toast("ไม่มีข้อมูล");return}
+  box.innerHTML='<div class="sub">กำลังตรวจ…</div>';
+  const r=await api("adminImportCategory",{rows:pr.rows,commit:!!commit});
+  if(!r.ok){box.innerHTML='<div class="msg e">'+esc(r.error||"ผิดพลาด")+'</div>';return}
+  if(r.committed){box.innerHTML='<div class="msg o">บันทึกแล้ว: เปลี่ยนประเภท '+r.summary.changes+' รายการ (เหมือนเดิม '+r.summary.same+')</div>';lastTypeRows=null;await reloadParts();fillCats();renderCount();return}
+  lastTypeRows=pr.rows;
+  const s=r.summary;
+  let h='<div class="msg i">จะเปลี่ยน <b>'+s.changes+'</b> · เหมือนเดิม '+s.same+' · รหัสที่ไม่มีในระบบ '+s.unknown+' (ข้าม) · แถวผิด '+s.bad+' (ข้าม) · ได้ทั้งหมด <b>'+s.types+'</b> ประเภท</div>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0">'+Object.entries(r.types).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<span class="tag">'+esc(k)+' · '+v+'</span>').join("")+'</div>';
+  if(r.unknown.length)h+='<div class="msg e">รหัสที่ไม่มีในระบบ (จะข้าม): '+r.unknown.slice(0,40).map(esc).join(", ")+(r.unknown.length>40?" …":"")+'</div>';
+  if(r.bad.length)h+='<div class="msg e">แถวที่ข้าม: '+r.bad.slice(0,20).map(b=>esc(b.id||"แถว "+b.row)+" ("+esc(b.why)+")").join("; ")+'</div>';
+  if(r.changes.length)h+='<div style="overflow-x:auto;max-height:320px"><table><tr><th>รหัส</th><th>ชื่อ</th><th>ประเภทเดิม</th><th>ประเภทใหม่</th></tr>'+
+    r.changes.slice(0,300).map(c=>'<tr><td>'+esc(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.old)+'</td><td><b>'+esc(c.new)+'</b></td></tr>').join("")+'</table></div>';
+  h+=s.changes?'<button class="btn ok" id="tCommit" style="margin-top:10px">ยืนยันเปลี่ยนประเภท '+s.changes+' รายการ</button>':'<div class="msg o">ประเภทตรงกับระบบทุกรายการแล้ว</div>';
+  box.innerHTML=h;
+  if(s.changes)$("tCommit").onclick=()=>{if(confirm("ยืนยันเปลี่ยนประเภท "+s.changes+" รายการ?"))doTypeImport(true)};
+}
+$("tPreview").addEventListener("click",()=>{lastTypeRows=null;doTypeImport(false)});
 // ---------- อะไหล่
 function renderPartList(){
   const q=$("pSearch").value.trim().toLowerCase();

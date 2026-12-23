@@ -2262,7 +2262,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3)</h2>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3 · VSM4)</h2>
                 <p class="text-xs sm:text-sm text-slate-500">ยอดคงเหลือ Real-time พร้อมเกณฑ์ Min-Max</p>
               </div>
               <button type="button" onclick="exportInventoryCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 min-h-[42px] transition">
@@ -2288,26 +2288,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           </div>
 
           <!-- Category Filter Buttons -->
-          <div class="flex gap-2 overflow-x-auto pb-1.5 pt-2 border-t border-slate-100" id="invCategoryBar">
-            <button type="button" onclick="setInvCategory('ทั้งหมด')" data-cat="ทั้งหมด" class="inv-cat-btn bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              ทั้งหมด
-            </button>
-            <button type="button" onclick="setInvCategory('ชิ้นส่วนเครื่องจักร')" data-cat="ชิ้นส่วนเครื่องจักร" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              ชิ้นส่วนเครื่องจักร
-            </button>
-            <button type="button" onclick="setInvCategory('วัสดุสิ้นเปลือง')" data-cat="วัสดุสิ้นเปลือง" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              วัสดุสิ้นเปลือง
-            </button>
-            <button type="button" onclick="setInvCategory('อุปกรณ์ไฟฟ้า')" data-cat="อุปกรณ์ไฟฟ้า" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              อุปกรณ์ไฟฟ้า
-            </button>
-            <button type="button" onclick="setInvCategory('เครื่องมือช่าง')" data-cat="เครื่องมือช่าง" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              เครื่องมือช่าง
-            </button>
-            <button type="button" onclick="setInvCategory('อื่นๆ')" data-cat="อื่นๆ" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              อื่นๆ
-            </button>
-          </div>
+          <style>@media(min-width:1024px){#invCategoryBar{flex-wrap:wrap;overflow:visible}}</style><div class="flex gap-2 overflow-x-auto pb-1.5 pt-2 border-t border-slate-100" id="invCategoryBar"></div>
         </div>
 
         <!-- Inventory Cards Grid -->
@@ -3206,6 +3187,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
     // -----------------------------------------------------------------------
     function setInvCategory(cat) {
       invCategoryFilter = cat;
+      invCatSig = "";
       document.querySelectorAll(".inv-cat-btn").forEach(btn => {
         if (btn.dataset.cat === cat) {
           btn.className = "inv-cat-btn bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition shadow";
@@ -3216,16 +3198,33 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       renderInventory();
     }
 
+    let invCatSig = "";
+    function buildInvCategoryBar() {
+      const cnt = {};
+      parts.forEach(p => { const c = p.category || "ไม่ระบุ"; cnt[c] = (cnt[c] || 0) + 1; });
+      const cats = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b));
+      if (invCategoryFilter !== "ทั้งหมด" && !cnt[invCategoryFilter]) invCategoryFilter = "ทั้งหมด";
+      const sig = parts.length + "|" + cats.map(c => c + cnt[c]).join(",") + "|" + invCategoryFilter;
+      if (sig === invCatSig) return;
+      invCatSig = sig;
+      const btn = (c, n) => {
+        const on = c === invCategoryFilter;
+        return `<button type="button" onclick="setInvCategory(this.dataset.cat)" data-cat="${escapeHtml(c)}" class="inv-cat-btn ${on ? "bg-blue-800 text-white shadow" : "bg-slate-100 hover:bg-slate-200 text-slate-700"} font-bold px-3.5 py-2 rounded-xl text-sm whitespace-nowrap transition" style="min-height:40px">${escapeHtml(c)} <span style="opacity:.65;font-weight:600">${n}</span></button>`;
+      };
+      document.getElementById("invCategoryBar").innerHTML = btn("ทั้งหมด", parts.length) + cats.map(c => btn(c, cnt[c])).join("");
+    }
     function renderInventory() {
+      buildInvCategoryBar();
       const grid = document.getElementById("inventoryGrid");
       const query = document.getElementById("invSearchInput").value.trim().toLowerCase();
 
       const filtered = parts.filter(p => {
-        const matchCat = invCategoryFilter === "ทั้งหมด" || p.category === invCategoryFilter;
+        const matchCat = invCategoryFilter === "ทั้งหมด" || (p.category || "ไม่ระบุ") === invCategoryFilter;
         const matchQuery =
           !query ||
           p.id.toLowerCase().includes(query) ||
           p.name.toLowerCase().includes(query) ||
+          String(p.category || "").toLowerCase().includes(query) ||
           p.location.toLowerCase().includes(query);
         return matchCat && matchQuery;
       });
