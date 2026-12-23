@@ -105,6 +105,10 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 #imgDlg .note{font-size:12px;color:#64748b;margin-top:8px}
 @media(max-width:520px){#imgDlg .cmp img,#imgDlg .cmp .none{height:160px}}
 .undo{background:#f59e0b;color:#1f2937;padding:12px 10px;min-width:48px}
+.mm .btn.rst{background:#e2e8f0;color:#0f172a}
+.mm .btn.unmm,.btn.unst{background:#f59e0b;color:#1f2937}
+.mm input.chg{border-color:#f59e0b;background:#fffbeb}
+.unst{padding:3px 8px;min-height:0;font-size:12px;border-radius:8px;margin-left:6px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:90%;display:none}
 </style>
 </head>
@@ -286,6 +290,9 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 "use strict";
 const KEY="vsm3cf_active_emp";
 let imgPrev={};
+let undoMM={},undoST={};
+try{undoMM=JSON.parse(localStorage.getItem("vsm3cf_adm_undomm")||"{}");undoST=JSON.parse(localStorage.getItem("vsm3cf_adm_undost")||"{}")}catch(e){}
+function saveUndo(){try{localStorage.setItem("vsm3cf_adm_undomm",JSON.stringify(undoMM));localStorage.setItem("vsm3cf_adm_undost",JSON.stringify(undoST))}catch(e){}}
 let emp=null, parts=[], dataVer=null, counted={}, machines=[], employees=[], editingPart=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -365,10 +372,12 @@ function renderCount(){
   updLowAlert();
   $("cList").innerHTML=list.slice(0,60).map(p=>
     '<div class="item'+(doneSet(p.id)?' done':'')+(isLow(p)?' lowi':'')+'" data-id="'+esc(p.id)+'">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div>'+
-    '<div class="sub">'+esc(p.location||"-")+' · ในระบบ <b>'+esc(p.stock)+'</b> '+esc(p.unit)+(doneSet(p.id)?' · ✓ นับแล้ว':'')+(isLow(p)?'<span class="low">⚠ ควรสั่ง '+reorderQty(p)+' '+esc(p.unit)+'</span>':'')+'</div></div>'+
+    '<div class="sub">'+esc(p.location||"-")+' · ในระบบ <b>'+esc(p.stock)+'</b> '+esc(p.unit)+(doneSet(p.id)?' · ✓ นับแล้ว':'')+(isLow(p)?'<span class="low">⚠ ควรสั่ง '+reorderQty(p)+' '+esc(p.unit)+'</span>':'')+(undoST[p.id]!=null&&undoST[p.id]!==p.stock?'<button class="btn unst" title="ย้อนจำนวนสต็อกกลับเป็นค่าก่อนแก้">↩ ย้อนสต็อกเป็น '+esc(undoST[p.id])+'</button>':'')+'</div></div>'+
     '<input class="cnt" type="number" min="0" inputmode="numeric" placeholder="นับได้" value="'+(doneSet(p.id)?esc(p.stock):'')+'">'+
     '<button class="btn cam" title="ถ่าย/เปลี่ยนรูป">📷</button>'+(imgPrev[p.id]?'<button class="btn undo" title="ย้อนกลับไปใช้รูปก่อนหน้า">↩</button>':'')+'<button class="btn ok sv">บันทึก</button>'+
-    '<div class="mm">จุดสั่งซื้อ Min <input class="mn" type="number" min="0" inputmode="numeric" value="'+(Number(p.min)>0?esc(p.min):'')+'" placeholder="-"> Max <input class="mx" type="number" min="0" inputmode="numeric" value="'+esc(p.maxStock)+'" placeholder="-"><button class="btn gray svmm">บันทึก Min/Max</button>'+
+    '<div class="mm">จุดสั่งซื้อ Min <input class="mn" type="number" min="0" inputmode="numeric" data-o="'+(Number(p.min)>0?esc(p.min):'')+'" value="'+(Number(p.min)>0?esc(p.min):'')+'" placeholder="-"> Max <input class="mx" type="number" min="0" inputmode="numeric" data-o="'+esc(p.maxStock)+'" value="'+esc(p.maxStock)+'" placeholder="-"><button class="btn gray svmm">บันทึก Min/Max</button>'+
+    '<button class="btn rst hide" title="ล้างที่พิมพ์ กลับเป็นค่าที่บันทึกอยู่">↺ คืนค่า</button>'+
+    (undoMM[p.id]&&!(undoMM[p.id].min===Number(p.min)&&String(undoMM[p.id].max)===String(p.maxStock))?'<button class="btn unmm" title="ย้อนกลับเป็นค่าก่อนแก้ครั้งล่าสุด">↩ ย้อนเป็น Min '+esc(undoMM[p.id].min||"-")+' / Max '+esc(undoMM[p.id].max===""?"-":undoMM[p.id].max)+'</button>':'')+
     '<span style="margin-left:auto">'+(Number(p.min)>0?'เหลือ ≤ '+esc(p.min)+' จะแจ้งเตือน':'ยังไม่ได้ตั้ง Min')+'</span></div></div>').join("")||'<div class="card">ไม่พบรายการ</div>';
 }
 ["cSearch","cCat","cFilter","cImg","cReason"].forEach(i=>$(i).addEventListener("input",renderCount));
@@ -381,7 +390,7 @@ $("cList").addEventListener("click",async e=>{
   const r=await api("adminSetStock",{partId:id,newStock:Number(v),reason:reasonVal()});
   b.disabled=false;
   if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
-  const p=parts.find(x=>x.id===id);if(p)p.stock=r.part.stock;
+  const p=parts.find(x=>x.id===id);if(p){if(p.stock!==r.part.stock){undoST[id]=p.stock;saveUndo()}p.stock=r.part.stock;}
   counted[id]=reasonVal();try{localStorage.setItem("vsm3cf_adm_counted",JSON.stringify(counted))}catch(e){}
   toast("บันทึกแล้ว: "+id+" = "+v);renderCount();
 });
@@ -400,12 +409,44 @@ $("cList").addEventListener("click",async e=>{
   const it=b.closest(".item"),id=it.dataset.id,mn=it.querySelector(".mn").value.trim(),mx=it.querySelector(".mx").value.trim();
   if(mn!==""&&!/^\d+$/.test(mn)||mx!==""&&!/^\d+$/.test(mx)){toast("Min / Max ต้องเป็นจำนวนเต็ม ≥ 0");return}
   if(mx!==""&&Number(mx)<Number(mn||0)){toast("Max ต้องมากกว่าหรือเท่ากับ Min");return}
+  const p0=parts.find(x=>x.id===id);if(!p0)return;
+  if(String(Number(p0.min)||0)===String(mn===""?0:Number(mn))&&String(p0.maxStock)===mx){toast("ค่าเท่าเดิม ไม่มีอะไรเปลี่ยน");return}
   b.disabled=true;
-  const r=await api("adminSetMinMax",{partId:id,min:mn===""?0:Number(mn),maxStock:mx});
-  b.disabled=false;
-  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
+  const done=await setMM(id,mn===""?0:Number(mn),mx,{min:Number(p0.min)||0,max:p0.maxStock},"บันทึก Min/Max แล้ว (กด ↩ เพื่อย้อนได้): ");
+  if(!done)b.disabled=false;
+});
+$("cList").addEventListener("input",e=>{
+  const i=e.target.closest(".mn,.mx");if(!i)return;
+  const mm=i.closest(".mm"),chg=[...mm.querySelectorAll(".mn,.mx")].some(x=>x.value.trim()!==x.dataset.o);
+  mm.querySelectorAll(".mn,.mx").forEach(x=>x.classList.toggle("chg",x.value.trim()!==x.dataset.o));
+  mm.querySelector(".rst").classList.toggle("hide",!chg);
+});
+$("cList").addEventListener("click",e=>{
+  const b=e.target.closest(".rst");if(!b)return;
+  const mm=b.closest(".mm");mm.querySelectorAll(".mn,.mx").forEach(x=>{x.value=x.dataset.o;x.classList.remove("chg")});b.classList.add("hide");
+  toast("คืนค่าเดิมแล้ว (ยังไม่ได้บันทึกอะไร)");
+});
+async function setMM(id,mn,mx,old,msg){
+  const r=await api("adminSetMinMax",{partId:id,min:mn,maxStock:mx});
+  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return false}
   const p=parts.find(x=>x.id===id);if(p){p.min=r.part.min;p.maxStock=r.part.maxStock}
-  toast("บันทึก Min/Max แล้ว: "+id+" (Min "+r.part.min+(r.part.maxStock!==""?" / Max "+r.part.maxStock:"")+")");renderCount();
+  undoMM[id]=old;saveUndo();
+  toast(msg+id+" (Min "+r.part.min+(r.part.maxStock!==""?" / Max "+r.part.maxStock:"")+")",4000);renderCount();return true;
+}
+$("cList").addEventListener("click",async e=>{
+  const b=e.target.closest(".unmm");if(!b)return;
+  const id=b.closest(".item").dataset.id,p=parts.find(x=>x.id===id),u=undoMM[id];if(!p||!u)return;
+  b.disabled=true;
+  await setMM(id,u.min||0,u.max,{min:Number(p.min)||0,max:p.maxStock},"ย้อนกลับแล้ว: ");
+});
+$("cList").addEventListener("click",async e=>{
+  const b=e.target.closest(".unst");if(!b)return;
+  const id=b.closest(".item").dataset.id,p=parts.find(x=>x.id===id),v=undoST[id];if(!p||v==null)return;
+  b.disabled=true;
+  const r=await api("adminSetStock",{partId:id,newStock:Number(v),reason:"ย้อนกลับค่าที่แก้ผิด ("+(reasonVal()||"นับสต็อก")+")"});
+  if(!r.ok){b.disabled=false;toast(r.error||"ย้อนกลับไม่สำเร็จ",4500);return}
+  undoST[id]=p.stock;saveUndo();p.stock=r.part.stock;
+  toast("ย้อนสต็อกแล้ว: "+id+" = "+r.part.stock);renderCount();
 });
 // ---------- สรุป / สั่งซื้อ
 let lastReport=null;
