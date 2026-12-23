@@ -3486,23 +3486,27 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
       }
 
       const recentBox = document.getElementById("recentUserIssuesForReturn");
+      const retByIssue = {};
+      returnLogs.forEach(r => { if (r.issueId && r.status !== "ยกเลิก") retByIssue[r.issueId] = (retByIssue[r.issueId] || 0) + (Number(r.qty) || 0); });
       const myIssues = historyLogs
-        .filter(h => currentEmp && h.empId === currentEmp.id && h.status !== "ไม่อนุมัติ")
-        .slice(0, 4);
+        .filter(h => currentEmp && h.empId === currentEmp.id && h.status !== "ไม่อนุมัติ" && h.status !== "ยกเลิก")
+        .map(h => Object.assign({}, h, { left: (Number(h.qty) || 0) - (retByIssue[h.id] || 0) }))
+        .filter(h => h.left > 0)
+        .slice(0, 6);
 
       if (myIssues.length === 0) {
-        recentBox.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl">ยังไม่มีรายการเบิกล่าสุดของคุณ</div>`;
+        recentBox.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl">ไม่มีรายการค้างคืน ✅</div>`;
       } else {
         recentBox.innerHTML = myIssues
           .map(
             h => `
-            <button type="button" onclick="selectPartForReturn('${h.partId}', ${h.qty})" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50 flex items-center justify-between gap-2 transition">
+            <button type="button" onclick="selectPartForReturn('${h.partId}', ${h.left}, '${h.id}')" class="w-full text-left p-2.5 rounded-xl border border-slate-200 hover:border-amber-500 hover:bg-amber-50 flex items-center justify-between gap-2 transition">
               <div>
                 <span class="text-[11px] font-bold text-slate-500">${escapeHtml(h.timestamp)}</span>
                 <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${escapeHtml(h.partId)} - ${escapeHtml(h.partName)}</div>
               </div>
               <span class="bg-amber-200 text-amber-950 font-extrabold text-xs px-2.5 py-1 rounded-lg flex-shrink-0">
-                คืน (${h.qty})
+                ค้างคืน ${h.left}${h.left < h.qty ? ' / ' + h.qty : ''}
               </span>
             </button>
           `
@@ -3513,7 +3517,9 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
       renderReturnLogTable();
     }
 
-    function selectPartForReturn(partId, defaultQty = 1) {
+    let selectedReturnIssueId = null;
+    function selectPartForReturn(partId, defaultQty = 1, issueId = null) {
+      selectedReturnIssueId = issueId || null;
       if (!partId) {
         selectedReturnPartId = null;
         document.getElementById("returnSelectedPartBox").classList.add("hidden");
@@ -3581,7 +3587,7 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
 
       if (LIVE) {
         busy = true;
-        const r = await api("return", { partId: part.id, qty: qty, condition: condition });
+        const r = await api("return", Object.assign({ partId: part.id, qty: qty, condition: condition }, selectedReturnIssueId ? { issueId: selectedReturnIssueId } : {}));
         busy = false;
         if (!r.ok) { showToast("❌ " + r.error, "error"); return; }
         part.stock = r.part.stock;
@@ -3590,8 +3596,10 @@ header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-co
         document.getElementById("chk5s1").checked = false;
         document.getElementById("chk5s2").checked = false;
         document.getElementById("chk5s3").checked = false;
+        selectedReturnPartId = null; selectedReturnIssueId = null;
+        document.getElementById("returnSelectedPartBox").classList.add("hidden");
         validateReturnForm();
-        renderReturnLogTable();
+        renderReturnTab();
         showToast(`✅ บันทึกการคืน ${part.id} (${qty} ${part.unit}) เรียบร้อย กรุณานำวางที่: ${r.record.dropTarget}`, "success");
         return;
       }
