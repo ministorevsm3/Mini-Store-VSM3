@@ -1923,6 +1923,30 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
 }
 @media (max-width:400px){ header .bg-slate-800.border{max-width:58vw!important} }
 </style>
+<style id="hdrMobile2">
+.hu-rbadge{display:none}
+@media (max-width:640px){
+  header > div.safe-top-pad{flex-wrap:wrap!important;row-gap:6px!important;align-items:center!important}
+  #hdrRight{display:contents!important}
+  header > div.safe-top-pad > div:first-child{order:1;flex:1 1 auto;min-width:0}
+  #hdrActions{order:2;flex:0 0 auto}
+  header .bg-slate-800.border{order:3;flex:1 1 100%;max-width:none!important;width:100%;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;padding:5px 10px!important;text-align:left!important;line-height:1.5}
+  #headerUserName{order:1!important;flex:1 1 auto;min-width:0;max-width:none!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:13px!important;line-height:1.5!important;text-align:left!important;margin:0!important;padding:1px 0}
+  #headerUserName .hu-role{display:none}
+  #headerUserName .hu-rbadge{display:none}
+  header .bg-slate-800.border > div:first-child{order:2;flex:0 0 auto;display:flex;align-items:center;gap:4px}
+  header .bg-slate-800.border > div:first-child span{line-height:1.5!important;padding:1px 6px!important;font-size:11px!important;display:inline-flex;align-items:center}
+  #adminLink{order:3;flex:0 0 auto;display:inline-flex!important;align-items:center;line-height:1.5!important;font-size:11px!important;padding:1px 7px!important;margin:0!important;border-radius:6px!important}
+  #adminLink[style*="display: none"],#adminLink[style*="display:none"]{display:none!important}
+  #apprBadgeM{order:2;flex:0 0 auto;background:#e0e7ff;color:#1e3a8a;font-size:11px;font-weight:800;line-height:1.5;padding:1px 7px;border-radius:6px}
+  #syncBadge{order:5;flex:0 0 auto;line-height:1.5;display:inline-flex;align-items:center}
+  header .bg-slate-800.border #headerDeptBadge{display:none!important}
+  #syncBadge{max-width:1.35em;overflow:hidden!important;white-space:nowrap;text-overflow:clip!important;margin:0!important;font-size:12px!important}
+  #coLogo{display:flex!important}
+  #hdrActions button[onclick="handleLogout()"]{min-height:34px!important;padding:5px 11px!important}
+  #hdrActions #refreshBtn{height:34px!important;min-height:34px!important;width:36px!important}
+}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <div id="testBanner" style="display:none"><span id="verBadge"></span></div>
@@ -2015,6 +2039,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               อาจารย์อนาวิล เพ็ชรบูรนิล
             </div>
             <a id="adminLink" href="admin.html" style="display:none;margin-top:4px;background:#fbbf24;color:#1e293b;font-weight:700;font-size:12px;padding:4px 10px;border-radius:8px;text-decoration:none;width:max-content">⚙ แอดมิน</a>
+            <span id="apprBadgeM" style="display:none">ผู้อนุมัติ</span>
             <div id="syncBadge" class="hidden"></div>
           </div>
 
@@ -2787,7 +2812,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       }
     }
 
-    const APP_VERSION = "1.0.6";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const APP_VERSION = "1.0.7";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
     const FRONT_API = "0.1";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
     let dataVer = null, backendVer = "";
     function updateVersionBadge() {
@@ -2923,7 +2948,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       // Update Header Info (แผนก VSM3 + รหัส + ชื่อผู้เข้าใช้)
       document.getElementById("headerEmpIdBadge").innerText = currentEmp.id;
       document.getElementById("headerDeptBadge").innerText = "แผนก " + (currentEmp.dept || "VSM3");
-      document.getElementById("headerUserName").innerText = currentEmp.name + (isApprover() ? " • ผู้อนุมัติ" : "");
+      document.getElementById("headerUserName").innerHTML = '<span class="hu-name">' + escapeHtml(currentEmp.name) + '</span>' + (isApprover() ? '<span class="hu-role"> • ผู้อนุมัติ</span><span class="hu-rbadge">ผู้อนุมัติ</span>' : "");
       document.getElementById("adminLink").style.display = currentEmp.admin ? "inline-block" : "none";
       document.getElementById("issueAutoUserField").value = `${currentEmp.name} • รหัส ${currentEmp.id} • แผนก ${currentEmp.dept}`;
 
@@ -4093,6 +4118,12 @@ async function refreshSystem(btn){
   try{ await Promise.all([location.pathname, 'config.js'].map(function(u){ return fetch(u,{cache:'reload'}).catch(function(){}); })); }catch(e){}
   location.reload();
 }
+</script>
+<script>
+(function(){ // ป้าย "ผู้อนุมัติ" บนมือถือ (แทนข้อความต่อท้ายชื่อ)
+  function upd(){ var b=document.getElementById('apprBadgeM'); if(!b) return; var on=window.innerWidth<=640 && !!document.querySelector('#headerUserName .hu-role'); b.style.display=on?'inline-flex':'none'; }
+  setInterval(upd,1000); window.addEventListener('resize',upd); setTimeout(upd,300);
+})();
 </script>
 <div id="verFoot" style="text-align:center;font:11px sans-serif;color:#94a3b8;padding:6px 0 90px"></div>
 <script>setInterval(function(){var v=document.getElementById("verBadge"),f=document.getElementById("verFoot");if(v&&f&&f.textContent!==v.textContent)f.textContent=v.textContent},2000)</script>
