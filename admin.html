@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แอดมิน · Mini Store (VSM3 · VSM4)</title>
+<link rel="icon" href="ministore-icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background-image:linear-gradient(180deg,#eef2fb 0,#f1f5f9 260px);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px}
+header{background:linear-gradient(100deg,#0d1735 0%,#14245a 45%,#1d3484 80%,#233e94 100%);border-bottom:3px solid #f5b51c;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;flex:1}
+header .co{background:#fff;border-radius:8px;padding:5px 9px;display:flex}header .co img{height:16px}
+@media(max-width:520px){header h1{font-size:14px}header .co img{height:11px}}
+header a{color:#fbbf24;text-decoration:none;font-weight:700;font-size:14px}
+#banner{background:#0d1735;color:#cbd5e1;text-align:center;font:700 12px sans-serif;padding:4px 8px}
+nav{display:flex;gap:4px;padding:8px;overflow-x:auto;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5}
+nav button{flex:0 0 auto;border:0;background:#e2e8f0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;min-height:44px;cursor:pointer}
+nav button.on{background:linear-gradient(135deg,#233e94,#14245a);color:#fff}
+main{max-width:900px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px #0001}
+h2{font-size:16px;margin:0 0 8px}
+label{display:block;font-size:13px;font-weight:700;margin:8px 0 3px;color:#334155}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;background:#fff}
+textarea{min-height:120px;font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:15px;cursor:pointer;background:#233e94;color:#fff;min-height:44px}
+.btn.ok{background:#16a34a}.btn.warn{background:#dc2626}.btn.gray{background:#64748b}
+.btn:disabled{opacity:.5}
+.item{border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:6px 0;display:flex;gap:10px;align-items:center}
+.item .info{flex:1;min-width:0}
+.item .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.item .sub{font-size:12px;color:#64748b}
+.item.done{background:#f0fdf4;border-color:#86efac}
+.cnt{width:90px;flex:0 0 90px;text-align:center;font-weight:700}
+.th{width:56px;height:56px;flex:0 0 56px;border-radius:10px;object-fit:cover;background:#e2e8f0;cursor:pointer}
+.noimg{width:56px;height:56px;flex:0 0 56px;border-radius:10px;background:#fee2e2;color:#991b1b;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.cam{background:#0ea5e9;padding:12px;min-width:48px}
+.item{flex-wrap:wrap}
+@media(max-width:520px){.item .info{flex-basis:calc(100% - 70px)}}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:99px;background:#e2e8f0;margin-left:4px}
+.tag.a{background:#fde68a}.tag.off{background:#fecaca}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align:top}
+.msg{padding:10px;border-radius:10px;margin:8px 0;font-size:14px}
+.msg.e{background:#fee2e2;color:#991b1b}.msg.o{background:#dcfce7;color:#166534}.msg.i{background:#e0f2fe;color:#075985}
+.hide{display:none}
+/* ---- ฉลาก QR ---- */
+#printArea{display:none}
+.qrsheet{width:210mm;padding:10mm 15mm;display:grid;grid-template-columns:repeat(3,60mm);grid-auto-rows:30mm;align-content:start;background:#fff}
+.lbl{width:60mm;height:30mm;display:flex;border:0.2mm dashed #94a3b8;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.lbl .q{width:30mm;height:30mm;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1mm}
+.lbl .q svg{width:23mm;height:23mm;display:block}
+.lbl .q b{font:700 3.2mm/1.1 Arial,sans-serif;margin-top:0.6mm;letter-spacing:0.1mm;white-space:nowrap}
+.lbl .ph{width:30mm;height:30mm;display:flex;align-items:center;justify-content:center;border-left:0.2mm solid #e2e8f0;padding:1mm}
+.lbl .ph img{max-width:28mm;max-height:28mm;object-fit:contain}
+.lbl .ph span{font:2.4mm/1.2 sans-serif;color:#64748b;text-align:center;word-break:break-word}
+#qrPreview .qrsheet{transform-origin:top left;box-shadow:0 1px 4px #0003;margin-top:8px}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  .qrsheet{break-after:page;page-break-after:always}
+  .qrsheet:last-child{break-after:auto;page-break-after:auto}
+}
+.mm{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:#475569;padding-top:4px;border-top:1px dashed #e2e8f0}
+.mm input{width:70px;padding:6px;text-align:center;font-weight:700;min-height:34px}
+.mm .btn{padding:6px 10px;min-height:34px;font-size:13px}
+.low{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fee2e2;color:#991b1b;margin-left:4px}
+.item.lowi{border-color:#fca5a5;background:#fff7f7}
+#lowAlert{display:none;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;cursor:pointer}
+.rp-presets{display:flex;gap:6px;flex-wrap:wrap}
+.rp-presets button{background:#e2e8f0;color:#0f172a}
+.rp-presets button.on{background:#233e94;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.kpi{background:#f1f5f9;border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:22px;color:#233e94}
+.kpi span{font-size:12px;color:#475569}
+.kpi.red b{color:#dc2626}
+#rOut table td.n,#rOut table th.n,#printArea .rep td.n,#printArea .rep th.n{text-align:right}
+#rOut h3{margin:14px 0 6px}
+.rep{font-family:Sarabun,"Noto Sans Thai",Tahoma,sans-serif;color:#000;font-size:11pt}
+.rep h1{font-size:16pt;margin:0 0 2mm}
+.rep h3{font-size:12.5pt;margin:6mm 0 2mm}
+.rep table{width:100%;border-collapse:collapse;font-size:10pt}
+.rep th,.rep td{border:0.3mm solid #999;padding:1.2mm 2mm;text-align:left}
+.rep th{background:#e5e7eb}
+.rep .meta{font-size:10pt;color:#333}
+.rep .sign{display:flex;justify-content:space-around;margin-top:14mm;font-size:10pt}
+.rep tr{break-inside:avoid}
+#imgDlg{position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:70;display:none;align-items:center;justify-content:center;padding:12px}
+#imgDlg .box{background:#fff;border-radius:16px;max-width:760px;width:100%;max-height:94vh;overflow:auto;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#imgDlg h3{margin:0 0 4px;font-size:18px}
+#imgDlg .pid{font-size:13px;color:#475569;margin-bottom:10px}
+#imgDlg .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#imgDlg .cmp>div{border:2px solid #e2e8f0;border-radius:12px;padding:8px;text-align:center}
+#imgDlg .cmp>div.new{border-color:#16a34a;background:#f0fdf4}
+#imgDlg .cmp b{display:block;font-size:13px;margin-bottom:6px}
+#imgDlg .cmp img{width:100%;height:240px;object-fit:contain;background:#f1f5f9;border-radius:8px}
+#imgDlg .cmp .none{height:240px;display:flex;align-items:center;justify-content:center;background:#fee2e2;color:#991b1b;border-radius:8px;font-weight:700}
+#imgDlg .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#imgDlg .acts .btn{flex:1;min-width:150px}
+#imgDlg .note{font-size:12px;color:#64748b;margin-top:8px}
+@media(max-width:520px){#imgDlg .cmp img,#imgDlg .cmp .none{height:160px}}
+.undo{background:#f59e0b;color:#1f2937;padding:12px 10px;min-width:48px}
+.mm .btn.rst{background:#e2e8f0;color:#0f172a}
+.mm .btn.unmm,.btn.unst{background:#f59e0b;color:#1f2937}
+.mm input.chg{border-color:#f59e0b;background:#fffbeb}
+.unst{padding:3px 8px;min-height:0;font-size:12px;border-radius:8px;margin-left:6px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:90%;display:none}
+</style>
+</head>
+<body>
+<div id="banner">หน้าแอดมิน · ระบบเบิก-คืนอุปกรณ์ 5ส · <span id="ver"></span></div>
+<header><img src="ministore-icon.svg" alt="" style="width:34px;height:34px;border-radius:9px"><h1>⚙ แอดมิน · Mini Store</h1><span class="co"><img src="tenneco-logo.png" alt="Tenneco"></span><span id="who"></span><a href="./">← กลับหน้าเบิกของ</a></header>
+<div id="denied" class="hide"><main><div class="card" style="text-align:center"><img src="ministore-icon.svg" alt="" style="width:64px;height:64px;border-radius:16px;margin:6px auto 10px;display:block"><div class="msg e" id="deniedMsg"></div><a href="./">กลับหน้าเบิกของ</a></div></main></div>
+<div id="app" class="hide">
+<nav id="nav">
+  <button data-t="count" class="on">นับสต็อก</button>
+  <button data-t="import">นำเข้าจาก Excel</button>
+  <button data-t="parts">อะไหล่</button>
+  <button data-t="emps">พนักงาน</button>
+  <button data-t="mach">เครื่องจักร</button>
+  <button data-t="qr">พิมพ์ QR</button>
+  <button data-t="report">สรุป / สั่งซื้อ</button>
+  <button data-t="audit">ประวัติแก้ไข</button>
+</nav>
+<main>
+<div id="lowAlert"></div>
+
+<section id="t-count">
+  <div class="card">
+    <h2>นับสต็อกทีละรายการ</h2>
+    <label>เหตุผล / รอบการนับ (ใช้กับทุกรายการที่บันทึกในหน้านี้)</label>
+    <input id="cReason" placeholder="เช่น นับสต็อกครั้งแรก 21/12/69">
+    <label>ค้นหา (รหัส / ชื่อ / ตำแหน่งเก็บ)</label>
+    <input id="cSearch" placeholder="พิมพ์เพื่อค้นหา" autocomplete="off">
+    <div class="row" style="margin-top:8px">
+      <select id="cCat"><option value="">ทุกประเภท</option></select>
+      <select id="cFilter"><option value="">ทั้งหมด</option><option value="todo">ยังไม่ได้นับในรอบนี้</option><option value="done">นับแล้วในรอบนี้</option><option value="low">⚠ ถึงจุดสั่งซื้อ (≤ Min)</option><option value="nomin">ยังไม่ได้ตั้ง Min</option></select>
+      <select id="cImg"><option value="">รูป: ทั้งหมด</option><option value="no">ไม่มีรูป</option><option value="yes">มีรูปแล้ว</option></select>
+    </div>
+    <div class="sub" id="cInfo" style="margin-top:6px;font-size:12px;color:#64748b"></div>
+  </div>
+  <div id="cList"></div>
+</section>
+
+<section id="t-import" class="hide">
+  <div class="card">
+    <h2>นำเข้าสต็อกจาก Excel</h2>
+    <div class="msg i">ใน Excel คัดลอกทั้งตาราง (รวมแถวหัวตารางที่มี “Code” และ “Q'ty”) หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, จำนวน) แล้ววางลงช่องด้านล่าง → กด “ดูตัวอย่าง” → ถ้าไม่มีข้อผิดพลาด จะมีปุ่ม “ยืนยันบันทึก” ขึ้นด้านล่าง</div>
+    <label>วางข้อมูลที่นี่</label>
+    <textarea id="iText" placeholder="รหัสพาร์ต[TAB]จำนวน&#10;AB-001	12&#10;AB-002	0"></textarea>
+    <label>หรือเลือกไฟล์ CSV / TXT</label>
+    <input type="file" id="iFile" accept=".csv,.txt,.tsv">
+    <label><input type="checkbox" id="iBlank0" checked style="width:auto"> ช่องจำนวนที่ว่าง ให้นับเป็น 0</label>
+    <label>เหตุผล / รอบการนับ</label>
+    <input id="iReason" placeholder="เช่น นำเข้าผลนับสต็อก 21/12/69">
+    <div style="margin-top:10px"><button class="btn" id="iPreview">ดูตัวอย่าง</button></div>
+  </div>
+  <div id="iResult"></div>
+  <div class="card">
+    <h2>อัปเดตประเภทพาร์ต (TYPE) จาก Excel</h2>
+    <div class="msg i">ใน Excel ชีต <b>Code_tooling</b> คัดลอกทั้งตาราง (รวมแถวหัวที่มี “Code” และ “TYPE”) หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, ประเภท) แล้ววางด้านล่าง → ดูตัวอย่าง → ยืนยัน · ใช้แยกหมวดในหน้าคลังสินค้า</div>
+    <textarea id="tText" placeholder="รหัสพาร์ต[TAB]ประเภท&#10;12001-0008	NUT&amp;BOLT&#10;11001-0001	CLG"></textarea>
+    <div style="margin-top:10px"><button class="btn" id="tPreview">ดูตัวอย่าง</button></div>
+    <div id="tResult"></div>
+  </div>
+</section>
+
+<section id="t-parts" class="hide">
+  <div class="card">
+    <h2>เพิ่ม / แก้ไขอะไหล่</h2>
+    <label>ค้นหาเพื่อแก้ไข (รหัส / ชื่อ)</label>
+    <input id="pSearch" placeholder="พิมพ์เพื่อค้นหา" autocomplete="off">
+    <div id="pList"></div>
+    <button class="btn gray" id="pNew" style="margin-top:8px">+ เพิ่มอะไหล่ใหม่</button>
+  </div>
+  <div class="card hide" id="pForm">
+    <h2 id="pTitle">อะไหล่</h2>
+    <div class="row"><div><label>รหัสพาร์ต</label><input id="fId" autocomplete="off"><div id="fIdWarn" class="msg e hide" style="margin:6px 0 0;font-size:13px"></div></div><div><label>หน่วย</label><input id="fUnit" placeholder="เช่น ชิ้น"></div></div>
+    <label>ชื่อ</label><input id="fName">
+    <div class="row"><div><label>ประเภท (TYPE)</label><input id="fCat" list="catList" placeholder="เลือกหรือพิมพ์ใหม่"><datalist id="catList"></datalist></div><div><label>ตำแหน่งเก็บ</label><input id="fLoc"></div></div>
+    <div class="row">
+      <div><label>Min (จุดสั่งซื้อ)</label><input id="fMin" type="number" min="0" inputmode="numeric"></div>
+      <div><label>เบิกได้สูงสุดต่อครั้ง (ว่าง = ไม่จำกัด)</label><input id="fIssueMax" type="number" min="0" inputmode="numeric"></div>
+      <div><label>สต็อกสูงสุดที่เก็บได้ (ว่าง = ไม่กำหนด)</label><input id="fMaxStock" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <div class="row" id="fStockRow"><div><label>สต็อกเริ่มต้น (เฉพาะพาร์ตใหม่ · พาร์ตเดิมใช้แท็บ “นับสต็อก”)</label><input id="fStock" type="number" min="0" inputmode="numeric"></div></div>
+    <label>ลิงก์รูป (ว่างได้)</label><input id="fImg" placeholder="https://...">
+    <label><input type="checkbox" id="fActive" checked style="width:auto"> เปิดใช้งาน</label>
+    <div class="row" style="margin-top:10px"><button class="btn ok" id="fSave">บันทึก</button><button class="btn gray" id="fCancel">ยกเลิก</button></div>
+  </div>
+</section>
+
+<section id="t-emps" class="hide">
+  <div class="card">
+    <h2>เพิ่มพนักงานหลายคน (จาก Excel)</h2>
+    <div class="msg i">คัดลอกตารางรายชื่อจาก Excel <b>รวมแถวหัวตาราง</b> แล้ววางด้านล่าง ระบบอ่านคอลัมน์: <b>รหัสพนักงาน</b>, <b>ชื่อ-นามสกุล</b> (หรือ คำนำหน้า / ชื่อ / นามสกุล แยกกัน), สิทธิ์ (ผู้เบิก / ผู้อนุมัติ), แอดมิน (ใช่ / ไม่), แผนก, สถานะ (ใช้งาน / ลาออก) · มีแค่รหัสกับชื่อก็พอ ที่เหลือว่างได้ (ค่าเริ่มต้น: ผู้เบิก, ไม่ใช่แอดมิน, VSM3)</div>
+    <div class="row" style="margin-top:8px"><button class="btn gray" id="ieTpl" style="flex:0 0 auto">⬇ ดาวน์โหลดแบบฟอร์ม Excel</button></div>
+    <label>วางรายชื่อที่นี่</label>
+    <textarea id="ieText" placeholder="รหัสพนักงาน[TAB]ชื่อ-นามสกุล[TAB]สิทธิ์[TAB]แอดมิน&#10;S-101	นายสมชาย ใจดี	ผู้เบิก	ไม่&#10;S-102	นางสาวสมหญิง รักงาน	ผู้อนุมัติ	ใช่"></textarea>
+    <label>หรือเลือกไฟล์ CSV</label><input type="file" id="ieFile" accept=".csv,.txt,.tsv">
+    <label><input type="checkbox" id="ieUpd" style="width:auto"> อัปเดตข้อมูลพนักงานที่มีรหัสอยู่แล้ว (ถ้าไม่ติ๊ก จะข้ามคนที่มีอยู่แล้ว)</label>
+    <div style="margin-top:10px"><button class="btn" id="iePreview">ดูตัวอย่าง</button></div>
+    <div id="ieResult"></div>
+  </div>
+  <div class="card"><h2>พนักงานทั้งหมด <span id="eCount" class="sub" style="font-weight:400;font-size:13px;color:#64748b"></span></h2>
+    <input id="eSearch" placeholder="ค้นหา รหัส / ชื่อ" autocomplete="off">
+    <div id="eList"></div><button class="btn gray" id="eNew" style="margin-top:8px">+ เพิ่มพนักงานทีละคน</button></div>
+  <div class="card hide" id="eForm">
+    <h2 id="eTitle">พนักงาน</h2>
+    <div class="row"><div><label>รหัส (เช่น S-012)</label><input id="eId" autocomplete="off"><div id="eIdWarn" class="msg e hide" style="margin:6px 0 0;font-size:13px"></div></div><div><label>แผนก</label><input id="eDept" value="VSM3"></div></div>
+    <label>ชื่อ-นามสกุล</label><input id="eName">
+    <label>สิทธิ์</label>
+    <select id="eRole"><option value="user">ผู้เบิก</option><option value="approver">ผู้อนุมัติ</option></select>
+    <label><input type="checkbox" id="eAdmin" style="width:auto"> เป็นแอดมิน</label>
+    <label><input type="checkbox" id="eActive" checked style="width:auto"> ใช้งานอยู่ (เอาออกเมื่อลาออก/ย้ายแผนก)</label>
+    <div class="row" style="margin-top:10px"><button class="btn ok" id="eSave">บันทึก</button><button class="btn gray" id="eCancel">ยกเลิก</button></div>
+  </div>
+</section>
+
+<section id="t-mach" class="hide">
+  <div class="card"><h2>เครื่องจักร</h2><div id="mList"></div>
+    <label>เพิ่มเครื่องจักรใหม่</label>
+    <div class="row"><input id="mName" placeholder="ชื่อเครื่องจักร"><button class="btn ok" id="mAdd" style="flex:0 0 auto">เพิ่ม</button></div>
+  </div>
+</section>
+
+<section id="t-qr" class="hide">
+  <div class="card">
+    <h2>พิมพ์ฉลาก QR (A4 · ดวงละ 6×3 ซม. · 27 ดวงต่อแผ่น)</h2>
+    <div class="msg i">ครึ่งซ้าย = QR + รหัสพาร์ต, ครึ่งขวา = รูปพาร์ต · สแกนด้วยกล้องมือถือจะเปิดหน้าเบิกพาร์ตนั้น หรือสแกนในปุ่มสแกนของระบบก็ได้ · กด “ดาวน์โหลด PDF” เพื่อได้ไฟล์ไว้ส่งต่อหรือพิมพ์ทีหลัง · ตอนสั่งพิมพ์ให้เลือกขนาด 100% (ไม่ย่อ/ไม่ Fit)</div>
+    <label>ลิงก์ที่ใส่ใน QR (หน้าเว็บที่จะเปิดเมื่อสแกน)</label>
+    <input id="qBase">
+    <div class="row" style="margin-top:8px">
+      <input id="qSearch" placeholder="ค้นหา รหัส / ชื่อ / ตำแหน่ง (เช่น B-01)">
+      <select id="qCat"><option value="">ทุกหมวด</option></select>
+      <select id="qImg"><option value="">รูป: ทั้งหมด</option><option value="yes">มีรูปแล้ว</option><option value="no">ไม่มีรูป</option></select>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn gray" id="qAll">เลือกทั้งหมดที่แสดง</button>
+      <button class="btn gray" id="qNone">ล้างที่เลือก</button>
+      <button class="btn ok" id="qPrint">🖨 พิมพ์ฉลากที่เลือก</button>
+      <button class="btn" id="qPdf" style="background:#0ea5e9">⬇ ดาวน์โหลด PDF</button>
+    </div>
+    <div class="sub" id="qInfo" style="margin-top:6px;font-size:13px;color:#334155"></div>
+  </div>
+  <div id="qList"></div>
+  <div class="card"><h2>ตัวอย่างฉลาก</h2><div id="qPreview" style="overflow:auto"></div></div>
+</section>
+
+<section id="t-report" class="hide">
+  <div class="card">
+    <h2>สรุปการเบิก และของที่ต้องสั่งเพิ่ม</h2>
+    <div class="rp-presets" id="rPresets">
+      <button class="btn" data-p="today">วันนี้</button>
+      <button class="btn" data-p="yesterday">เมื่อวาน</button>
+      <button class="btn" data-p="week">สัปดาห์นี้</button>
+      <button class="btn" data-p="lastweek">สัปดาห์ก่อน</button>
+      <button class="btn" data-p="month">เดือนนี้</button>
+      <button class="btn" data-p="lastmonth">เดือนก่อน</button>
+    </div>
+    <div class="row" style="margin-top:8px;align-items:flex-end">
+      <div><label>ตั้งแต่วันที่</label><input type="date" id="rFrom"></div>
+      <div><label>ถึงวันที่</label><input type="date" id="rTo"></div>
+      <button class="btn" id="rGo">ดูสรุป</button>
+      <button class="btn ok" id="rPrint" disabled>🖨 พิมพ์สรุป</button>
+    </div>
+    <div class="sub" style="font-size:12px;color:#64748b;margin-top:6px">ไม่นับใบเบิกที่ "ไม่อนุมัติ" หรือ "ยกเลิก" · ของที่คืนสภาพดี (ยังไม่แกะซีล) หักออกจากยอดใช้จริง · จำนวนที่ควรสั่ง = เติมให้ถึง Max (ถ้าไม่ได้ตั้ง Max ใช้ Min×2)</div>
+  </div>
+  <div id="rOut"></div>
+</section>
+
+<section id="t-audit" class="hide">
+  <div class="card"><h2>ประวัติการแก้ไขของแอดมิน (ล่าสุด 200 รายการ)</h2><button class="btn gray" id="aReload">โหลดใหม่</button>
+    <div style="overflow-x:auto;margin-top:8px"><table id="aTable"></table></div></div>
+</section>
+
+</main></div>
+<div id="toast"></div>
+<div id="imgDlg"><div class="box">
+  <h3 id="idTitle">ยืนยันรูปใหม่</h3>
+  <div class="pid" id="idPart"></div>
+  <div class="cmp"><div><b id="idLblA">รูปปัจจุบัน</b><div id="idA"></div></div><div class="new"><b id="idLblB">รูปใหม่</b><div id="idB"></div></div></div>
+  <div class="acts" id="idActs"></div>
+  <div class="note" id="idNote"></div>
+</div></div>
+<div id="printArea"></div>
+<input type="file" id="camInput" accept="image/*" capture="environment" style="display:none">
+<script src="config.js"></script>
+<script src="qrlib.js"></script>
+<script>
+(function(){
+"use strict";
+const KEY="vsm3cf_active_emp";
+let imgPrev={};
+let undoMM={},undoST={};
+try{undoMM=JSON.parse(localStorage.getItem("vsm3cf_adm_undomm")||"{}");undoST=JSON.parse(localStorage.getItem("vsm3cf_adm_undost")||"{}")}catch(e){}
+function saveUndo(){try{localStorage.setItem("vsm3cf_adm_undomm",JSON.stringify(undoMM));localStorage.setItem("vsm3cf_adm_undost",JSON.stringify(undoST))}catch(e){}}
+let emp=null, parts=[], dataVer=null, counted={}, machines=[], employees=[], editingPart=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t,ms){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",ms||3000)}
+async function api(action,payload){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(Object.assign({action:action,empId:emp?emp.id:""},payload||{})),signal:ctl.signal});
+    return await r.json();
+  }catch(e){return {ok:false,network:true,error:"เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่"}}
+  finally{clearTimeout(to)}
+}
+function deny(m){$("deniedMsg").textContent=m;$("denied").classList.remove("hide")}
+async function init(){
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(!saved||!saved.id){deny("ยังไม่ได้เข้าสู่ระบบ กรุณากลับไปหน้าเบิกของแล้วล็อกอินด้วยรหัสแอดมินก่อน");return}
+  emp={id:saved.id};
+  const r=await api("login",{withData:true});
+  if(!r.ok){deny(r.error||"เข้าสู่ระบบไม่ได้");return}
+  emp=r.emp;
+  if(!emp.admin){deny("บัญชีนี้ไม่ใช่แอดมิน ("+emp.id+")");return}
+  $("who").textContent=emp.name+" ("+emp.id+")";
+  $("ver").textContent="หลังบ้าน v"+(r.apiVersion||"?");
+  parts=r.parts||[];dataVer=r.dataVersion;machines=r.machines||[];
+  $("app").classList.remove("hide");
+  fillCats();renderCount();
+  api("adminImgPrev",{}).then(r=>{if(r&&r.ok){imgPrev=r.prev||{};renderCount()}});
+  $("cReason").value=localStorage.getItem("vsm3cf_adm_reason")||"";
+  try{counted=JSON.parse(localStorage.getItem("vsm3cf_adm_counted")||"{}")}catch(e){counted={}}
+  renderCount();
+}
+async function reloadParts(){
+  const r=await api("getAll",{});
+  if(r.ok&&!r.unchanged){parts=r.parts;dataVer=r.dataVersion;machines=r.machines||[]}
+  fillCats();
+}
+// ---------- tabs
+$("nav").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  [...$("nav").children].forEach(x=>x.classList.toggle("on",x===b));
+  ["count","import","parts","emps","mach","qr","report","audit"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.t));
+  if(b.dataset.t==="emps")loadEmps();
+  if(b.dataset.t==="mach")renderMach();
+  if(b.dataset.t==="audit")loadAudit();
+  if(b.dataset.t==="parts")renderPartList();
+  if(b.dataset.t==="qr")renderQrList();
+  if(b.dataset.t==="report"&&!lastReport)runPreset("month");
+});
+// ---------- นับสต็อก
+function fillCats(){
+  const cats=[...new Set(parts.map(p=>p.category||"").filter(Boolean))].sort();
+  const cur=$("cCat").value;
+  $("cCat").innerHTML='<option value="">ทุกประเภท</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join("");
+  $("cCat").value=cats.includes(cur)?cur:"";
+  if($("catList"))$("catList").innerHTML=cats.map(c=>'<option value="'+esc(c)+'">').join("");
+}
+function reasonVal(){return $("cReason").value.trim()}
+$("cReason").addEventListener("input",()=>{
+  try{localStorage.setItem("vsm3cf_adm_reason",$("cReason").value)}catch(e){}
+});
+function renderCount(){
+  const q=$("cSearch").value.trim().toLowerCase(),cat=$("cCat").value,f=$("cFilter").value,im=$("cImg").value,rs=reasonVal();
+  const doneSet=k=>counted[k]===rs&&rs!=="";
+  let list=parts.filter(p=>{
+    if(cat&&p.category!==cat)return false;
+    if(q&&!((p.id+" "+p.name+" "+p.location).toLowerCase().includes(q)))return false;
+    if(f==="done"&&!doneSet(p.id))return false;
+    if(f==="todo"&&doneSet(p.id))return false;
+    if(f==="low"&&!isLow(p))return false;
+    if(f==="nomin"&&Number(p.min)>0)return false;
+    if(im==="no"&&p.img)return false;
+    if(im==="yes"&&!p.img)return false;
+    return true;
+  });
+  const total=parts.length,nd=parts.filter(p=>doneSet(p.id)).length,ni=parts.filter(p=>!p.img).length;
+  $("cInfo").textContent="นับแล้วในรอบนี้ "+nd+" / "+total+" รายการ · ไม่มีรูป "+ni+" รายการ · ถึงจุดสั่งซื้อ "+parts.filter(isLow).length+" รายการ · แสดง "+Math.min(list.length,60)+" จาก "+list.length;
+  updLowAlert();
+  $("cList").innerHTML=list.slice(0,60).map(p=>
+    '<div class="item'+(doneSet(p.id)?' done':'')+(isLow(p)?' lowi':'')+'" data-id="'+esc(p.id)+'">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div>'+
+    '<div class="sub">'+esc(p.location||"-")+' · ในระบบ <b>'+esc(p.stock)+'</b> '+esc(p.unit)+(doneSet(p.id)?' · ✓ นับแล้ว':'')+(isLow(p)?'<span class="low">⚠ ควรสั่ง '+reorderQty(p)+' '+esc(p.unit)+'</span>':'')+(undoST[p.id]!=null&&undoST[p.id]!==p.stock?'<button class="btn unst" title="ย้อนจำนวนสต็อกกลับเป็นค่าก่อนแก้">↩ ย้อนสต็อกเป็น '+esc(undoST[p.id])+'</button>':'')+'</div></div>'+
+    '<input class="cnt" type="number" min="0" inputmode="numeric" placeholder="นับได้" value="'+(doneSet(p.id)?esc(p.stock):'')+'">'+
+    '<button class="btn cam" title="ถ่าย/เปลี่ยนรูป">📷</button>'+(imgPrev[p.id]?'<button class="btn undo" title="ย้อนกลับไปใช้รูปก่อนหน้า">↩</button>':'')+'<button class="btn ok sv">บันทึก</button>'+
+    '<div class="mm">จุดสั่งซื้อ Min <input class="mn" type="number" min="0" inputmode="numeric" data-o="'+(Number(p.min)>0?esc(p.min):'')+'" value="'+(Number(p.min)>0?esc(p.min):'')+'" placeholder="-"> Max <input class="mx" type="number" min="0" inputmode="numeric" data-o="'+esc(p.maxStock)+'" value="'+esc(p.maxStock)+'" placeholder="-"><button class="btn gray svmm">บันทึก Min/Max</button>'+
+    '<button class="btn rst hide" title="ล้างที่พิมพ์ กลับเป็นค่าที่บันทึกอยู่">↺ คืนค่า</button>'+
+    (undoMM[p.id]&&!(undoMM[p.id].min===Number(p.min)&&String(undoMM[p.id].max)===String(p.maxStock))?'<button class="btn unmm" title="ย้อนกลับเป็นค่าก่อนแก้ครั้งล่าสุด">↩ ย้อนเป็น Min '+esc(undoMM[p.id].min||"-")+' / Max '+esc(undoMM[p.id].max===""?"-":undoMM[p.id].max)+'</button>':'')+
+    '<span style="margin-left:auto">'+(Number(p.min)>0?'เหลือ ≤ '+esc(p.min)+' จะแจ้งเตือน':'ยังไม่ได้ตั้ง Min')+'</span></div></div>').join("")||'<div class="card">ไม่พบรายการ</div>';
+}
+["cSearch","cCat","cFilter","cImg","cReason"].forEach(i=>$(i).addEventListener("input",renderCount));
+$("cList").addEventListener("click",async e=>{
+  const b=e.target.closest(".sv");if(!b)return;
+  const it=b.closest(".item"),id=it.dataset.id,v=it.querySelector(".cnt").value.trim();
+  if(!reasonVal()){toast("กรุณากรอกเหตุผล / รอบการนับด้านบนก่อน");$("cReason").focus();return}
+  if(v===""||!/^\d+$/.test(v)){toast("กรุณากรอกจำนวนเป็นจำนวนเต็ม ≥ 0");return}
+  b.disabled=true;
+  const r=await api("adminSetStock",{partId:id,newStock:Number(v),reason:reasonVal()});
+  b.disabled=false;
+  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
+  const p=parts.find(x=>x.id===id);if(p){if(p.stock!==r.part.stock){undoST[id]=p.stock;saveUndo()}p.stock=r.part.stock;}
+  counted[id]=reasonVal();try{localStorage.setItem("vsm3cf_adm_counted",JSON.stringify(counted))}catch(e){}
+  toast("บันทึกแล้ว: "+id+" = "+v);renderCount();
+});
+// ---------- Min / Max (จุดสั่งซื้อ)
+function isLow(p){return Number(p.min)>0&&Number(p.stock)<=Number(p.min)}
+function reorderQty(p){if(!isLow(p))return 0;const mx=Number(p.maxStock);const t=mx>0?mx:Number(p.min)*2;return Math.max(t-Number(p.stock),0)}
+function updLowAlert(){
+  const n=parts.filter(isLow).length,el=$("lowAlert");
+  if(!el)return;
+  if(n){el.style.display="block";el.innerHTML="⚠ มีอะไหล่ถึงจุดสั่งซื้อ (คงเหลือ ≤ Min) <b>"+n+"</b> รายการ — กดเพื่อดูรายการที่ต้องสั่ง";}
+  else el.style.display="none";
+}
+$("lowAlert").addEventListener("click",()=>{[...$("nav").children].find(b=>b.dataset.t==="report").click();});
+$("cList").addEventListener("click",async e=>{
+  const b=e.target.closest(".svmm");if(!b)return;
+  const it=b.closest(".item"),id=it.dataset.id,mn=it.querySelector(".mn").value.trim(),mx=it.querySelector(".mx").value.trim();
+  if(mn!==""&&!/^\d+$/.test(mn)||mx!==""&&!/^\d+$/.test(mx)){toast("Min / Max ต้องเป็นจำนวนเต็ม ≥ 0");return}
+  if(mx!==""&&Number(mx)<Number(mn||0)){toast("Max ต้องมากกว่าหรือเท่ากับ Min");return}
+  const p0=parts.find(x=>x.id===id);if(!p0)return;
+  if(String(Number(p0.min)||0)===String(mn===""?0:Number(mn))&&String(p0.maxStock)===mx){toast("ค่าเท่าเดิม ไม่มีอะไรเปลี่ยน");return}
+  b.disabled=true;
+  const done=await setMM(id,mn===""?0:Number(mn),mx,{min:Number(p0.min)||0,max:p0.maxStock},"บันทึก Min/Max แล้ว (กด ↩ เพื่อย้อนได้): ");
+  if(!done)b.disabled=false;
+});
+$("cList").addEventListener("input",e=>{
+  const i=e.target.closest(".mn,.mx");if(!i)return;
+  const mm=i.closest(".mm"),chg=[...mm.querySelectorAll(".mn,.mx")].some(x=>x.value.trim()!==x.dataset.o);
+  mm.querySelectorAll(".mn,.mx").forEach(x=>x.classList.toggle("chg",x.value.trim()!==x.dataset.o));
+  mm.querySelector(".rst").classList.toggle("hide",!chg);
+});
+$("cList").addEventListener("click",e=>{
+  const b=e.target.closest(".rst");if(!b)return;
+  const mm=b.closest(".mm");mm.querySelectorAll(".mn,.mx").forEach(x=>{x.value=x.dataset.o;x.classList.remove("chg")});b.classList.add("hide");
+  toast("คืนค่าเดิมแล้ว (ยังไม่ได้บันทึกอะไร)");
+});
+async function setMM(id,mn,mx,old,msg){
+  const r=await api("adminSetMinMax",{partId:id,min:mn,maxStock:mx});
+  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return false}
+  const p=parts.find(x=>x.id===id);if(p){p.min=r.part.min;p.maxStock=r.part.maxStock}
+  undoMM[id]=old;saveUndo();
+  toast(msg+id+" (Min "+r.part.min+(r.part.maxStock!==""?" / Max "+r.part.maxStock:"")+")",4000);renderCount();return true;
+}
+$("cList").addEventListener("click",async e=>{
+  const b=e.target.closest(".unmm");if(!b)return;
+  const id=b.closest(".item").dataset.id,p=parts.find(x=>x.id===id),u=undoMM[id];if(!p||!u)return;
+  b.disabled=true;
+  await setMM(id,u.min||0,u.max,{min:Number(p.min)||0,max:p.maxStock},"ย้อนกลับแล้ว: ");
+});
+$("cList").addEventListener("click",async e=>{
+  const b=e.target.closest(".unst");if(!b)return;
+  const id=b.closest(".item").dataset.id,p=parts.find(x=>x.id===id),v=undoST[id];if(!p||v==null)return;
+  b.disabled=true;
+  const r=await api("adminSetStock",{partId:id,newStock:Number(v),reason:"ย้อนกลับค่าที่แก้ผิด ("+(reasonVal()||"นับสต็อก")+")"});
+  if(!r.ok){b.disabled=false;toast(r.error||"ย้อนกลับไม่สำเร็จ",4500);return}
+  undoST[id]=p.stock;saveUndo();p.stock=r.part.stock;
+  toast("ย้อนสต็อกแล้ว: "+id+" = "+r.part.stock);renderCount();
+});
+// ---------- สรุป / สั่งซื้อ
+let lastReport=null;
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const thDate=s=>{const [y,m,d]=s.split("-").map(Number);return d+"/"+m+"/"+(y+543)};
+function presetRange(k){
+  const t=new Date();t.setHours(0,0,0,0);const d=new Date(t);
+  const mon=x=>{const y=new Date(x);const w=(y.getDay()+6)%7;y.setDate(y.getDate()-w);return y};
+  if(k==="today")return [t,t];
+  if(k==="yesterday"){d.setDate(d.getDate()-1);return [d,d]}
+  if(k==="week")return [mon(t),t];
+  if(k==="lastweek"){const a=mon(t);a.setDate(a.getDate()-7);const b=new Date(a);b.setDate(b.getDate()+6);return [a,b]}
+  if(k==="month")return [new Date(t.getFullYear(),t.getMonth(),1),t];
+  if(k==="lastmonth")return [new Date(t.getFullYear(),t.getMonth()-1,1),new Date(t.getFullYear(),t.getMonth(),0)];
+}
+const PRESET_NAME={today:"วันนี้",yesterday:"เมื่อวาน",week:"สัปดาห์นี้",lastweek:"สัปดาห์ก่อน",month:"เดือนนี้",lastmonth:"เดือนก่อน"};
+let rLabel="";
+function runPreset(k){
+  const [a,b]=presetRange(k);$("rFrom").value=ymd(a);$("rTo").value=ymd(b);
+  [...$("rPresets").children].forEach(x=>x.classList.toggle("on",x.dataset.p===k));
+  rLabel=PRESET_NAME[k];loadReport();
+}
+$("rPresets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)runPreset(b.dataset.p)});
+$("rGo").addEventListener("click",()=>{[...$("rPresets").children].forEach(x=>x.classList.remove("on"));rLabel="";loadReport()});
+["rFrom","rTo"].forEach(i=>$(i).addEventListener("change",()=>{[...$("rPresets").children].forEach(x=>x.classList.remove("on"));rLabel=""}));
+function rangeText(r){return (rLabel?rLabel+" · ":"")+(r.from===r.to?thDate(r.from):thDate(r.from)+" – "+thDate(r.to))}
+async function loadReport(){
+  const from=$("rFrom").value,to=$("rTo").value;
+  if(!from||!to){toast("กรุณาเลือกวันที่ให้ครบ");return}
+  if(from>to){toast("วันเริ่มต้องไม่อยู่หลังวันสิ้นสุด");return}
+  $("rOut").innerHTML='<div class="card">กำลังสรุป…</div>';$("rPrint").disabled=true;
+  const r=await api("adminReport",{from,to});
+  if(!r.ok){$("rOut").innerHTML='<div class="card msg e">'+esc(r.error||"ดึงรายงานไม่สำเร็จ")+'</div>';return}
+  lastReport=r;window.__lastReport=r;$("rPrint").disabled=false;
+  // อัปเดต stock/min ในหน้านี้ให้ตรงด้วย
+  $("rOut").innerHTML=reportHtml(r,false);
+}
+function reportHtml(r,forPrint){
+  const T=r.totals,n=v=>'<td class="n">'+esc(v)+'</td>';
+  const kp=forPrint?'<table style="margin-bottom:3mm"><tr><th>ใบเบิก</th><th>จำนวนชิ้นที่เบิก</th><th>พาร์ตที่ถูกเบิก</th><th>ผู้เบิก</th><th>การคืน</th><th>ต้องสั่งเพิ่ม</th></tr><tr>'+
+      [T.records,T.qty,T.parts,T.people,T.returns,T.reorderCount].map(v=>'<td>'+v+'</td>').join("")+'</tr></table>'
+    :'<div class="kpis">'+[[T.records,"ใบเบิก"],[T.qty,"ชิ้นที่เบิกออก"],[T.parts,"พาร์ตที่ถูกเบิก"],[T.people,"ผู้เบิก (คน)"],[T.returns,"รายการคืน"],[T.reorderCount,"พาร์ตต้องสั่งเพิ่ม",1]]
+      .map(k=>'<div class="kpi'+(k[2]&&k[0]?' red':'')+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("")+'</div>';
+  const pr=r.parts.length?'<table><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th class="n">ครั้ง</th><th class="n">เบิก</th><th class="n">คืนสภาพดี</th><th class="n">ใช้จริง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th></tr>'+
+      r.parts.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.partId)+'</td><td>'+esc(x.partName)+'</td>'+n(x.times)+n(x.issued)+n(x.returnedGood||"-")+'<td class="n"><b>'+esc(x.netOut)+'</b></td>'+n(x.stock==null?"-":x.stock)+n(x.min||"-")+n(x.max===""?"-":x.max)+'<td class="n"'+(x.reorder?' style="color:#dc2626;font-weight:800"':'')+'>'+(x.reorder||"-")+'</td><td>'+esc(x.unit)+'</td></tr>').join("")+'</table>'
+    :'<div class="sub">ไม่มีการเบิกในช่วงนี้</div>';
+  const ro=r.reorder.length?'<table><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th>ตำแหน่ง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ใช้ไปในช่วงนี้</th><th class="n">จำนวนที่ควรสั่ง</th><th>หน่วย</th>'+(forPrint?'<th>สั่งจริง</th>':'')+'</tr>'+
+      r.reorder.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.partId)+'</td><td>'+esc(x.partName)+'</td><td>'+esc(x.location||"-")+'</td>'+n(x.stock)+n(x.min)+n(x.max===""?"-":x.max)+n(x.usedInRange||"-")+'<td class="n"><b>'+esc(x.qty)+'</b></td><td>'+esc(x.unit)+'</td>'+(forPrint?'<td style="width:18mm"></td>':'')+'</tr>').join("")+'</table>'
+    :'<div class="sub">ไม่มีพาร์ตที่ถึงจุดสั่งซื้อ'+(T.noMinCount?' (มี '+T.noMinCount+' พาร์ตที่ยังไม่ได้ตั้ง Min จึงยังไม่ถูกเตือน)':'')+'</div>';
+  const em=r.employees.length?'<table><tr><th>#</th><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th class="n">ครั้ง</th><th class="n">ชิ้น</th></tr>'+
+      r.employees.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.empId)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.dept||"")+'</td>'+n(x.times)+n(x.qty)+'</tr>').join("")+'</table>':'<div class="sub">-</div>';
+  const de=r.issues.length?'<table><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>พาร์ต</th><th class="n">จำนวน</th><th>เครื่องจักร</th><th>สถานะ</th></tr>'+
+      r.issues.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td>'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td><td>'+esc(x.status)+'</td></tr>').join("")+'</table>':'<div class="sub">-</div>';
+  const sec=(t,b)=>forPrint?'<h3>'+t+'</h3>'+b:'<div class="card"><h3 style="margin-top:0">'+t+'</h3><div style="overflow-x:auto">'+b+'</div></div>';
+  const now=new Date();
+  const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออะไหล่ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
+    '<div class="card"><b>ช่วง: '+esc(rangeText(r))+'</b>'+kp.replace('<div class="kpis">','<div class="kpis">')+'</div>';
+  return head+(forPrint?kp:'')+
+    sec("1) ของที่ต้องสั่งเพิ่ม (คงเหลือถึงจุดสั่งซื้อ ณ ตอนนี้)",ro)+
+    sec("2) สรุปการเบิกรายพาร์ต (เรียงจากใช้มากไปน้อย)",pr)+
+    sec("3) สรุปรายผู้เบิก",em)+
+    sec("4) รายละเอียดใบเบิก"+(r.issues.length>=500?" (500 รายการล่าสุด)":""),de)+
+    (forPrint?'<div class="sign"><div>ผู้จัดทำ ....................................<br><br>(.........................................)</div><div>ผู้ตรวจสอบ / อนุมัติสั่งซื้อ ....................................<br><br>(.........................................)</div></div>':'');
+}
+$("rPrint").addEventListener("click",()=>{
+  if(!lastReport)return;
+  $("printArea").innerHTML='<style>@page{size:A4;margin:12mm 10mm}</style><div class="rep">'+reportHtml(lastReport,true)+'</div>';
+  setTimeout(()=>window.print(),50);
+});
+window.addEventListener("afterprint",()=>{ if($("printArea").querySelector(".rep"))$("printArea").innerHTML=""; });
+// ---------- ถ่ายรูป / อัปรูป
+let camPart=null;
+$("cList").addEventListener("click",e=>{
+  const b=e.target.closest(".cam");if(!b)return;
+  camPart=b.closest(".item").dataset.id;$("camInput").value="";$("camInput").click();
+});
+function loadImg(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{ok(im)};im.onerror=()=>no(new Error("เปิดรูปไม่ได้"));im.src=u;});}
+async function shrink(file){   // ย่อรูปในเครื่องก่อนส่ง (ด้านยาวสุด 1280px, JPEG, ไม่เกิน ~550 KB)
+  const im=await loadImg(file);let w=im.naturalWidth,h=im.naturalHeight,max=1280;
+  if(Math.max(w,h)>max){const r=max/Math.max(w,h);w=Math.round(w*r);h=Math.round(h*r);}
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  for(const q of [0.82,0.7,0.6,0.5,0.4]){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(b&&b.size<=550*1024)return b;}
+  throw new Error("ย่อรูปแล้วยังใหญ่เกินไป");
+}
+// กล่องยืนยันรูป: เทียบรูปเดิมกับรูปใหม่ก่อนบันทึก (กันถ่ายผิด / ถ่ายทับผิดพาร์ต)
+function imgBox(url){return url?'<img src="'+esc(url)+'" alt="">':'<div class="none">ไม่มีรูป</div>'}
+function showImgDlg(o){
+  $("idTitle").textContent=o.title;$("idPart").innerHTML=o.part;
+  $("idLblA").textContent=o.lblA;$("idLblB").textContent=o.lblB;
+  $("idA").innerHTML=imgBox(o.a);$("idB").innerHTML=o.bHtml||imgBox(o.b);
+  $("idNote").textContent=o.note||"";
+  $("idActs").innerHTML="";
+  o.acts.forEach(a=>{const b=document.createElement("button");b.className="btn "+(a.cls||"");b.textContent=a.t;b.onclick=a.fn;$("idActs").appendChild(b)});
+  $("imgDlg").style.display="flex";
+}
+function hideImgDlg(){$("imgDlg").style.display="none";const u=$("idB").querySelector("img");if(u&&u.src.startsWith("blob:"))URL.revokeObjectURL(u.src)}
+$("imgDlg").addEventListener("click",e=>{if(e.target.id==="imgDlg"){hideImgDlg();toast("ยกเลิกแล้ว · รูปเดิมยังอยู่ ไม่มีอะไรเปลี่ยน")}});
+function partLine(p){return '<b style="font-size:16px;color:#0f172a">'+esc(p.id)+'</b> · '+esc(p.name)+' <span style="color:#64748b">('+esc(p.location||"-")+')</span>'}
+$("camInput").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f||!camPart)return;
+  const id=camPart,p=parts.find(x=>x.id===id);if(!p)return;
+  let blob;
+  try{toast("กำลังย่อรูป …",10000);blob=await shrink(f);toast("ตรวจรูปก่อนบันทึก",1500)}catch(err){toast(String(err.message||err),5000);return}
+  showImgDlg({title:"ยืนยันเปลี่ยนรูปพาร์ตนี้?",part:partLine(p),lblA:"รูปปัจจุบัน (จะเก็บไว้ ย้อนกลับได้)",a:p.img,lblB:"รูปใหม่ที่เพิ่งถ่าย",b:URL.createObjectURL(blob),
+    note:"ตรวจให้แน่ใจว่ารูปใหม่เป็นพาร์ต "+id+" จริง · ถ้าบันทึกไปแล้วพบว่าผิด กดปุ่ม ↩ ที่รายการนี้เพื่อย้อนกลับได้",
+    acts:[
+      {t:"✅ ใช้รูปใหม่",cls:"ok",fn:async function(){
+        this.disabled=true;this.textContent="กำลังบันทึก…";
+        try{
+          const r=await fetch(API_URL+"img/"+encodeURIComponent(id),{method:"PUT",headers:{"X-Emp-Id":emp.id,"Content-Type":"image/jpeg"},body:blob}).then(r=>r.json());
+          if(!r.ok)throw new Error(r.error||"อัปรูปไม่สำเร็จ");
+          p.img=r.img;if(r.prev)imgPrev[id]=r.prev;else delete imgPrev[id];
+          hideImgDlg();toast("บันทึกรูปใหม่แล้ว: "+id+" ("+Math.round(blob.size/1024)+" KB) · ถ้าผิดกด ↩ เพื่อย้อนกลับ",5000);renderCount();
+        }catch(err){this.disabled=false;this.textContent="✅ ใช้รูปใหม่";toast(String(err.message||err),5000)}
+      }},
+      {t:"📷 ถ่ายใหม่",cls:"",fn:()=>{hideImgDlg();camPart=id;$("camInput").value="";$("camInput").click()}},
+      {t:"✖ ยกเลิก (ใช้รูปเดิม)",cls:"gray",fn:()=>{hideImgDlg();toast("ยกเลิกแล้ว · รูปเดิมยังอยู่ ไม่มีอะไรเปลี่ยน")}}
+    ]});
+});
+// ปุ่ม ↩ ย้อนกลับไปใช้รูปก่อนหน้า
+$("cList").addEventListener("click",e=>{
+  const b=e.target.closest(".undo");if(!b)return;
+  const id=b.closest(".item").dataset.id,p=parts.find(x=>x.id===id);if(!p||!imgPrev[id])return;
+  showImgDlg({title:"ย้อนกลับไปใช้รูปก่อนหน้า?",part:partLine(p),lblA:"รูปตอนนี้",a:p.img,lblB:"รูปก่อนหน้า (จะกลับมาใช้)",b:imgPrev[id],
+    note:"รูปตอนนี้จะถูกเก็บไว้แทน ถ้าเปลี่ยนใจกด ↩ อีกครั้งเพื่อสลับกลับได้",
+    acts:[
+      {t:"↩ ใช้รูปก่อนหน้า",cls:"ok",fn:async function(){
+        this.disabled=true;
+        const r=await api("adminRestoreImage",{partId:id,expectImg:p.img});
+        if(!r.ok){this.disabled=false;toast(r.error||"ย้อนกลับไม่สำเร็จ",5000);return}
+        p.img=r.img;imgPrev[id]=r.prev;hideImgDlg();toast("ย้อนกลับรูปแล้ว: "+id);renderCount();
+      }},
+      {t:"✖ ยกเลิก",cls:"gray",fn:()=>hideImgDlg()}
+    ]});
+});
+// ---------- นำเข้า
+// แยกข้อความที่คัดลอกจาก Excel (TAB) หรือ CSV เป็นแถว/ช่อง รองรับช่องที่มีขึ้นบรรทัดใหม่ซึ่ง Excel ใส่ "..." ครอบไว้
+function splitTable(t){
+  const firstLine=t.split(/\r?\n/)[0]||"";
+  const sep=firstLine.indexOf("\t")>=0?"\t":",";
+  const rows=[];let row=[],f="",i=0,q=false,start=true;
+  while(i<t.length){
+    const ch=t[i];
+    if(q){
+      if(ch==='"'){ if(t[i+1]==='"'){f+='"';i+=2;continue;} q=false;i++;continue; }
+      f+=ch;i++;continue;
+    }
+    if(start&&ch==='"'){q=true;start=false;i++;continue;}
+    if(ch===sep){row.push(f);f="";start=true;i++;continue;}
+    if(ch==="\r"){i++;continue;}
+    if(ch==="\n"){row.push(f);rows.push(row);row=[];f="";start=true;i++;continue;}
+    f+=ch;start=false;i++;
+  }
+  if(f!==""||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
+let skipInfo={placeholder:0,blankTo0:0};
+function parseRows(t){
+  const out=[],blank0=$("iBlank0").checked;
+  skipInfo={placeholder:0,blankTo0:0,cols:""};
+  let ci=0,si=1,headerFound=false;
+  splitTable(t.replace(/^\uFEFF/,"")).forEach(c0=>{
+    if(!c0.join("").trim())return;
+    let c=c0.map(x=>x.trim());
+    if(!headerFound&&c.length>2){   // วางมาหลายคอลัมน์: หาคอลัมน์รหัสและจำนวนจากหัวตาราง
+      const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
+      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสพาร์ต"||x==="partcode");
+      const b=low.findIndex(x=>x==="q'ty"||x==="qty"||x==="stock"||x==="จำนวน"||x==="คงเหลือ");
+      if(a>=0&&b>=0){ci=a;si=b;headerFound=true;skipInfo.cols="ใช้คอลัมน์ “"+c[a]+"” เป็นรหัส และ “"+c[b]+"” เป็นจำนวน";return;}
+    }
+    if(c.length>2&&!headerFound){skipInfo.cols="NOHEADER";}
+    const id=c[ci]||"";
+    if(!id||/^x+$/i.test(id)||id==="-"){skipInfo.placeholder++;return;}   // แถวเว้นที่ไว้ เช่น XXX
+    let st=c.length>si?String(c[si]).replace(/,/g,""):"";
+    out.push({id:id,stock:st});
+  });
+  if(out.length&&!/^\d+$/.test(String(out[0].stock))&&out[0].stock!=="")out.shift(); // ข้ามบรรทัดหัวตาราง
+  if(blank0)out.forEach(r=>{if(r.stock===""){r.stock="0";skipInfo.blankTo0++;}});
+  return out;
+}
+$("iFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{$("iText").value=rd.result};rd.readAsText(f,"utf-8");
+});
+let lastRows=null;
+async function doImport(commit){
+  const rows=lastRows||parseRows($("iText").value);
+  if(!rows.length){toast("ไม่มีข้อมูล");return}
+  if(skipInfo.cols==="NOHEADER"){$("iResult").innerHTML='<div class="msg e">วางมาหลายคอลัมน์แต่ไม่พบหัวตาราง “Code” และ “Q\'ty” กรุณาคัดลอกแถวหัวตารางมาด้วย หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, จำนวน)</div>';return}
+  const r=await api("adminImportStock",{rows:rows,commit:!!commit,reason:$("iReason").value.trim()});
+  const box=$("iResult");
+  if(!r.ok){box.innerHTML='<div class="msg e">'+esc(r.error||"ผิดพลาด")+'</div>';return}
+  if(r.committed){
+    box.innerHTML='<div class="msg o">บันทึกแล้ว: แก้ '+r.summary.changes+' รายการ (ตรงกับของเดิม '+r.summary.same+')</div>';
+    lastRows=null;await reloadParts();renderCount();return;
+  }
+  lastRows=rows;
+  const s=r.summary;
+  let h='<div class="card"><h2>ตัวอย่างก่อนบันทึก</h2><div class="msg i">จะแก้ <b>'+s.changes+'</b> · เท่าเดิม '+s.same+' · ไม่พบรหัส <b>'+s.unknown+'</b> · แถวผิด <b>'+s.bad+'</b>'+
+    (skipInfo.cols?'<br>'+esc(skipInfo.cols):'')+
+    (skipInfo.blankTo0?'<br>ช่องว่างที่นับเป็น 0: '+skipInfo.blankTo0+' แถว':'')+
+    (skipInfo.placeholder?'<br>ข้ามแถวที่ไม่มีรหัสหรือเป็น XXX: '+skipInfo.placeholder+' แถว':'')+'</div>';
+  if(r.unknown.length)h+='<div class="msg e">รหัสที่ไม่มีในระบบ: '+r.unknown.slice(0,50).map(esc).join(", ")+(r.unknown.length>50?" …":"")+'</div>';
+  if(r.bad.length)h+='<div class="msg e">แถวที่ผิด: '+r.bad.slice(0,30).map(b=>"แถว "+b.row+" "+esc(b.id||"")+" ("+esc(b.why)+")").join("; ")+'</div>';
+  if(r.changes.length)h+='<div style="overflow-x:auto"><table><tr><th>รหัส</th><th>ชื่อ</th><th>เดิม</th><th>ใหม่</th></tr>'+
+    r.changes.slice(0,200).map(c=>'<tr><td>'+esc(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+c.old+'</td><td><b>'+c.new+'</b></td></tr>').join("")+'</table>'+(r.changes.length>200?'<div class="sub">แสดง 200 แรก</div>':'')+'</div>';
+  const can=!s.bad&&!s.unknown&&s.changes>0;
+  h+=can?'<button class="btn ok" id="iCommit" style="margin-top:10px">ยืนยันบันทึก '+s.changes+' รายการ</button>':
+    '<div class="msg e">'+(s.changes?'ต้องแก้แถวที่ผิด/รหัสที่ไม่มีก่อนจึงจะบันทึกได้':'ตัวเลขในไฟล์ตรงกับระบบทุกรายการแล้ว จึงไม่มีอะไรต้องบันทึก (ปุ่มบันทึกจะขึ้นเมื่อมีตัวเลขที่ต่างจากระบบ)')+'</div>';
+  box.innerHTML=h+'</div>';
+  if(can)$("iCommit").onclick=()=>{
+    if(!$("iReason").value.trim()){toast("กรุณากรอกเหตุผลก่อนบันทึก");$("iReason").focus();return}
+    if(confirm("ยืนยันบันทึก "+s.changes+" รายการ?"))doImport(true);
+  };
+}
+$("iPreview").addEventListener("click",()=>{lastRows=null;doImport(false)});
+// ---------- อัปเดตประเภท (TYPE)
+function parseTypeRows(t){
+  const out=[];let ci=0,ti=1,hdr=false,noHdr=false;
+  splitTable(t.replace(/^\uFEFF/,"")).forEach(c0=>{
+    if(!c0.join("").trim())return;
+    const c=c0.map(x=>x.trim());
+    if(!hdr){
+      const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
+      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสพาร์ต"||x==="partcode");
+      const b=low.findIndex(x=>x==="type"||x==="ประเภท"||x==="หมวด"||x==="category");
+      if(a>=0&&b>=0){ci=a;ti=b;hdr=true;return;}
+      if(c.length>2)noHdr=true;
+    }
+    const id=c[ci]||"";
+    if(!id||/^x+$/i.test(id)||id==="-")return;
+    out.push({id:id,category:c.length>ti?c[ti]:""});
+  });
+  return {rows:out,noHdr:noHdr&&!hdr};
+}
+let lastTypeRows=null;
+async function doTypeImport(commit){
+  const box=$("tResult");
+  const pr=lastTypeRows?{rows:lastTypeRows}:parseTypeRows($("tText").value);
+  if(pr.noHdr){box.innerHTML='<div class="msg e">วางมาหลายคอลัมน์แต่ไม่พบหัวตาราง “Code” และ “TYPE” กรุณาคัดลอกแถวหัวมาด้วย หรือคัดลอกเฉพาะ 2 คอลัมน์</div>';return}
+  if(!pr.rows.length){toast("ไม่มีข้อมูล");return}
+  box.innerHTML='<div class="sub">กำลังตรวจ…</div>';
+  const r=await api("adminImportCategory",{rows:pr.rows,commit:!!commit});
+  if(!r.ok){box.innerHTML='<div class="msg e">'+esc(r.error||"ผิดพลาด")+'</div>';return}
+  if(r.committed){box.innerHTML='<div class="msg o">บันทึกแล้ว: เปลี่ยนประเภท '+r.summary.changes+' รายการ (เหมือนเดิม '+r.summary.same+')</div>';lastTypeRows=null;await reloadParts();fillCats();renderCount();return}
+  lastTypeRows=pr.rows;
+  const s=r.summary;
+  let h='<div class="msg i">จะเปลี่ยน <b>'+s.changes+'</b> · เหมือนเดิม '+s.same+' · รหัสที่ไม่มีในระบบ '+s.unknown+' (ข้าม) · แถวผิด '+s.bad+' (ข้าม) · ได้ทั้งหมด <b>'+s.types+'</b> ประเภท</div>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0">'+Object.entries(r.types).sort((a,b)=>b[1]-a[1]).map(([k,v])=>'<span class="tag">'+esc(k)+' · '+v+'</span>').join("")+'</div>';
+  if(r.unknown.length)h+='<div class="msg e">รหัสที่ไม่มีในระบบ (จะข้าม): '+r.unknown.slice(0,40).map(esc).join(", ")+(r.unknown.length>40?" …":"")+'</div>';
+  if(r.bad.length)h+='<div class="msg e">แถวที่ข้าม: '+r.bad.slice(0,20).map(b=>esc(b.id||"แถว "+b.row)+" ("+esc(b.why)+")").join("; ")+'</div>';
+  if(r.changes.length)h+='<div style="overflow-x:auto;max-height:320px"><table><tr><th>รหัส</th><th>ชื่อ</th><th>ประเภทเดิม</th><th>ประเภทใหม่</th></tr>'+
+    r.changes.slice(0,300).map(c=>'<tr><td>'+esc(c.id)+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.old)+'</td><td><b>'+esc(c.new)+'</b></td></tr>').join("")+'</table></div>';
+  h+=s.changes?'<button class="btn ok" id="tCommit" style="margin-top:10px">ยืนยันเปลี่ยนประเภท '+s.changes+' รายการ</button>':'<div class="msg o">ประเภทตรงกับระบบทุกรายการแล้ว</div>';
+  box.innerHTML=h;
+  if(s.changes)$("tCommit").onclick=()=>{if(confirm("ยืนยันเปลี่ยนประเภท "+s.changes+" รายการ?"))doTypeImport(true)};
+}
+$("tPreview").addEventListener("click",()=>{lastTypeRows=null;doTypeImport(false)});
+// ---------- อะไหล่
+function renderPartList(){
+  const q=$("pSearch").value.trim().toLowerCase();
+  if(!q){$("pList").innerHTML='<div class="sub" style="color:#64748b">พิมพ์เพื่อค้นหา</div>';return}
+  $("pList").innerHTML=parts.filter(p=>(p.id+" "+p.name).toLowerCase().includes(q)).slice(0,20).map(p=>
+    '<div class="item">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div><div class="sub">'+esc(p.category)+' · '+esc(p.location)+'</div></div><button class="btn gray ed" data-id="'+esc(p.id)+'">แก้ไข</button></div>').join("")||'<div class="sub">ไม่พบ</div>';
+}
+$("pSearch").addEventListener("input",renderPartList);
+function openPart(p){
+  editingPart=p?p.id:null;$("pForm").classList.remove("hide");
+  $("pTitle").textContent=p?"แก้ไข "+p.id:"เพิ่มอะไหล่ใหม่";
+  $("fId").value=p?p.id:"";$("fId").disabled=!!p;$("fIdWarn").classList.add("hide");
+  $("fName").value=p?p.name:"";$("fCat").value=p?p.category:"";$("fLoc").value=p?p.location:"";
+  $("fUnit").value=p?p.unit:"";$("fMin").value=p?p.min:"";
+  $("fIssueMax").value=p&&p.max<9999?p.max:"";$("fMaxStock").value=p?p.maxStock:"";
+  $("fStock").value="";$("fStockRow").classList.toggle("hide",!!p);
+  $("fImg").value=p?(p.img||""):"";$("fActive").checked=true;
+  $("pForm").scrollIntoView({behavior:"smooth"});
+}
+$("pList").addEventListener("click",e=>{const b=e.target.closest(".ed");if(b)openPart(parts.find(p=>p.id===b.dataset.id))});
+$("pNew").onclick=()=>openPart(null);
+$("fCancel").onclick=()=>$("pForm").classList.add("hide");
+function findPartId(id){id=String(id||"").trim().toLowerCase();return id?parts.find(x=>x.id.toLowerCase()===id):null}
+$("fId").addEventListener("input",()=>{
+  if(editingPart)return;
+  const ex=findPartId($("fId").value),w=$("fIdWarn");
+  if(ex){w.innerHTML="⚠ รหัสนี้มีอยู่แล้ว: <b>"+esc(ex.id)+"</b> · "+esc(ex.name)+" · "+esc(ex.location||"-")+' <a href="#" id="fGoEdit">เปิดแก้ไขพาร์ตนี้แทน</a>';w.classList.remove("hide");
+    $("fGoEdit").onclick=e=>{e.preventDefault();openPart(ex)};}
+  else w.classList.add("hide");
+});
+async function savePart(part,overwrite){
+  const r=await api("adminUpsertPart",{part:part,mode:editingPart?"edit":"add",overwrite:!!overwrite});
+  if(r.exists&&!overwrite){
+    const x=r.existing||{};
+    const msg="⚠ รหัส "+x.id+" มีอยู่แล้วในระบบ\n\n"+
+      "พาร์ตเดิม: "+(x.name||"-")+"\nตำแหน่ง: "+(x.location||"-")+" · คงเหลือ "+x.stock+" "+(x.unit||"")+(x.active===false?"\n(พาร์ตนี้ถูกปิดใช้งานอยู่)":"")+
+      "\n\nกด OK = เขียนทับข้อมูลพาร์ตเดิมด้วยข้อมูลใหม่ (ชื่อ หมวด ตำแหน่ง ฯลฯ · สต็อกเดิมไม่เปลี่ยน)\nกด Cancel = ยกเลิก กลับไปแก้รหัส";
+    if(confirm(msg))return savePart(part,true);
+    toast("ยกเลิกแล้ว ยังไม่ได้บันทึก");$("fId").focus();return;
+  }
+  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
+  toast(overwrite?"เขียนทับพาร์ต "+part.id+" แล้ว":"บันทึกแล้ว");$("pForm").classList.add("hide");await reloadParts();renderPartList();renderCount();
+}
+$("fSave").onclick=async()=>{
+  const part={id:$("fId").value.trim(),name:$("fName").value.trim(),category:$("fCat").value.trim(),location:$("fLoc").value.trim(),
+    unit:$("fUnit").value.trim(),min:$("fMin").value,issueMax:$("fIssueMax").value,maxStock:$("fMaxStock").value,
+    stock:$("fStock").value,img:$("fImg").value.trim(),active:$("fActive").checked};
+  if(!part.id||!part.name){toast("กรุณากรอกรหัสและชื่อ");return}
+  await savePart(part,false);
+};
+// ---------- พนักงาน
+async function loadEmps(){
+  const r=await api("adminListEmployees",{});
+  if(!r.ok){$("eList").innerHTML='<div class="msg e">'+esc(r.error)+'</div>';return}
+  employees=r.employees;renderEmpList();
+}
+function renderEmpList(){
+  const q=$("eSearch").value.trim().toLowerCase();
+  const list=employees.filter(x=>!q||(x.id+" "+x.name).toLowerCase().includes(q));
+  $("eCount").textContent="("+employees.length+" คน · ใช้งานอยู่ "+employees.filter(x=>x.active).length+")";
+  $("eList").innerHTML=list.slice(0,100).map(x=>'<div class="item"><div class="info"><div class="nm">'+esc(x.id)+' · '+esc(x.name)+
+    (x.role==="approver"?'<span class="tag a">ผู้อนุมัติ</span>':'')+(x.admin?'<span class="tag a">แอดมิน</span>':'')+(x.active?'':'<span class="tag off">ปิดใช้งาน</span>')+
+    '</div><div class="sub">'+esc(x.dept)+'</div></div><button class="btn gray ee" data-id="'+esc(x.id)+'">แก้ไข</button></div>').join("")+(list.length>100?'<div class="sub">แสดง 100 จาก '+list.length+' คน · พิมพ์ค้นหาเพื่อหาคนอื่น</div>':'')+(list.length?'':'<div class="sub">ไม่พบ</div>');
+}
+$("eSearch").addEventListener("input",renderEmpList);
+function openEmp(x){
+  $("eForm").classList.remove("hide");$("eTitle").textContent=x?"แก้ไข "+x.id:"เพิ่มพนักงาน";
+  $("eId").value=x?x.id:"";$("eId").disabled=!!x;$("eIdWarn").classList.add("hide");editingEmp=x?x.id:null;$("eName").value=x?x.name:"";$("eDept").value=x?x.dept:"VSM3";
+  $("eRole").value=x?x.role:"user";$("eAdmin").checked=!!(x&&x.admin);$("eActive").checked=x?x.active:true;
+  $("eForm").scrollIntoView({behavior:"smooth"});
+}
+$("eList").addEventListener("click",e=>{const b=e.target.closest(".ee");if(b)openEmp(employees.find(x=>x.id===b.dataset.id))});
+$("eNew").onclick=()=>openEmp(null);$("eCancel").onclick=()=>$("eForm").classList.add("hide");
+let editingEmp=null;
+$("eId").addEventListener("input",()=>{
+  if(editingEmp)return;
+  const id=$("eId").value.trim().toUpperCase(),ex=employees.find(x=>x.id.toUpperCase()===id),w=$("eIdWarn");
+  if(id&&ex){w.innerHTML="⚠ รหัสนี้มีอยู่แล้ว: <b>"+esc(ex.id)+"</b> · "+esc(ex.name)+(ex.active?"":" (ปิดใช้งาน)")+' <a href="#" id="eGoEdit">เปิดแก้ไขคนนี้แทน</a>';w.classList.remove("hide");
+    $("eGoEdit").onclick=e=>{e.preventDefault();openEmp(ex)};}
+  else w.classList.add("hide");
+});
+async function saveEmp(overwrite){
+  const emp1={id:$("eId").value,name:$("eName").value,dept:$("eDept").value,role:$("eRole").value,admin:$("eAdmin").checked,active:$("eActive").checked};
+  const r=await api("adminUpsertEmployee",{employee:emp1,mode:editingEmp?"edit":"add",overwrite:!!overwrite});
+  if(r.exists&&!overwrite){
+    const x=r.existing||{};
+    if(confirm("⚠ รหัส "+x.id+" มีอยู่แล้วในระบบ\n\nคนเดิม: "+x.name+"\nสิทธิ์: "+(x.role==="approver"?"ผู้อนุมัติ":"ผู้เบิก")+(x.admin?" · แอดมิน":"")+(x.active?"":" · ปิดใช้งาน")+"\n\nกด OK = เขียนทับข้อมูลคนเดิม\nกด Cancel = ยกเลิก กลับไปแก้รหัส"))return saveEmp(true);
+    toast("ยกเลิกแล้ว ยังไม่ได้บันทึก");$("eId").focus();return;
+  }
+  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
+  toast(overwrite?"เขียนทับ "+r.id+" แล้ว":"บันทึกแล้ว");$("eForm").classList.add("hide");loadEmps();
+}
+$("eSave").onclick=()=>saveEmp(false);
+// ---------- นำเข้าพนักงานหลายคน
+const EMP_COLS={id:["รหัสพนักงาน","รหัส","รหัสพนง","รหัสพนง.","code","id","empid","employeeid","employeecode","emp","no.","เลขที่พนักงาน"],
+  prefix:["คำนำหน้า","คำนำหน้าชื่อ","title","prefix"],
+  name:["ชื่อ-นามสกุล","ชื่อนามสกุล","ชื่อ-สกุล","ชื่อสกุล","ชื่อพนักงาน","name","fullname","ชื่อ"],
+  last:["นามสกุล","สกุล","surname","lastname"],
+  role:["สิทธิ์","สิทธิ","role","สิทธิ์การใช้งาน"],
+  admin:["แอดมิน","admin","ผู้ดูแล","ผู้ดูแลระบบ"],
+  dept:["แผนก","dept","department","ฝ่าย"],
+  active:["สถานะ","status","active","ใช้งาน"]};
+function empParse(t){
+  const rows=splitTable(t.replace(/^\uFEFF/,"")).map(r=>r.map(x=>String(x||"").trim())).filter(r=>r.join("").trim());
+  if(!rows.length)return {rows:[],cols:null};
+  const norm=x=>x.toLowerCase().replace(/[\s_]+/g,"");
+  const head=rows[0].map(norm),idx={};
+  Object.keys(EMP_COLS).forEach(k=>{const i=head.findIndex(h=>EMP_COLS[k].map(norm).includes(h));if(i>=0)idx[k]=i;});
+  let body=rows,cols;
+  if(idx.id!==undefined&&(idx.name!==undefined||idx.last!==undefined)){body=rows.slice(1);cols=idx;}
+  else cols={id:0,name:1};   // ไม่มีหัวตาราง: คอลัมน์ 1 = รหัส, 2 = ชื่อ
+  const g=(r,k)=>cols[k]===undefined?undefined:(r[cols[k]]||"");
+  return {cols:cols,headerFound:body!==rows,rows:body.map(r=>{
+    let nm=[g(r,"prefix"),g(r,"name"),g(r,"last")].filter(x=>x).join(" ").replace(/\s+/g," ").trim();
+    if(g(r,"prefix")&&g(r,"name"))nm=(g(r,"prefix")+g(r,"name")+(g(r,"last")?" "+g(r,"last"):"")).replace(/\s+/g," ").trim();  // นาย+สมชาย → นายสมชาย
+    return {id:g(r,"id"),name:nm,role:g(r,"role"),admin:g(r,"admin"),dept:g(r,"dept"),active:g(r,"active")};
+  }).filter(r=>r.id||r.name)};
+}
+$("ieFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$("ieText").value=rd.result};rd.readAsText(f,"utf-8");});
+$("ieTpl").onclick=()=>{
+  const csv="\uFEFFรหัสพนักงาน,ชื่อ-นามสกุล,สิทธิ์,แอดมิน,แผนก,สถานะ\nS-101,นายตัวอย่าง หนึ่ง,ผู้เบิก,ไม่,VSM3,ใช้งาน\nS-102,นางสาวตัวอย่าง สอง,ผู้อนุมัติ,ใช่,VSM4,ใช้งาน\n";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="แบบฟอร์มรายชื่อพนักงาน.csv";a.click();
+};
+let ieLast=null;
+const roleTh=r=>r==="approver"?"ผู้อนุมัติ":"ผู้เบิก";
+async function empImport(commit){
+  const p=ieLast||empParse($("ieText").value);
+  if(!p.rows.length){toast("ไม่มีข้อมูล");return}
+  const r=await api("adminImportEmployees",{rows:p.rows,updateExisting:$("ieUpd").checked,commit:!!commit});
+  const box=$("ieResult");
+  if(!r.ok){box.innerHTML='<div class="msg e">'+esc(r.error||"ผิดพลาด")+'</div>';return}
+  if(r.committed){box.innerHTML='<div class="msg o">บันทึกแล้ว: เพิ่มใหม่ '+r.summary.adds+' คน · อัปเดต '+r.summary.updates+' คน · รวมในระบบ '+r.summary.total+' คน</div>';ieLast=null;loadEmps();return}
+  ieLast=p;const s=r.summary;
+  const colTxt=p.headerFound?'อ่านจากหัวตาราง: '+Object.keys(p.cols).map(k=>({id:"รหัส",prefix:"คำนำหน้า",name:"ชื่อ",last:"นามสกุล",role:"สิทธิ์",admin:"แอดมิน",dept:"แผนก",active:"สถานะ"})[k]).join(", "):'ไม่พบหัวตาราง ใช้คอลัมน์ 1 = รหัส, คอลัมน์ 2 = ชื่อ';
+  let h='<h2 style="margin-top:12px">ตัวอย่างก่อนบันทึก</h2><div class="msg i">'+esc(colTxt)+'<br>เพิ่มใหม่ <b>'+s.adds+'</b> · อัปเดต <b>'+s.updates+'</b> · มีอยู่แล้ว (ข้าม) <b>'+s.existing+'</b> · เหมือนเดิม '+s.same+' · แถวผิด <b>'+s.bad+'</b><br>หลังบันทึกจะมีพนักงาน '+s.total+' คน · แอดมินที่ใช้งาน '+r.adminsAfter+' คน</div>';
+  if(r.bad.length)h+='<div class="msg e"><b>แถวที่ผิด</b> (ต้องแก้ก่อนบันทึก):<br>'+r.bad.slice(0,50).map(b=>'แถว '+b.row+(b.id?' '+esc(b.id):'')+' — '+esc(b.why)).join('<br>')+(r.bad.length>50?'<br>…':'')+'</div>';
+  if(r.existing.length)h+='<div class="msg i"><b>มีรหัสอยู่แล้ว ข้ามไป '+r.existing.length+' คน</b> (ติ๊ก "อัปเดตข้อมูลพนักงานที่มีรหัสอยู่แล้ว" ถ้าต้องการแก้):<br>'+r.existing.slice(0,30).map(x=>esc(x.id)+' '+esc(x.name)+(x.newName!==x.name?' → '+esc(x.newName):'')).join('<br>')+(r.existing.length>30?'<br>…':'')+'</div>';
+  const tbl=(list,isUpd)=>'<div style="overflow-x:auto"><table><tr><th>รหัส</th><th>ชื่อ</th><th>สิทธิ์</th><th>แอดมิน</th><th>แผนก</th><th>สถานะ</th></tr>'+list.slice(0,200).map(e=>{
+    const c=(k,v,ov)=>isUpd&&e.diff&&e.diff.includes(k)?'<td><s style="color:#94a3b8">'+esc(ov)+'</s> <b>'+esc(v)+'</b></td>':'<td>'+esc(v)+'</td>';
+    return '<tr><td>'+esc(e.id)+'</td>'+c("name",e.name,e.old&&e.old.name)+c("role",roleTh(e.role),e.old&&roleTh(e.old.role))+c("is_admin",e.admin?"ใช่":"-",e.old&&(e.old.admin?"ใช่":"-"))+c("dept",e.dept,e.old&&e.old.dept)+c("active",e.active?"ใช้งาน":"ปิด",e.old&&(e.old.active?"ใช้งาน":"ปิด"))+'</tr>';}).join("")+'</table>'+(list.length>200?'<div class="sub">แสดง 200 แรก</div>':'')+'</div>';
+  if(r.adds.length)h+='<h2>เพิ่มใหม่ '+r.adds.length+' คน</h2>'+tbl(r.adds,false);
+  if(r.updates.length)h+='<h2>อัปเดต '+r.updates.length+' คน</h2>'+tbl(r.updates,true);
+  const n=s.adds+s.updates,can=!s.bad&&n>0&&r.adminsAfter>0;
+  h+=can?'<button class="btn ok" id="ieCommit" style="margin-top:10px">ยืนยันบันทึก '+n+' คน</button>':
+    '<div class="msg e">'+(s.bad?'ต้องแก้แถวที่ผิดก่อนจึงจะบันทึกได้':r.adminsAfter<1?'ต้องมีแอดมินที่ใช้งานอยู่อย่างน้อย 1 คน':'ไม่มีรายการที่ต้องบันทึก')+'</div>';
+  box.innerHTML=h;
+  if(can)$("ieCommit").onclick=()=>{if(confirm("ยืนยันบันทึกพนักงาน "+n+" คน?"))empImport(true)};
+}
+$("iePreview").onclick=()=>{ieLast=null;empImport(false)};
+$("ieUpd").addEventListener("change",()=>{if($("ieResult").innerHTML){ieLast=null;empImport(false)}});
+// ---------- เครื่องจักร
+function renderMach(){
+  $("mList").innerHTML=machines.map(m=>'<div class="item"><div class="info nm">'+esc(m)+'</div><button class="btn warn md" data-n="'+esc(m)+'">ปิดใช้งาน</button></div>').join("")||'<div class="sub">ยังไม่มีเครื่องจักร</div>';
+}
+$("mList").addEventListener("click",async e=>{
+  const b=e.target.closest(".md");if(!b)return;
+  if(!confirm("ปิดใช้งาน "+b.dataset.n+" ?"))return;
+  const r=await api("adminUpsertMachine",{name:b.dataset.n,active:false});
+  if(!r.ok){toast(r.error);return}
+  await reloadParts();renderMach();
+});
+$("mAdd").onclick=async()=>{
+  const n=$("mName").value.trim();if(!n)return;
+  const r=await api("adminUpsertMachine",{name:n,active:true});
+  if(!r.ok){toast(r.error);return}
+  $("mName").value="";await reloadParts();renderMach();toast("เพิ่มแล้ว");
+};
+// ---------- พิมพ์ฉลาก QR
+const QR_SEL_KEY="vsm3cf_adm_qrsel";
+let qrSel=new Set();try{qrSel=new Set(JSON.parse(localStorage.getItem(QR_SEL_KEY)||"[]"))}catch(e){}
+function saveQrSel(){try{localStorage.setItem(QR_SEL_KEY,JSON.stringify([...qrSel]))}catch(e){}}
+(function(){
+  let base=new URL("./",location.href).href;   // ค่าเริ่มต้น = โฟลเดอร์ของระบบที่กำลังใช้ (ทดสอบ → test-cf, จริง → หน้าหลัก)
+  try{base=localStorage.getItem("vsm3cf_adm_qrbase")||base}catch(e){}
+  $("qBase").value=base;
+  $("qBase").addEventListener("change",()=>{try{localStorage.setItem("vsm3cf_adm_qrbase",$("qBase").value.trim())}catch(e){};renderQrPreview()});
+})();
+function qrUrl(id){let b=$("qBase").value.trim()||new URL("./",location.href).href;return b+(b.indexOf("?")>=0?"&":"?")+"p="+encodeURIComponent(id)}
+function qrFiltered(){
+  const q=$("qSearch").value.trim().toLowerCase(),cat=$("qCat").value,im=$("qImg").value;
+  return parts.filter(p=>{
+    if(cat&&p.category!==cat)return false;
+    if(im==="yes"&&!p.img)return false; if(im==="no"&&p.img)return false;
+    if(q&&!((p.id+" "+p.name+" "+(p.location||"")).toLowerCase().includes(q)))return false;
+    return true;
+  });
+}
+function renderQrList(){
+  const cats=[...new Set(parts.map(p=>p.category||"").filter(Boolean))].sort(),cur=$("qCat").value;
+  $("qCat").innerHTML='<option value="">ทุกหมวด</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join("");$("qCat").value=cats.includes(cur)?cur:"";
+  const list=qrFiltered();
+  $("qInfo").innerHTML="เลือกไว้ <b>"+qrSel.size+"</b> ดวง ("+Math.ceil(qrSel.size/27)+" แผ่น A4) · แสดง "+Math.min(list.length,100)+" จาก "+list.length;
+  $("qList").innerHTML=list.slice(0,100).map(p=>'<label class="item" style="cursor:pointer"><input type="checkbox" class="qc" data-id="'+esc(p.id)+'" '+(qrSel.has(p.id)?"checked":"")+' style="width:24px;height:24px;flex:0 0 24px">'+
+    (p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+
+    '<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div><div class="sub">'+esc(p.location||"-")+' · '+esc(p.category||"")+'</div></div></label>').join("")||'<div class="card">ไม่พบรายการ</div>';
+  renderQrPreview();
+}
+["qSearch","qCat","qImg"].forEach(i=>$(i).addEventListener("input",renderQrList));
+$("qList").addEventListener("change",e=>{const c=e.target.closest(".qc");if(!c)return;if(c.checked)qrSel.add(c.dataset.id);else qrSel.delete(c.dataset.id);saveQrSel();
+  updQrInfo();renderQrPreview();});
+function updQrInfo(){const n=qrFiltered().length;$("qInfo").innerHTML="เลือกไว้ <b>"+qrSel.size+"</b> ดวง ("+Math.ceil(qrSel.size/27)+" แผ่น A4) · แสดง "+Math.min(n,100)+" จาก "+n;}
+$("qAll").onclick=()=>{qrFiltered().forEach(p=>qrSel.add(p.id));saveQrSel();renderQrList()};
+$("qNone").onclick=()=>{qrSel.clear();saveQrSel();renderQrList()};
+function labelHtml(p){
+  return '<div class="lbl"><div class="q">'+window.makeQrSvg(qrUrl(p.id),"M")+'<b>'+esc(p.id)+'</b></div>'+
+    '<div class="ph">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':'<span>'+esc(p.name)+'</span>')+'</div></div>';
+}
+function sheetsHtml(list){let h="";for(let i=0;i<list.length;i+=27)h+='<div class="qrsheet">'+list.slice(i,i+27).map(labelHtml).join("")+'</div>';return h}
+function selectedParts(){return parts.filter(p=>qrSel.has(p.id)).sort((a,b)=>String(a.location||"").localeCompare(String(b.location||""))||a.id.localeCompare(b.id))}
+function renderQrPreview(){
+  const list=selectedParts().slice(0,6);
+  if(!list.length){$("qPreview").innerHTML='<div class="sub" style="color:#64748b">เลือกพาร์ตด้านบนเพื่อดูตัวอย่าง</div>';return}
+  $("qPreview").innerHTML='<div class="qrsheet" style="padding:4mm;width:auto;display:inline-grid">'+list.map(labelHtml).join("")+'</div>'+(qrSel.size>6?'<div class="sub">แสดง 6 ดวงแรก</div>':'');
+}
+$("qPrint").onclick=async()=>{
+  const list=selectedParts();
+  if(!list.length){toast("ยังไม่ได้เลือกพาร์ต");return}
+  $("printArea").innerHTML=sheetsHtml(list);
+  toast("กำลังโหลดรูป "+list.length+" ดวง …",15000);
+  const imgs=[...$("printArea").querySelectorAll("img")];
+  await Promise.race([Promise.all(imgs.map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,15000))]);
+  toast("เปิดหน้าต่างพิมพ์ · เลือกขนาด 100% / ไม่ย่อ",4000);
+  setTimeout(()=>window.print(),300);
+};
+// ---------- ดาวน์โหลดฉลาก QR เป็น PDF (สร้างในเครื่อง ไม่ใช้ไลบรารีภายนอก)
+const MM=72/25.4;
+function pdfBuilder(){
+  const objs=[];   // แต่ละ object เป็น Uint8Array
+  const enc=new TextEncoder();
+  const latin=(str)=>{const u=new Uint8Array(str.length);for(let i=0;i<str.length;i++)u[i]=str.charCodeAt(i)&255;return u};
+  const cat=(arrs)=>{let n=0;arrs.forEach(a=>n+=a.length);const o=new Uint8Array(n);let p=0;arrs.forEach(a=>{o.set(a,p);p+=a.length});return o};
+  return {
+    add(body){objs.push(body);return objs.length},          // คืนเลข object
+    set(i,body){objs[i-1]=body},
+    reserve(){objs.push(null);return objs.length},
+    stream(dict,data){const d=typeof data==="string"?latin(data):data;return cat([latin("<< "+dict+" /Length "+d.length+" >>\nstream\n"),d,latin("\nendstream")])},
+    str:latin,
+    build(rootId){
+      const parts=[latin("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n")];let off=parts[0].length;const xref=[];
+      objs.forEach((o,i)=>{const b=typeof o==="string"?latin(o):o;const head=latin((i+1)+" 0 obj\n"),tail=latin("\nendobj\n");xref.push(off);parts.push(head,b,tail);off+=head.length+b.length+tail.length;});
+      let x="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";xref.forEach(v=>{x+=String(v).padStart(10,"0")+" 00000 n \n"});
+      x+="trailer\n<< /Size "+(objs.length+1)+" /Root "+rootId+" 0 R >>\nstartxref\n"+off+"\n%%EOF";
+      parts.push(latin(x));return new Blob([cat(parts)],{type:"application/pdf"});
+    }
+  };
+}
+async function toJpeg(src,maxPx){   // รูปจากเว็บ → JPEG (ย่อให้เล็ก) คืน {bytes,w,h}
+  const im=await new Promise((ok,no)=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=()=>no(new Error("โหลดรูปไม่ได้"));i.src=src});
+  let w=im.naturalWidth,h=im.naturalHeight;const r=Math.min(1,maxPx/Math.max(w,h));w=Math.max(1,Math.round(w*r));h=Math.max(1,Math.round(h*r));
+  const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",0.85));return {bytes:new Uint8Array(await b.arrayBuffer()),w,h};
+}
+async function textJpeg(text){   // ชื่อภาษาไทยของพาร์ตที่ไม่มีรูป → รูป (PDF ฟอนต์มาตรฐานพิมพ์ไทยไม่ได้)
+  const W=320,H=320,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#334155";x.font="bold 34px Tahoma, sans-serif";x.textAlign="center";x.textBaseline="middle";
+  const words=String(text||"").split(/(\s+|-)/).filter(Boolean),lines=[];let cur="";
+  words.forEach(wd=>{const t=cur+wd;if(x.measureText(t).width>W-30&&cur){lines.push(cur.trim());cur=wd.trim()}else cur=t});if(cur.trim())lines.push(cur.trim());
+  const out=[];lines.forEach(l=>{let s=l;while(x.measureText(s).width>W-30&&s.length>1){let k=s.length;while(k>1&&x.measureText(s.slice(0,k)).width>W-30)k--;out.push(s.slice(0,k));s=s.slice(k)}out.push(s)});
+  const L=out.slice(0,6),lh=44,y0=H/2-(L.length-1)*lh/2;L.forEach((l,i)=>x.fillText(l,W/2,y0+i*lh));
+  const b=await new Promise(r=>c.toBlob(r,"image/jpeg",0.85));return {bytes:new Uint8Array(await b.arrayBuffer()),w:W,h:H};
+}
+const HELV_B={"0":556,"1":556,"2":556,"3":556,"4":556,"5":556,"6":556,"7":556,"8":556,"9":556,"-":333," ":278,".":278,"/":278,"_":556};
+function textW(t,size){let w=0;for(const ch of t)w+=(HELV_B[ch]||(ch>="A"&&ch<="Z"?722:611));return w*size/1000}
+function pdfEsc(t){return String(t).replace(/[^\x20-\x7E]/g,"?").replace(/([()\\])/g,"\\$1")}
+async function buildQrPdf(list,onProgress){
+  const P=pdfBuilder(),pageW=210*MM,pageH=297*MM;
+  const catalog=P.reserve(),pagesId=P.reserve();
+  const font=P.add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+  const imgCache={},pageIds=[];
+  for(let pg=0;pg<list.length;pg+=27){
+    const items=list.slice(pg,pg+27);let cs="";const xo={};
+    for(let i=0;i<items.length;i++){
+      const p=items[i],col=i%3,row=Math.floor(i/3);
+      const x0=15*MM+col*60*MM,yTop=pageH-10*MM-row*30*MM,y0=yTop-30*MM;   // พิกัด PDF นับจากล่าง
+      // กรอบตัด (เส้นประ) + เส้นแบ่งครึ่ง
+      cs+="q 0.58 0.64 0.72 RG 0.4 w [2 2] 0 d "+x0.toFixed(2)+" "+y0.toFixed(2)+" "+(60*MM).toFixed(2)+" "+(30*MM).toFixed(2)+" re S Q\n";
+      cs+="q 0.89 0.91 0.94 RG 0.4 w "+(x0+30*MM).toFixed(2)+" "+(y0+1*MM).toFixed(2)+" m "+(x0+30*MM).toFixed(2)+" "+(yTop-1*MM).toFixed(2)+" l S Q\n";
+      // QR 23 มม. (รวมขอบขาว 4 ช่อง)
+      const m=window.makeQrMatrix(qrUrl(p.id),"M"),n=m.length,qz=4,tot=n+qz*2,side=23*MM,ms=side/tot;
+      const qx=x0+(30*MM-side)/2,qy=yTop-1.5*MM-side;
+      cs+="q 0 0 0 rg\n";
+      for(let r=0;r<n;r++){let c=0;while(c<n){if(!m[r][c]){c++;continue}let e=c;while(e<n&&m[r][e])e++;
+        cs+=(qx+(c+qz)*ms).toFixed(3)+" "+(qy+side-(r+qz+1)*ms).toFixed(3)+" "+((e-c)*ms+0.01).toFixed(3)+" "+(ms+0.01).toFixed(3)+" re\n";c=e}}
+      cs+="f Q\n";
+      // รหัสพาร์ตใต้ QR
+      const code=pdfEsc(p.id),fs=9,tw=textW(code,fs);
+      cs+="BT /F1 "+fs+" Tf 0.06 0.09 0.16 rg "+(x0+15*MM-tw/2).toFixed(2)+" "+(y0+2.2*MM).toFixed(2)+" Td ("+code+") Tj ET\n";
+      // รูปพาร์ต (หรือชื่อถ้าไม่มีรูป)
+      let img=null;const key=p.img||("txt:"+p.name);
+      if(imgCache[key]===undefined){
+        try{imgCache[key]=p.img?await toJpeg(p.img,360):await textJpeg(p.name)}catch(e){try{imgCache[key]=await textJpeg(p.name)}catch(e2){imgCache[key]=null}}
+        if(imgCache[key])imgCache[key].id=P.add(P.stream("/Type /XObject /Subtype /Image /Width "+imgCache[key].w+" /Height "+imgCache[key].h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode",imgCache[key].bytes));
+      }
+      img=imgCache[key];
+      if(img){const box=28*MM,sc=Math.min(box/img.w,box/img.h),w=img.w*sc,h=img.h*sc;
+        const ix=x0+30*MM+(30*MM-w)/2,iy=y0+(30*MM-h)/2;xo["Im"+img.id]=img.id;
+        cs+="q "+w.toFixed(2)+" 0 0 "+h.toFixed(2)+" "+ix.toFixed(2)+" "+iy.toFixed(2)+" cm /Im"+img.id+" Do Q\n";}
+      if(onProgress)onProgress(pg+i+1,list.length);
+    }
+    const content=P.add(P.stream("",cs));
+    const xobj=Object.keys(xo).map(k=>"/"+k+" "+xo[k]+" 0 R").join(" ");
+    pageIds.push(P.add("<< /Type /Page /Parent "+pagesId+" 0 R /MediaBox [0 0 "+pageW.toFixed(2)+" "+pageH.toFixed(2)+"] /Resources << /Font << /F1 "+font+" 0 R >> /XObject << "+xobj+" >> >> /Contents "+content+" 0 R >>"));
+  }
+  P.set(pagesId,"<< /Type /Pages /Kids ["+pageIds.map(i=>i+" 0 R").join(" ")+"] /Count "+pageIds.length+" >>");
+  P.set(catalog,"<< /Type /Catalog /Pages "+pagesId+" 0 R >>");
+  return P.build(catalog);
+}
+$("qPdf").onclick=async()=>{
+  const list=selectedParts();
+  if(!list.length){toast("ยังไม่ได้เลือกพาร์ต");return}
+  const b=$("qPdf");b.disabled=true;
+  try{
+    const blob=await buildQrPdf(list,(i,n)=>{if(i%9===0||i===n)toast("กำลังสร้าง PDF "+i+"/"+n+" …",20000)});
+    const d=new Date(),ts=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ฉลาก-QR-"+list.length+"-ดวง-"+ts+".pdf";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    toast("ดาวน์โหลด PDF แล้ว ("+list.length+" ดวง · "+Math.ceil(list.length/27)+" หน้า · "+Math.round(blob.size/1024)+" KB) · สั่งพิมพ์ขนาด 100%",6000);
+  }catch(e){toast("สร้าง PDF ไม่สำเร็จ: "+(e.message||e),6000)}
+  finally{b.disabled=false}
+};
+// ---------- ประวัติแก้ไข
+async function loadAudit(){
+  const r=await api("adminAudit",{limit:200});
+  if(!r.ok){$("aTable").innerHTML='<tr><td>'+esc(r.error)+'</td></tr>';return}
+  $("aTable").innerHTML='<tr><th>เวลา</th><th>ผู้ทำ</th><th>การกระทำ</th><th>เป้าหมาย</th><th>รายละเอียด</th></tr>'+
+    r.audit.map(a=>'<tr><td>'+esc(a.ts)+'</td><td>'+esc(a.empId)+'</td><td>'+esc(a.action)+'</td><td>'+esc(a.target)+'</td><td style="word-break:break-all;font-size:11px">'+esc(a.detail)+'</td></tr>').join("");
+}
+$("aReload").onclick=loadAudit;
+init();
+})();
+</script>
+</body>
+</html>

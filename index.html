@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Mini Store - ระบบเบิกจ่ายอะไหล่ (แผนก VSM3)</title>
+  <title>Mini Store - ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)</title>
   <!-- Tailwind CSS -->
   
   <!-- HTML5 QR Code Scanner Library -->
@@ -1807,31 +1807,126 @@
   </style>
   <script src="config.js"></script>
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="icon" href="icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icon.svg" />
-<style>#restoreSplash{display:none}html.restoring #loginScreen{display:none!important}html.restoring #restoreSplash{display:flex}@keyframes rsspin{to{transform:rotate(360deg)}}</style>
-<script>try{var __s=localStorage.getItem("vsm3_active_emp");if(__s&&JSON.parse(__s)&&typeof API_URL==="string"&&API_URL.trim()){document.documentElement.classList.add("restoring");setTimeout(function(){document.documentElement.classList.remove("restoring")},20000)}}catch(e){}</script>
+  <meta name="theme-color" content="#14245a" />
+  <link rel="icon" href="ministore-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="ministore-icon-192.png" />
+
+<style id="mobileCompact">
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:640px){
+  html{font-size:13.5px}
+  input,select,textarea{font-size:16px!important}   /* iPhone จะซูมเองถ้าช่องกรอกเล็กกว่า 16px */
+  #testBanner{font-size:10px!important;padding:2px 6px!important;line-height:1.3}
+  /* ส่วนหัว */
+  header > div.safe-top-pad{padding-top:5px!important;padding-bottom:5px!important;gap:6px!important}
+  header h1{display:none}
+  header .bg-amber-500.p-2{padding:5px!important;border-radius:10px!important}
+  header .bg-amber-500.p-2 svg{width:20px!important;height:20px!important}
+  header .bg-slate-800.border{padding:3px 8px!important;max-width:47vw!important;border-radius:10px!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:2px 6px}
+  header .bg-slate-800.border .bg-blue-600{display:none}
+  header .bg-slate-800.border > div:first-child{order:2}
+  #headerUserName{order:1;margin-top:0!important;font-size:11.5px!important;max-width:44vw}
+  #adminLink{order:3;margin-top:0!important;font-size:10px!important;padding:1px 6px!important}
+  #syncBadge{order:4;font-size:10px!important}
+  #syncBadge *{font-size:10px!important}
+  button[onclick="handleLogout()"]{min-height:34px!important;padding:6px 9px!important;border-radius:10px!important}
+  button[onclick="handleLogout()"] span{display:none}
+  /* แถบเมนูล่าง */
+  nav.safe-bottom-nav > div{gap:4px!important;padding:4px!important}
+  nav.safe-bottom-nav button{min-height:40px!important;padding:5px 2px!important;gap:1px!important;border-radius:10px!important;font-size:11px!important}
+  nav.safe-bottom-nav button > span:first-child{width:16px!important;height:16px!important;font-size:10px!important}
+  /* การ์ด/กล่องทั่วไป */
+  main .rounded-2xl.p-4, main .rounded-2xl.p-5, main .p-4.sm\:p-5{padding:.75rem!important}
+  main .space-y-5 > * + *{margin-top:.75rem!important}
+  /* คลังสินค้า: 2 คอลัมน์ รูปเตี้ยลง */
+  #inventoryGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.5rem!important}
+  #inventoryGrid .h-40{height:6.5rem!important}
+  #inventoryGrid .p-4{padding:.5rem .55rem!important}
+  #inventoryGrid .px-4{padding-left:.55rem!important;padding-right:.55rem!important}
+  #inventoryGrid .pb-4{padding-bottom:.55rem!important}
+  #inventoryGrid h3{font-size:.85rem!important;line-height:1.25!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  #inventoryGrid .text-xl{font-size:1.05rem!important}
+  #inventoryGrid span.absolute{font-size:9px!important;padding:2px 6px!important;top:5px!important}
+  #inventoryGrid span.absolute.left-2\.5{left:5px!important}
+  #inventoryGrid span.absolute.right-2\.5{right:5px!important}
+  #inventoryGrid .border-t.flex{flex-direction:column;align-items:stretch!important;gap:6px!important}
+  #inventoryGrid .border-t.flex button{width:100%;padding:7px!important}
+  /* ตาราง: เลื่อนซ้าย-ขวาแทนการตัดคำทีละตัว */
+  .overflow-x-auto > table{min-width:600px;font-size:12px}
+  .overflow-x-auto > table td,.overflow-x-auto > table th{padding:6px 8px!important}
+}
+</style>
+
+<style id="brandHeader">
+header.bg-slate-900{background:linear-gradient(100deg,#0d1735 0%,#14245a 45%,#1d3484 80%,#233e94 100%)!important;position:sticky;overflow:hidden}
+header.bg-slate-900::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 22px,transparent 22px 64px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%)}
+header.bg-slate-900::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#f5b51c,#f5b51c 30%,transparent 30%)}
+header.bg-slate-900 > *{position:relative}
+header nav.safe-bottom-nav{position:fixed}
+@media (min-width:1024px){header nav.safe-bottom-nav{position:static}}
+#appLogo{width:42px;height:42px;border-radius:11px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+#coLogo{background:#fff;border-radius:9px;padding:6px 10px;margin-left:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);display:flex;align-items:center}
+#coLogo img{height:18px;width:auto;display:block}
+@media (min-width:641px){#coLogo{margin-left:14px;padding:7px 12px}#coLogo img{height:22px}}
+@media (max-width:640px){
+  #appLogo{width:32px;height:32px;border-radius:8px}
+  header .flex.items-center.min-w-0 > div.min-w-0{display:none}
+  #coLogo{padding:4px 6px;margin-left:0;border-radius:7px}
+  #coLogo img{height:12px}
+}
+@media (max-width:360px){#coLogo{display:none}}
+</style>
+
+<style id="brandTheme">
+/* หน้าล็อกอิน */
+#loginScreen{background:radial-gradient(1200px 600px at 85% 10%,#2a47a8 0%,transparent 60%),linear-gradient(150deg,#080f26 0%,#14245a 55%,#1d3484 100%)!important;position:relative;overflow:hidden}
+#loginScreen::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 26px,transparent 26px 80px)}
+#loginScreen > div{position:relative;border:none!important;box-shadow:0 20px 50px rgba(0,0,0,.45)!important}
+#loginScreen > div > div:first-child{background:linear-gradient(100deg,#0d1735 0%,#14245a 50%,#233e94 100%)!important;border-bottom:4px solid #f5b51c!important;position:relative;overflow:hidden}
+#loginScreen > div > div:first-child::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 18px,transparent 18px 52px)}
+#loginScreen > div > div:first-child > *{position:relative}
+#loginLogo{width:76px;height:76px;border-radius:20px;margin:0 auto;display:block;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#loginScreen .bg-blue-600{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.25)}
+#loginCo{display:flex;justify-content:center;padding-top:4px;border-top:1px solid #e2e8f0;margin-top:4px}
+#loginCo img{height:20px;margin-top:14px;opacity:.95}
+/* สีหลักให้เป็นโทนน้ำเงินเดียวกับโลโก้ */
+.bg-blue-700{background-color:#233e94!important}
+.hover\:bg-blue-800:hover,.bg-blue-800{background-color:#1a2d6b!important}
+.text-blue-800,.text-blue-700{color:#233e94!important}
+.focus\:border-blue-600:focus{border-color:#233e94!important}
+.tab-active{background:linear-gradient(135deg,#233e94,#14245a)!important}
+header .bg-slate-800.border{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;backdrop-filter:blur(4px)}
+#loginScreen button.bg-blue-700{background:linear-gradient(135deg,#2e4fb8,#1a2d6b)!important}
+</style>
+<style id="noLoginFlash">
+html.has-session #loginScreen{display:none!important}
+#bootSplash{display:none}
+html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:radial-gradient(circle at 80% 10%,rgba(80,120,255,.25),transparent 45%),linear-gradient(135deg,#0d1735,#233e94);color:#fff;font-weight:800}
+#bootSplash img{width:72px;height:72px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#bootSplash .sp{width:28px;height:28px;border:3px solid rgba(255,255,255,.3);border-top-color:#fbbf24;border-radius:50%;animation:bsspin .8s linear infinite}
+@keyframes bsspin{to{transform:rotate(360deg)}}
+</style>
+<script>try{var _s=JSON.parse(localStorage.getItem("vsm3cf_active_emp"));if(_s&&_s.id){document.documentElement.classList.add("has-session");setTimeout(function(){document.documentElement.classList.remove("has-session")},15000)}}catch(e){}</script>
 </head>
 <body class="min-h-screen flex flex-col">
-<div id="restoreSplash" style="position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:linear-gradient(135deg,#020617,#172554,#0f172a);color:#e2e8f0"><div style="width:42px;height:42px;border:4px solid rgba(255,255,255,.25);border-top-color:#f59e0b;border-radius:50%;animation:rsspin .8s linear infinite"></div><div style="font-size:15px">กำลังเข้าสู่ระบบ...</div></div>
+<div id="testBanner" style="display:none"><span id="verBadge"></span></div>
 
   <!-- ===================================================================== -->
   <!-- 0. LOGIN SCREEN (เข้าสู่ระบบด้วยรหัสพนักงาน S-XXX เท่านั้น)           -->
   <!-- ===================================================================== -->
+  <div id="bootSplash"><img src="ministore-icon.svg" alt=""><div class="sp"></div><div style="font-size:14px;opacity:.85">กำลังโหลดข้อมูล…</div></div>
   <div id="loginScreen" class="min-h-screen bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 flex items-center justify-center p-4 safe-top-pad">
     <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
       <!-- Login Header -->
       <div class="bg-slate-900 text-white p-6 text-center space-y-2 border-b-4 border-amber-500">
-        <div class="w-16 h-16 bg-amber-500 text-slate-950 rounded-2xl flex items-center justify-center mx-auto shadow-lg">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-          </svg>
-        </div>
+        <img src="ministore-icon.svg" alt="Mini Store" id="loginLogo">
         <div class="inline-block bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">
-          แผนก VSM3 • MINI STORE
+          VSM3 • VSM4 • MINI STORE
         </div>
-        <h1 class="text-2xl font-extrabold tracking-tight">ระบบเบิกจ่ายอะไหล่ 5ส</h1>
+        <h1 class="text-2xl font-extrabold tracking-tight">ระบบเบิก-คืนอุปกรณ์ 5ส</h1>
         <p class="text-sm text-slate-300">กรุณากรอกรหัสพนักงานเพื่อเข้าสู่ระบบ</p>
       </div>
 
@@ -1865,6 +1960,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
           </svg>
         </button>
+        <div id="loginCo"><img src="tenneco-logo.png" alt="Tenneco"></div>
       </div>
     </div>
   </div>
@@ -1879,26 +1975,23 @@
       <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 sm:py-3 safe-top-pad flex items-center justify-between gap-2">
         <!-- Left: System Title -->
         <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-          <div class="bg-amber-500 text-slate-950 p-2 rounded-xl font-extrabold shadow flex-shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-          </div>
+          <img id="appLogo" src="ministore-icon.svg" alt="Mini Store" class="flex-shrink-0">
           <div class="min-w-0">
             <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight truncate">
               Mini Store
             </h1>
             <p class="text-[11px] text-slate-300 hidden sm:block truncate">
-              ระบบบริหารจัดการอะไหล่ &amp; มาตรฐาน 5ส
+              ระบบเบิก-คืนอุปกรณ์ 5ส · VSM3 / VSM4
             </p>
           </div>
+          <div id="coLogo" class="flex-shrink-0"><img src="tenneco-logo.png" alt="Tenneco"></div>
         </div>
 
         <!-- Right: Department VSM3 + Active User + Logout Button -->
         <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <div class="bg-slate-800 border border-slate-700 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-right max-w-[175px] sm:max-w-xs">
             <div class="flex items-center justify-end gap-1.5">
-              <span class="bg-blue-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded tracking-wider">
+              <span id="headerDeptBadge" class="bg-blue-600 text-white text-[11px] font-extrabold px-2 py-0.5 rounded tracking-wider">
                 แผนก VSM3
               </span>
               <span id="headerEmpIdBadge" class="bg-amber-400 text-slate-950 text-[11px] font-extrabold px-2 py-0.5 rounded">
@@ -1906,8 +1999,9 @@
               </span>
             </div>
             <div id="headerUserName" class="text-xs sm:text-sm font-bold text-white mt-0.5 truncate">
-              -
+              อาจารย์อนาวิล เพ็ชรบูรนิล
             </div>
+            <a id="adminLink" href="admin.html" style="display:none;margin-top:4px;background:#fbbf24;color:#1e293b;font-weight:700;font-size:12px;padding:4px 10px;border-radius:8px;text-decoration:none;width:max-content">⚙ แอดมิน</a>
             <div id="syncBadge" class="hidden"></div>
           </div>
 
@@ -1984,7 +2078,7 @@
             <!-- Manual Part ID / Name Search Input -->
             <div class="lg:col-span-7 relative">
               <label for="issueSearchInput" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                พิมพ์รหัส Part หรือชื่ออะไหล่เพื่อค้นหา
+                พิมพ์รหัสพาร์ตหรือชื่ออะไหล่เพื่อค้นหา
               </label>
               <div class="relative flex items-center gap-2">
                 <div class="relative flex-grow">
@@ -1994,7 +2088,7 @@
                     list="partDatalist"
                     oninput="handleIssueSearch(this.value)"
                     onfocus="handleIssueSearch(this.value)"
-                    placeholder="พิมพ์รหัส เช่น BRG-6204, BLT-M8 หรือชื่อ..."
+                    placeholder="พิมพ์รหัสพาร์ต เช่น 12001-0008 หรือชื่ออะไหล่..."
                     class="w-full font-semibold pl-10 pr-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none bg-slate-50 min-h-[48px]"
                   />
                   <datalist id="partDatalist"></datalist>
@@ -2002,7 +2096,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                   </svg>
                 </div>
-                <button type="button" onclick="clearIssueSearch()" class="text-slate-700 hover:text-slate-900 bg-slate-200 hover:bg-slate-300 px-3.5 py-3 rounded-xl font-bold text-sm min-h-[48px] flex-shrink-0 transition">
+                <button type="button" onclick="clearIssueSearch()" class="text-white bg-red-600 hover:bg-red-700 active:scale-95 px-3.5 py-3 rounded-xl font-bold text-sm min-h-[48px] flex-shrink-0 transition shadow-sm">
                   ล้าง
                 </button>
               </div>
@@ -2010,22 +2104,8 @@
             </div>
           </div>
 
-          <!-- Quick Demo Scan Chips -->
-          <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
-            <span class="text-xs font-bold text-slate-500 flex-shrink-0">เลือกด่วน:</span>
-            <button type="button" onclick="selectPartForIssue('BRG-6204-2RS')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              BRG-6204-2RS (ลูกปืน)
-            </button>
-            <button type="button" onclick="selectPartForIssue('BLT-M8X25-304')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              BLT-M8X25-304 (น็อต M8)
-            </button>
-            <button type="button" onclick="selectPartForIssue('FIT-PU08-02')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              FIT-PU08-02 (ข้อต่อลม)
-            </button>
-            <button type="button" onclick="selectPartForIssue('SEN-E3Z-D61')" class="text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition">
-              SEN-E3Z-D61 (เซนเซอร์)
-            </button>
-          </div>
+          <!-- ปุ่มเลือกด่วน: พาร์ตที่เบิกบ่อย (สร้างจากประวัติจริง) -->
+          <div id="quickPicks" class="mt-3.5 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1 hidden"></div>
         </div>
 
         <!-- Main 2-Column Checkout Panel -->
@@ -2182,7 +2262,7 @@
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3)</h2>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3 · VSM4)</h2>
                 <p class="text-xs sm:text-sm text-slate-500">ยอดคงเหลือ Real-time พร้อมเกณฑ์ Min-Max</p>
               </div>
               <button type="button" onclick="exportInventoryCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 min-h-[42px] transition">
@@ -2208,26 +2288,7 @@
           </div>
 
           <!-- Category Filter Buttons -->
-          <div class="flex gap-2 overflow-x-auto pb-1.5 pt-2 border-t border-slate-100" id="invCategoryBar">
-            <button type="button" onclick="setInvCategory('ทั้งหมด')" data-cat="ทั้งหมด" class="inv-cat-btn bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              ทั้งหมด
-            </button>
-            <button type="button" onclick="setInvCategory('ชิ้นส่วนเครื่องจักร')" data-cat="ชิ้นส่วนเครื่องจักร" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              ชิ้นส่วนเครื่องจักร
-            </button>
-            <button type="button" onclick="setInvCategory('วัสดุสิ้นเปลือง')" data-cat="วัสดุสิ้นเปลือง" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              วัสดุสิ้นเปลือง
-            </button>
-            <button type="button" onclick="setInvCategory('อุปกรณ์ไฟฟ้า')" data-cat="อุปกรณ์ไฟฟ้า" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              อุปกรณ์ไฟฟ้า
-            </button>
-            <button type="button" onclick="setInvCategory('เครื่องมือช่าง')" data-cat="เครื่องมือช่าง" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              เครื่องมือช่าง
-            </button>
-            <button type="button" onclick="setInvCategory('อื่นๆ')" data-cat="อื่นๆ" class="inv-cat-btn bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap min-h-[40px] transition">
-              อื่นๆ
-            </button>
-          </div>
+          <style>@media(min-width:1024px){#invCategoryBar{flex-wrap:wrap;overflow:visible}}</style><div class="flex gap-2 overflow-x-auto pb-1.5 pt-2 border-t border-slate-100" id="invCategoryBar"></div>
         </div>
 
         <!-- Inventory Cards Grid -->
@@ -2333,14 +2394,14 @@
             </h3>
 
             <div>
-              <span class="text-xs font-bold text-blue-800 block mb-1.5">รายการที่คุณเพิ่งเบิกไป (แตะเพื่อคืนด่วน):</span>
-              <div id="recentUserIssuesForReturn" class="space-y-2 max-h-48 overflow-y-auto"></div>
+              <span class="text-xs font-bold text-blue-800 block mb-1">รายการที่คุณเบิกไปและยังค้างคืน (แตะเพื่อเลือกคืน):</span>
+              <span class="text-[11px] text-slate-500 block mb-1.5">แสดงเฉพาะที่เบิกภายใน 3 วัน · เกิน 3 วันถือว่านำไปใช้แล้ว · ถ้าใช้หมดแล้วกด "ใช้หมดแล้ว" เพื่อเอาออกจากรายการ</span>
+              <div id="recentUserIssuesForReturn" class="space-y-2 w-full"></div>
+              <div id="returnPager" class="flex items-center justify-center gap-1.5 mt-2 flex-wrap"></div>
             </div>
 
-            <div class="pt-2 border-t border-slate-200">
-              <label for="returnPartSelect" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                หรือเลือกจากรายการอะไหล่ทั้งหมด:
-              </label>
+            <div class="hidden">
+              <label for="returnPartSelect">-</label>
               <select id="returnPartSelect" onchange="selectPartForReturn(this.value)" class="w-full p-3 font-semibold border-2 border-slate-300 rounded-xl bg-slate-50 focus:border-blue-600 focus:outline-none min-h-[48px]">
                 <option value="">-- เลือกอะไหล่ที่ต้องการคืน --</option>
               </select>
@@ -2433,7 +2494,6 @@
                   <th class="py-2.5 px-3 font-bold text-center">จำนวน</th>
                   <th class="py-2.5 px-3 font-bold">จุดนำส่งคืน 5ส</th>
                   <th class="py-2.5 px-3 font-bold text-center">ผลต่อสต็อก</th>
-                  <th class="py-2.5 px-3 font-bold text-center">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="returnLogTableBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
@@ -2468,14 +2528,6 @@
             <span>🖼️ ถ่ายรูปหรือเลือกรูป QR Code จากเครื่อง</span>
             <input type="file" accept="image/*" capture="environment" class="hidden" onchange="scanQrFromModalFile(event)" />
           </label>
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            <button type="button" onclick="simulateQrResult('BRG-6204-2RS')" class="bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2.5 px-2 rounded-lg text-xs border border-blue-200 min-h-[40px]">
-              จำลองสแกน BRG-6204-2RS
-            </button>
-            <button type="button" onclick="simulateQrResult('FIT-PU08-02')" class="bg-blue-50 hover:bg-blue-100 text-blue-900 font-bold py-2.5 px-2 rounded-lg text-xs border border-blue-200 min-h-[40px]">
-              จำลองสแกน FIT-PU08-02
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -2584,9 +2636,79 @@
       }
     ];
 
-    const DEFAULT_HISTORY = [];
+    const DEFAULT_HISTORY = [
+      {
+        id: "REQ-2026-001",
+        timestamp: "30/11/2026 09:15",
+        empId: "S-001",
+        userName: "อาจารย์อนาวิล เพ็ชรบูรนิล",
+        dept: "VSM3",
+        partId: "BRG-6204-2RS",
+        partName: "ตลับลูกปืนฝายาง 6204-2RS",
+        qty: 2,
+        unit: "ตลับ",
+        machine: "MC-VSM3-01 (เครื่องกลึง CNC-01)",
+        purpose: "ซ่อมด่วนเครื่องจักรขัดข้อง (Breakdown)",
+        status: "จ่ายของแล้ว"
+      },
+      {
+        id: "REQ-2026-002",
+        timestamp: "30/11/2026 10:40",
+        empId: "S-002",
+        userName: "นายพรประสิทธิ์ สีหไตร",
+        dept: "VSM3",
+        partId: "SEN-E3Z-D61",
+        partName: "โฟโต้เซนเซอร์ตรวจจับวัตถุ E3Z-D61",
+        qty: 1,
+        unit: "ตัว",
+        machine: "MC-VSM3-04 (สายพานลำเลียง Line-A)",
+        purpose: "เปลี่ยนอะไหล่สึกหรอตามสภาพ",
+        status: "อนุมัติ-รอจ่ายของ"
+      },
+      {
+        id: "REQ-2026-003",
+        timestamp: "30/11/2026 13:20",
+        empId: "S-003",
+        userName: "นางสาวเบญญาภา ละวะใจ",
+        dept: "VSM3",
+        partId: "BLT-M8X25-304",
+        partName: "น็อตหกเหลี่ยมสแตนเลส M8x25",
+        qty: 10,
+        unit: "ตัว",
+        machine: "MC-VSM3-02 (เครื่องกัด Milling-02)",
+        purpose: "บำรุงรักษาตามรอบ (Preventive Maintenance)",
+        status: "รอตรวจสอบ"
+      },
+      {
+        id: "REQ-2026-004",
+        timestamp: "29/11/2026 16:05",
+        empId: "S-002",
+        userName: "นายพรประสิทธิ์ สีหไตร",
+        dept: "VSM3",
+        partId: "WRN-HEX-SET",
+        partName: "ชุดประแจหกเหลี่ยมหัวบอล 1.5-10mm",
+        qty: 2,
+        unit: "ชุด",
+        machine: "งานซ่อมบำรุงทั่วไป (General PM)",
+        purpose: "ปรับปรุงเครื่องจักร / Kaizen",
+        status: "ไม่อนุมัติ"
+      }
+    ];
 
-    const DEFAULT_RETURNS = [];
+    const DEFAULT_RETURNS = [
+      {
+        id: "RET-2026-001",
+        timestamp: "30/11/2026 11:05",
+        empId: "S-001",
+        userName: "อาจารย์อนาวิล เพ็ชรบูรนิล",
+        partId: "BLT-M8X25-304",
+        partName: "น็อตหกเหลี่ยมสแตนเลส M8x25",
+        qty: 4,
+        unit: "ตัว",
+        dropTarget: "กล่องพักของคืนสีเหลือง (Quarantine Box)",
+        stockEffect: "รอสโตร์ตรวจคัดแยกก่อนเข้าตู้"
+      }
+    ];
 
 
     // -----------------------------------------------------------------------
@@ -2641,38 +2763,43 @@
       }
     }
 
-    function applyData(r) {
+    const APP_VERSION = "1.0.0";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const FRONT_API = "0.1";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
+    let dataVer = null, backendVer = "";
+    function updateVersionBadge() {
+      const el = document.getElementById("verBadge");
+      if (!el) return;
+      let t = "หน้าเว็บ v" + APP_VERSION + (backendVer ? " · หลังบ้าน v" + backendVer : "");
+      if (backendVer && backendVer.split(".").slice(0, 2).join(".") !== FRONT_API) t += " ⚠ เวอร์ชันไม่ตรงกัน กรุณารีเฟรชหน้า (Ctrl+F5)";
+      el.textContent = t;
+    }
+    updateVersionBadge();
+    async function loadAll(useSince) {
+      const r = await api("getAll", useSince && dataVer !== null ? { since: dataVer } : {});
+      if (!r.ok) { if (!r.network) showToast(r.error, "error"); return false; }
+      if (r.apiVersion) { backendVer = r.apiVersion; updateVersionBadge(); }
+      if (r.unchanged) return true;
+      dataVer = r.dataVersion === undefined ? null : r.dataVersion;
       parts = r.parts.map(withImg);
       historyLogs = r.history;
       returnLogs = r.returns;
-      if (r.emp && currentEmp) { currentEmp = r.emp; saveState(); }
-      try { localStorage.setItem("vsm3_live_cache", JSON.stringify({ e: currentEmp && currentEmp.id, p: r.parts, h: r.history, r: r.returns })); } catch (e) {}
-    }
-
-    async function loadAll() {
-      const r = await api("getAll", {});
-      if (!r.ok) { if (!r.network) showToast(r.error, "error"); return false; }
-      applyData(r);
+      window.__machines = r.machines || [];
       return true;
     }
-
-    // อุ่นเครื่องเซิร์ฟเวอร์ตั้งแต่เปิดหน้า (ลดอาการช้าตอนกดเข้าสู่ระบบครั้งแรก)
-    let prefetched = false;
-    if (LIVE) { try { fetch(API_URL, { method: "GET" }).catch(() => {}); } catch (e) {} }
 
     async function pollOnce() {
       if (!LIVE || !currentEmp || busy || document.hidden) return;
       const before = lastSig;
-      const ok = await loadAll();
+      const ok = await loadAll(true);
       if (!ok) return;
-      const sig = JSON.stringify([parts.map(p => [p.id, p.stock, p.min, p.max, p.name, p.location]), historyLogs.map(h => [h.id, h.status]), returnLogs.map(r => [r.id, r.status])]);
+      const sig = JSON.stringify([parts.map(p => [p.id, p.stock, p.min, p.max, p.name, p.location]), historyLogs.map(h => [h.id, h.status]), returnLogs.length]);
       if (sig === before) return;
       lastSig = sig;
       refreshPartDatalist();
       const shown = i => !document.getElementById("view-" + i).classList.contains("hidden");
       if (shown(2)) renderInventory();
       if (shown(3)) renderHistory();
-      if (shown(4)) { renderReturnableIssues(); renderReturnLogTable(); }
+      if (shown(4)) renderReturnLogTable();
     }
     function startPolling() {
       stopPolling();
@@ -2685,15 +2812,13 @@
     // -----------------------------------------------------------------------
     // 3. STATE MANAGEMENT
     // -----------------------------------------------------------------------
-    let parts = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3_parts_v2")) || DEFAULT_PARTS);
-    let historyLogs = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3_history_v2")) || DEFAULT_HISTORY);
-    let returnLogs = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3_returns_v2")) || DEFAULT_RETURNS);
-    let currentEmp = JSON.parse(localStorage.getItem("vsm3_active_emp")) || null;
+    let parts = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3cf_parts_v2")) || DEFAULT_PARTS);
+    let historyLogs = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3cf_history_v2")) || DEFAULT_HISTORY);
+    let returnLogs = LIVE ? [] : (JSON.parse(localStorage.getItem("vsm3cf_returns_v2")) || DEFAULT_RETURNS);
+    let currentEmp = JSON.parse(localStorage.getItem("vsm3cf_active_emp")) || null;
 
     let selectedIssuePartId = null;
     let selectedReturnPartId = null;
-    let selectedReturnIssueId = null;   // ใบเบิกที่กำลังคืน (ผูกการคืนกับใบเบิก)
-    let selectedReturnMax = 0;          // จำนวนที่ยังคืนได้ของใบเบิกนั้น
     let invCategoryFilter = "ทั้งหมด";
     let histUserFilter = "self";
     let histStatusFilter = "ทั้งหมด";
@@ -2703,17 +2828,17 @@
 
     function saveState() {
       if (LIVE) {
-        if (currentEmp) localStorage.setItem("vsm3_active_emp", JSON.stringify(currentEmp));
-        else localStorage.removeItem("vsm3_active_emp");
+        if (currentEmp) localStorage.setItem("vsm3cf_active_emp", JSON.stringify(currentEmp));
+        else localStorage.removeItem("vsm3cf_active_emp");
         return;
       }
-      localStorage.setItem("vsm3_parts_v2", JSON.stringify(parts));
-      localStorage.setItem("vsm3_history_v2", JSON.stringify(historyLogs));
-      localStorage.setItem("vsm3_returns_v2", JSON.stringify(returnLogs));
+      localStorage.setItem("vsm3cf_parts_v2", JSON.stringify(parts));
+      localStorage.setItem("vsm3cf_history_v2", JSON.stringify(historyLogs));
+      localStorage.setItem("vsm3cf_returns_v2", JSON.stringify(returnLogs));
       if (currentEmp) {
-        localStorage.setItem("vsm3_active_emp", JSON.stringify(currentEmp));
+        localStorage.setItem("vsm3cf_active_emp", JSON.stringify(currentEmp));
       } else {
-        localStorage.removeItem("vsm3_active_emp");
+        localStorage.removeItem("vsm3cf_active_emp");
       }
     }
 
@@ -2727,12 +2852,8 @@
       if (!LIVE) { showToast("ยังไม่ได้ตั้งค่า API_URL ในไฟล์ config.js", "error"); return; }
       if (busy || !rawCode) return;
       busy = true;
-      const btn = document.querySelector('button[onclick*="handleLogin"]');
-      const btnHtml = btn ? btn.innerHTML : "";
-      if (btn) { btn.disabled = true; btn.innerHTML = "กำลังเข้าสู่ระบบ..."; }
-      const r = await api("login", { empId: rawCode, withData: true });
+      const r = await api("login", { empId: rawCode });
       busy = false;
-      if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
       if (!r.ok) {
         if (r.network) showToast(r.error, "error"); else errBox.classList.remove("hidden");
         return;
@@ -2740,8 +2861,6 @@
       errBox.classList.add("hidden");
       currentEmp = r.emp;
       saveState();
-      applyData(r);
-      prefetched = true;
       enterMainApp();
       return;
 
@@ -2759,26 +2878,28 @@
     async function enterMainApp() {
       if (!currentEmp) return;
       if (LIVE) {
-        if (!prefetched) {
-          const v = await api("getAll", {});
-          if (v.ok) { applyData(v); }
-          else if (!v.network) {
-            currentEmp = null; saveState();
-            { document.getElementById("loginScreen").classList.remove("hidden"); document.documentElement.classList.remove("restoring"); }
-            document.getElementById("mainAppWrapper").classList.add("hidden");
-            showToast(v.error, "error");
-            return;
-          }
+        const v = await api("login", { empId: currentEmp.id });
+        if (v.ok) { currentEmp = v.emp; if (v.apiVersion) { backendVer = v.apiVersion; updateVersionBadge(); } saveState(); }
+        else if (!v.network) {
+          currentEmp = null; saveState();
+          document.documentElement.classList.remove("has-session");
+          document.getElementById("loginScreen").classList.remove("hidden");
+          document.getElementById("mainAppWrapper").classList.add("hidden");
+          showToast(v.error, "error");
+          return;
         }
-        prefetched = false;
+        await loadAll();
         lastSig = "";
       }
-      { document.getElementById("loginScreen").classList.add("hidden"); document.documentElement.classList.remove("restoring"); }
+      document.getElementById("loginScreen").classList.add("hidden");
       document.getElementById("mainAppWrapper").classList.remove("hidden");
+      document.documentElement.classList.remove("has-session");
 
       // Update Header Info (แผนก VSM3 + รหัส + ชื่อผู้เข้าใช้)
       document.getElementById("headerEmpIdBadge").innerText = currentEmp.id;
+      document.getElementById("headerDeptBadge").innerText = "แผนก " + (currentEmp.dept || "VSM3");
       document.getElementById("headerUserName").innerText = currentEmp.name + (isApprover() ? " • ผู้อนุมัติ" : "");
+      document.getElementById("adminLink").style.display = currentEmp.admin ? "inline-block" : "none";
       document.getElementById("issueAutoUserField").value = `${currentEmp.name} • รหัส ${currentEmp.id} • แผนก ${currentEmp.dept}`;
 
       refreshPartDatalist();
@@ -2790,14 +2911,13 @@
     function handleLogout() {
       stopPolling();
       closeQrScanner();
-      try { localStorage.removeItem("vsm3_live_cache"); } catch (e) {}
       currentEmp = null;
       saveState();
 
       document.getElementById("loginEmpInput").value = "";
       document.getElementById("loginErrorMsg").classList.add("hidden");
       document.getElementById("mainAppWrapper").classList.add("hidden");
-      { document.getElementById("loginScreen").classList.remove("hidden"); document.documentElement.classList.remove("restoring"); }
+      document.getElementById("loginScreen").classList.remove("hidden");
     }
 
     // -----------------------------------------------------------------------
@@ -2919,7 +3039,7 @@
       document.getElementById("issuePartLocText").innerText = part.location;
       document.getElementById("issuePartStockText").innerText = part.stock;
       document.getElementById("issuePartUnitText").innerText = part.unit;
-      document.getElementById("issuePartMaxText").innerText = part.max;
+      document.getElementById("issuePartMaxText").innerText = part.max >= 9999 ? "ไม่จำกัด" : part.max;
       document.getElementById("issuePartMaxUnitText").innerText = part.unit;
 
       const statusBadge = document.getElementById("issueStockStatusBadge");
@@ -2980,7 +3100,7 @@
       }
 
       if (qty > part.max) {
-        errorBox.innerText = `⛔ เกินโควตาเบิกสูงสุดต่อครั้ง (Max Limit: ${part.max} ${part.unit}/ครั้ง) ห้ามเบิกเกินกำหนด`;
+        errorBox.innerText = `⛔ เกินโควตาเบิกสูงสุดต่อครั้ง (Max Limit: ${part.max >= 9999 ? "ไม่จำกัด" : part.max} ${part.unit}/ครั้ง) ห้ามเบิกเกินกำหนด`;
         errorBox.classList.remove("hidden");
         confirmBtn.disabled = true;
         return;
@@ -3067,6 +3187,7 @@
     // -----------------------------------------------------------------------
     function setInvCategory(cat) {
       invCategoryFilter = cat;
+      invCatSig = "";
       document.querySelectorAll(".inv-cat-btn").forEach(btn => {
         if (btn.dataset.cat === cat) {
           btn.className = "inv-cat-btn bg-blue-800 text-white font-bold px-4 py-2 rounded-xl text-sm whitespace-nowrap transition shadow";
@@ -3077,16 +3198,33 @@
       renderInventory();
     }
 
+    let invCatSig = "";
+    function buildInvCategoryBar() {
+      const cnt = {};
+      parts.forEach(p => { const c = p.category || "ไม่ระบุ"; cnt[c] = (cnt[c] || 0) + 1; });
+      const cats = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b));
+      if (invCategoryFilter !== "ทั้งหมด" && !cnt[invCategoryFilter]) invCategoryFilter = "ทั้งหมด";
+      const sig = parts.length + "|" + cats.map(c => c + cnt[c]).join(",") + "|" + invCategoryFilter;
+      if (sig === invCatSig) return;
+      invCatSig = sig;
+      const btn = (c, n) => {
+        const on = c === invCategoryFilter;
+        return `<button type="button" onclick="setInvCategory(this.dataset.cat)" data-cat="${escapeHtml(c)}" class="inv-cat-btn ${on ? "bg-blue-800 text-white shadow" : "bg-slate-100 hover:bg-slate-200 text-slate-700"} font-bold px-3.5 py-2 rounded-xl text-sm whitespace-nowrap transition" style="min-height:40px">${escapeHtml(c)} <span style="opacity:.65;font-weight:600">${n}</span></button>`;
+      };
+      document.getElementById("invCategoryBar").innerHTML = btn("ทั้งหมด", parts.length) + cats.map(c => btn(c, cnt[c])).join("");
+    }
     function renderInventory() {
+      buildInvCategoryBar();
       const grid = document.getElementById("inventoryGrid");
       const query = document.getElementById("invSearchInput").value.trim().toLowerCase();
 
       const filtered = parts.filter(p => {
-        const matchCat = invCategoryFilter === "ทั้งหมด" || p.category === invCategoryFilter;
+        const matchCat = invCategoryFilter === "ทั้งหมด" || (p.category || "ไม่ระบุ") === invCategoryFilter;
         const matchQuery =
           !query ||
           p.id.toLowerCase().includes(query) ||
           p.name.toLowerCase().includes(query) ||
+          String(p.category || "").toLowerCase().includes(query) ||
           p.location.toLowerCase().includes(query);
         return matchCat && matchQuery;
       });
@@ -3136,7 +3274,7 @@
                     ${p.stock}
                   </span>
                   <span class="text-xs font-bold text-slate-500">
-                    ${p.unit} (Min:${p.min} / Max:${p.max})
+                    ${p.unit} (Min:${p.min} / Max:${p.max >= 9999 ? "ไม่จำกัด" : p.max})
                   </span>
                 </div>
                 <button type="button" onclick="goToIssuePart('${p.id}')" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm shadow transition">
@@ -3308,7 +3446,7 @@
       const csv = "\uFEFF" + rows.map(r => r.map(c => '"' + String(c ?? "").replace(/"/g,'""') + '"').join(",")).join("\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
-      a.download = "vsm3_issue_history.csv"; a.click();
+      a.download = "vsm3cf_issue_history.csv"; a.click();
     }
 
     async function updateHistoryStatus(reqId, newStatus) {
@@ -3359,63 +3497,105 @@
         select.value = selectedReturnPartId;
       }
 
-      renderReturnableIssues();
+      renderReturnList();
       renderReturnLogTable();
     }
 
-    // ยอดที่คืนไปแล้วของแต่ละใบเบิก (ไม่นับรายการคืนที่ถูกยกเลิก)
-    function returnedByIssue() {
-      const m = {};
-      returnLogs.forEach(r => {
-        if (r.issueId && r.status !== "ยกเลิก") m[r.issueId] = (m[r.issueId] || 0) + (Number(r.qty) || 0);
-      });
-      return m;
+
+    // ---- รายการค้างคืน (เฉพาะของที่ตัวเองเบิก, ภายใน 3 วัน, ยังไม่ปิดว่าใช้หมด) ----
+    const RETURN_DAYS = 3, RETURN_PAGE_SIZE = 5;
+    let returnPage = 1, usedConfirmId = null, usedConfirmTimer = null;
+    function issueAgeDays(ts) {
+      const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/.exec(String(ts || ""));
+      if (!m) return 0;
+      const t = Date.UTC(+m[3] - 543, +m[2] - 1, +m[1], +m[4] - 7, +m[5]);
+      return (Date.now() - t) / 86400000;
     }
-
-    // รายการเบิกของฉันที่ยังคืนได้ (คืนครบแล้วจะหายไปจากรายการ)
-    function renderReturnableIssues() {
-      const recentBox = document.getElementById("recentUserIssuesForReturn");
-      if (!recentBox) return;
-      const done = returnedByIssue();
-      const myIssues = historyLogs
-        .filter(h => currentEmp && h.empId === currentEmp.id && h.status !== "ไม่อนุมัติ")
-        .map(h => Object.assign({}, h, { left: (Number(h.qty) || 0) - (done[h.id] || 0) }))
-        .filter(h => h.left > 0)
-        .slice(0, 6);
-
-      if (myIssues.length === 0) {
-        recentBox.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl">ไม่มีรายการเบิกที่ค้างคืน</div>`;
-        return;
-      }
-      recentBox.innerHTML = myIssues
-        .map(h => {
-          const active = h.id === selectedReturnIssueId;
-          const partial = h.left < (Number(h.qty) || 0);
-          return `
-            <button type="button" onclick="selectPartForReturn('${escapeHtml(h.partId)}', ${h.left}, '${escapeHtml(h.id)}')" class="w-full text-left p-2.5 rounded-xl border ${active ? "border-amber-500 bg-amber-50" : "border-slate-200"} hover:border-amber-500 hover:bg-amber-50 flex items-center justify-between gap-2 transition">
-              <div>
-                <span class="text-[11px] font-bold text-slate-500">${escapeHtml(h.timestamp)} · ${escapeHtml(h.id)}</span>
-                <div class="font-extrabold text-slate-900 text-xs sm:text-sm">${escapeHtml(h.partId)} - ${escapeHtml(h.partName)}</div>
-                ${partial ? `<div class="text-[11px] font-bold text-amber-700">เบิก ${h.qty} · คืนแล้ว ${h.qty - h.left}</div>` : ""}
+    function returnableIssues() {
+      if (!currentEmp) return [];
+      const retByIssue = {};
+      returnLogs.forEach(r => { if (r.issueId && r.status !== "ยกเลิก") retByIssue[r.issueId] = (retByIssue[r.issueId] || 0) + (Number(r.qty) || 0); });
+      return historyLogs
+        .filter(h => h.empId === currentEmp.id && h.status !== "ไม่อนุมัติ" && h.status !== "ยกเลิก" && !h.usedAt && issueAgeDays(h.timestamp) <= RETURN_DAYS)
+        .map(h => Object.assign({}, h, { left: (Number(h.qty) || 0) - (retByIssue[h.id] || 0) }))
+        .filter(h => h.left > 0);
+    }
+    function renderReturnList() {
+      const box = document.getElementById("recentUserIssuesForReturn"), pager = document.getElementById("returnPager");
+      if (!box) return;
+      const list = returnableIssues();
+      const pages = Math.max(1, Math.ceil(list.length / RETURN_PAGE_SIZE));
+      if (returnPage > pages) returnPage = pages;
+      const shown = list.slice((returnPage - 1) * RETURN_PAGE_SIZE, returnPage * RETURN_PAGE_SIZE);
+      if (!list.length) {
+        box.innerHTML = `<div class="text-xs sm:text-sm text-slate-500 bg-slate-50 p-3 rounded-xl">ไม่มีรายการค้างคืน ✅</div>`;
+        if (selectedReturnIssueId) { selectedReturnPartId = null; selectedReturnIssueId = null; document.getElementById("returnSelectedPartBox").classList.add("hidden"); validateReturnForm(); }
+      } else {
+        box.innerHTML = shown.map(h => {
+          const sel = h.id === selectedReturnIssueId, conf = h.id === usedConfirmId;
+          const daysLeft = Math.max(0, Math.ceil(RETURN_DAYS - issueAgeDays(h.timestamp)));
+          return `<div class="flex items-stretch gap-1.5 w-full">
+            <button type="button" style="flex:1 1 auto;min-width:0" onclick="selectPartForReturn('${escapeHtml(h.partId)}', ${h.left}, '${escapeHtml(h.id)}')" class="text-left p-2.5 rounded-xl border-2 ${sel ? "border-amber-500 bg-amber-50" : "border-slate-200 hover:border-amber-500 hover:bg-amber-50"} flex items-center justify-between gap-2 transition">
+              <div style="min-width:0">
+                <span class="text-[11px] font-bold text-slate-500">${escapeHtml(h.timestamp)} · ${escapeHtml(h.id)} · เหลือเวลาคืน ${daysLeft} วัน</span>
+                <div class="font-extrabold text-slate-900 text-xs sm:text-sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(h.partId)} - ${escapeHtml(h.partName)}</div>
               </div>
-              <span class="bg-amber-200 text-amber-950 font-extrabold text-xs px-2.5 py-1 rounded-lg flex-shrink-0">
-                คืนได้ (${h.left})
-              </span>
+              <span class="bg-amber-200 text-amber-950 font-extrabold text-xs px-2.5 py-1 rounded-lg flex-shrink-0">ค้างคืน ${h.left}${h.left < h.qty ? " / " + h.qty : ""}</span>
             </button>
-          `;
-        })
-        .join("");
+            <button type="button" onclick="markIssueUsed('${escapeHtml(h.id)}')" style="flex:0 0 74px" class="used-btn rounded-xl text-[11px] font-extrabold leading-tight px-1 transition ${conf ? "bg-red-600 text-white" : "bg-slate-200 text-slate-700 hover:bg-slate-300"}">${conf ? "กดอีกครั้ง<br>เพื่อยืนยัน" : "ใช้หมด<br>แล้ว"}</button>
+          </div>`;
+        }).join("");
+      }
+      if (pages <= 1) { pager.innerHTML = list.length ? `<span class="text-[11px] text-slate-500">ทั้งหมด ${list.length} รายการ</span>` : ""; return; }
+      let html = `<button type="button" onclick="gotoReturnPage(${returnPage - 1})" ${returnPage === 1 ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 disabled:opacity-40">‹ ก่อนหน้า</button>`;
+      for (let i = 1; i <= pages; i++) html += `<button type="button" onclick="gotoReturnPage(${i})" class="min-w-[34px] px-2 py-1.5 rounded-lg text-xs font-extrabold ${i === returnPage ? "bg-blue-700 text-white" : "bg-slate-100 text-slate-700"}">${i}</button>`;
+      html += `<button type="button" onclick="gotoReturnPage(${returnPage + 1})" ${returnPage === pages ? "disabled" : ""} class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 disabled:opacity-40">ถัดไป ›</button>`;
+      html += `<span class="w-full text-center text-[11px] text-slate-500">หน้า ${returnPage}/${pages} · ทั้งหมด ${list.length} รายการ</span>`;
+      pager.innerHTML = html;
+    }
+    function gotoReturnPage(n) { returnPage = n; usedConfirmId = null; renderReturnList(); }
+    async function markIssueUsed(issueId) {
+      if (usedConfirmId !== issueId) {
+        usedConfirmId = issueId; clearTimeout(usedConfirmTimer);
+        usedConfirmTimer = setTimeout(() => { usedConfirmId = null; renderReturnList(); }, 4000);
+        renderReturnList(); return;
+      }
+      usedConfirmId = null; clearTimeout(usedConfirmTimer);
+      if (busy) return;
+      busy = true;
+      const r = await api("markUsed", { issueId: issueId });
+      busy = false;
+      if (!r.ok) { showToast("❌ " + r.error, "error"); renderReturnList(); return; }
+      const h = historyLogs.find(x => x.id === issueId); if (h) h.usedAt = r.usedAt;
+      if (selectedReturnIssueId === issueId) { selectedReturnPartId = null; selectedReturnIssueId = null; document.getElementById("returnSelectedPartBox").classList.add("hidden"); validateReturnForm(); }
+      renderReturnList();
+      lastUsedUndo = issueId;
+      showToast(`✅ ปิดใบเบิก ${issueId} ว่าใช้หมดแล้ว`, "success");
+      showUsedUndo(issueId);
+    }
+    let lastUsedUndo = null;
+    function showUsedUndo(issueId) {
+      const c = document.getElementById("toastContainer"); if (!c) return;
+      const d = document.createElement("div");
+      d.className = "bg-slate-900 text-white border-2 border-slate-700 px-4 py-3 rounded-xl shadow-2xl font-bold text-xs sm:text-sm pointer-events-auto flex items-center gap-3";
+      d.innerHTML = `<span>กดผิด?</span><button type="button" class="bg-amber-400 text-slate-900 px-3 py-1.5 rounded-lg font-extrabold">↩ เอากลับมา</button>`;
+      d.querySelector("button").onclick = async () => {
+        d.remove();
+        const r = await api("markUsed", { issueId: issueId, undo: true });
+        if (!r.ok) { showToast("❌ " + r.error, "error"); return; }
+        const h = historyLogs.find(x => x.id === issueId); if (h) h.usedAt = "";
+        renderReturnList(); showToast(`↩ เอา ${issueId} กลับมาในรายการค้างคืนแล้ว`, "info");
+      };
+      c.appendChild(d); setTimeout(() => d.remove(), 8000);
     }
 
+    let selectedReturnIssueId = null;
     function selectPartForReturn(partId, defaultQty = 1, issueId = null) {
       selectedReturnIssueId = issueId || null;
-      selectedReturnMax = issueId ? defaultQty : 0;
+      setTimeout(renderReturnList, 0);
       if (!partId) {
         selectedReturnPartId = null;
-        selectedReturnIssueId = null;
-        selectedReturnMax = 0;
         document.getElementById("returnSelectedPartBox").classList.add("hidden");
-        renderReturnableIssues();
         validateReturnForm();
         return;
       }
@@ -3437,7 +3617,6 @@
       document.getElementById("returnPartLoc").innerText = `พิกัดเดิมในตู้: ${part.location}`;
 
       updateReturn5SGuidance();
-      renderReturnableIssues();
       validateReturnForm();
     }
 
@@ -3462,9 +3641,7 @@
     function adjustReturnQty(delta) {
       const input = document.getElementById("returnQtyInput");
       let val = parseInt(input.value, 10) || 1;
-      val = Math.max(1, val + delta);
-      if (selectedReturnMax > 0) val = Math.min(val, selectedReturnMax);
-      input.value = val;
+      input.value = Math.max(1, val + delta);
     }
 
     function validateReturnForm() {
@@ -3480,26 +3657,22 @@
       const qty = parseInt(document.getElementById("returnQtyInput").value, 10) || 1;
       const condition = document.getElementById("returnConditionSelect").value;
       if (!part) return;
-      if (selectedReturnMax > 0 && qty > selectedReturnMax) {
-        showToast(`❌ ใบเบิกนี้คืนได้อีกไม่เกิน ${selectedReturnMax} ${part.unit}`, "error");
-        return;
-      }
 
       if (LIVE) {
         busy = true;
-        const btn = document.getElementById("confirmReturnBtn");
-        btn.disabled = true;
-        const r = await api("return", { partId: part.id, qty: qty, condition: condition, issueId: selectedReturnIssueId || "" });
+        const r = await api("return", Object.assign({ partId: part.id, qty: qty, condition: condition }, selectedReturnIssueId ? { issueId: selectedReturnIssueId } : {}));
         busy = false;
-        if (!r.ok) { validateReturnForm(); showToast("❌ " + r.error, "error"); return; }
+        if (!r.ok) { showToast("❌ " + r.error, "error"); return; }
         part.stock = r.part.stock;
         returnLogs.unshift(r.record);
         refreshPartDatalist();
         document.getElementById("chk5s1").checked = false;
         document.getElementById("chk5s2").checked = false;
         document.getElementById("chk5s3").checked = false;
-        selectPartForReturn("");
-        renderReturnLogTable();
+        selectedReturnPartId = null; selectedReturnIssueId = null;
+        document.getElementById("returnSelectedPartBox").classList.add("hidden");
+        validateReturnForm();
+        renderReturnTab();
         showToast(`✅ บันทึกการคืน ${part.id} (${qty} ${part.unit}) เรียบร้อย กรุณานำวางที่: ${r.record.dropTarget}`, "success");
         return;
       }
@@ -3531,11 +3704,8 @@
         partName: part.name,
         qty: qty,
         unit: part.unit,
-        condition: condition,
         dropTarget: dropTarget,
-        stockEffect: stockEffect,
-        issueId: selectedReturnIssueId || "",
-        status: "คืนแล้ว"
+        stockEffect: stockEffect
       });
 
       saveState();
@@ -3544,7 +3714,7 @@
       document.getElementById("chk5s1").checked = false;
       document.getElementById("chk5s2").checked = false;
       document.getElementById("chk5s3").checked = false;
-      selectPartForReturn("");
+      validateReturnForm();
       renderReturnLogTable();
 
       showToast(`✅ บันทึกการคืน ${part.id} (${qty} ${part.unit}) เรียบร้อย กรุณานำวางที่: ${dropTarget}`, "success");
@@ -3553,17 +3723,14 @@
     function renderReturnLogTable() {
       const tbody = document.getElementById("returnLogTableBody");
       if (returnLogs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">ยังไม่มีประวัติการคืนอะไหล่</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">ยังไม่มีประวัติการคืนอะไหล่</td></tr>`;
         return;
       }
 
       tbody.innerHTML = returnLogs
         .map(
-          r => {
-          const cancelled = r.status === "ยกเลิก";
-          const canCancel = !cancelled && currentEmp && (r.empId === currentEmp.id || isApprover());
-          return `
-          <tr class="hover:bg-slate-50 ${cancelled ? "opacity-60" : ""}">
+          r => `
+          <tr class="hover:bg-slate-50">
             <td class="py-2.5 px-3 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(r.timestamp)}</td>
             <td class="py-2.5 px-3 font-bold text-slate-800">${escapeHtml(r.userName)} (${escapeHtml(r.empId)})</td>
             <td class="py-2.5 px-3">
@@ -3574,51 +3741,10 @@
             <td class="py-2.5 px-3 text-center">
               <span class="bg-slate-100 text-slate-800 font-bold px-2.5 py-1 rounded-lg text-xs">${escapeHtml(r.stockEffect)}</span>
             </td>
-            <td class="py-2.5 px-3 text-center whitespace-nowrap" style="text-decoration:none">
-              ${cancelled
-                ? `<span class="bg-red-100 text-red-800 font-bold px-2.5 py-1 rounded-lg text-xs">ยกเลิกแล้ว</span>`
-                : canCancel
-                  ? `<button type="button" onclick="cancelReturn('${escapeHtml(r.id)}')" class="bg-white border border-red-300 text-red-700 hover:bg-red-50 font-bold px-2.5 py-1 rounded-lg text-xs">ยกเลิกการคืน</button>`
-                  : `<span class="text-slate-400 text-xs">-</span>`}
-            </td>
           </tr>
-        `;
-          }
+        `
         )
         .join("");
-    }
-
-    async function cancelReturn(id) {
-      const r = returnLogs.find(x => x.id === id);
-      if (!r || busy) return;
-      const msg = `ยกเลิกการคืน ${r.partId} จำนวน ${r.qty} ${r.unit} ใช่ไหม?` +
-        (r.condition === "sealed" ? `\nระบบจะหักสต็อกกลับ ${r.qty} ${r.unit}` : "");
-      if (!confirm(msg)) return;
-
-      if (!LIVE) {
-        const part = parts.find(p => p.id === r.partId);
-        if (part && r.condition === "sealed") part.stock = Math.max(0, part.stock - (Number(r.qty) || 0));
-        r.status = "ยกเลิก";
-        saveState();
-        refreshPartDatalist();
-        renderReturnableIssues();
-        renderReturnLogTable();
-        return;
-      }
-
-      busy = true;
-      const res = await api("cancelReturn", { returnId: id });
-      busy = false;
-      if (!res.ok) { showToast("❌ " + res.error, "error"); return; }
-      r.status = "ยกเลิก";
-      if (res.part) {
-        const p = parts.find(x => x.id === res.part.id);
-        if (p) p.stock = res.part.stock;
-      }
-      refreshPartDatalist();
-      renderReturnableIssues();
-      renderReturnLogTable();
-      showToast(`↩️ ยกเลิกการคืน ${r.partId} (${r.qty} ${r.unit}) แล้ว`, "success");
     }
 
     // -----------------------------------------------------------------------
@@ -3691,7 +3817,7 @@
 
     function handleQrScanSuccess(decodedText) {
       closeQrScanner();
-      const code = decodedText.trim();
+      const code = qrToPartId(decodedText);
       showToast(`📷 สแกนพบพาร์ต: ${code}`, "info");
 
       if (qrScanTargetMode === "issue") {
@@ -3700,7 +3826,9 @@
         document.getElementById("invSearchInput").value = code;
         setInvCategory("ทั้งหมด");
       } else if (qrScanTargetMode === "return") {
-        selectPartForReturn(code, 1);
+        const hit = returnableIssues().find(h => h.partId.toLowerCase() === code.trim().toLowerCase());
+        if (hit) selectPartForReturn(hit.partId, hit.left, hit.id);
+        else showToast(`ไม่มีรายการค้างคืนของพาร์ต ${code} (คืนได้เฉพาะของที่คุณเบิกภายใน 3 วัน)`, "error");
       }
     }
 
@@ -3735,20 +3863,164 @@
     // Initialize App on Load
     window.onload = function () {
       if (currentEmp && LIVE) {
-        let fromCache = false;
-        try { const c = JSON.parse(localStorage.getItem("vsm3_live_cache")); if (c && c.e === currentEmp.id && c.p) { applyData({ parts: c.p, history: c.h || [], returns: c.r || [] }); prefetched = true; fromCache = true; } } catch (e) {}
         enterMainApp();
-        if (fromCache) pollOnce();
       } else {
-        { document.getElementById("loginScreen").classList.remove("hidden"); document.documentElement.classList.remove("restoring"); }
+        document.getElementById("loginScreen").classList.remove("hidden");
         document.getElementById("mainAppWrapper").classList.add("hidden");
       }
     };
   </script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:") {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  window.addEventListener("load", () => Promise.resolve().catch(() => {}));
 }
 </script>
+<script>
+/* ===== part detail modal (added) ===== */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='.pd-card{cursor:pointer}#pdOv{position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,.78);display:none;align-items:center;justify-content:center;padding:12px}#pdOv.on{display:flex}#pdBox{background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative;font-family:inherit}#pdImgWrap{background:#f1f5f9;display:flex;align-items:center;justify-content:center;min-height:200px;border-radius:20px 20px 0 0}#pdImg{max-width:100%;max-height:55vh;object-fit:contain;display:block}#pdClose{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(15,23,42,.8);color:#fff;font-size:20px;cursor:pointer;z-index:2}#pdBody{padding:16px 18px 18px}#pdBody table{width:100%;border-collapse:collapse;font-size:14px}#pdBody td{padding:7px 0;word-break:break-word;overflow-wrap:anywhere;border-bottom:1px solid #e2e8f0;vertical-align:top}#pdBody td:first-child{color:#64748b;width:42%;font-weight:600}#pdAct{display:flex;gap:8px;margin-top:14px}#pdAct button{flex:1;padding:12px;border-radius:12px;border:0;font-weight:800;font-size:15px;cursor:pointer}#pdGo{background:#1d4ed8;color:#fff}#pdCl{background:#e2e8f0;color:#0f172a}.pd-badge{display:inline-block;padding:2px 10px;border-radius:8px;font-size:12px;font-weight:800}';
+  document.head.appendChild(css);
+  var ov=document.createElement('div');ov.id='pdOv';
+  ov.innerHTML='<div id="pdBox" role="dialog" aria-modal="true"><button id="pdClose" aria-label="ปิด">✕</button><a id="pdLink" target="_blank" rel="noopener" title="แตะเพื่อเปิดรูปเต็มขนาดในแท็บใหม่"><div id="pdImgWrap"><img id="pdImg" alt=""></div></a><div id="pdBody"><div id="pdCode" style="font-weight:800;color:#1e40af;font-size:15px"></div><h2 id="pdName" style="font-size:19px;font-weight:800;margin:2px 0 10px;color:#0f172a"></h2><table id="pdTbl"></table><div id="pdAct"><button id="pdGo">เบิกรายการนี้</button><button id="pdCl">ปิด</button></div></div></div>';
+  document.body.appendChild(ov);
+  var cur=null;
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function status(p){var s=Number(p.stock)||0,m=Number(p.min)||0;if(s<=0)return['หมดสต็อก','#fee2e2','#991b1b'];if(s<=m)return['ใกล้หมด (Min)','#fef3c7','#78350f'];return['ปกติ','#d1fae5','#065f46']}
+  var detCache={};
+  function setCell(id,v){var e=document.getElementById(id);if(e)e.innerHTML=v}
+  function fillDetail(d,err){
+    var dash='<span style="color:#94a3b8">-</span>';
+    if(err){['pdType','pdDraw','pdMach','pdSup','pdCost'].forEach(function(i){setCell(i,'<span style="color:#b91c1c">โหลดไม่สำเร็จ</span>')});return}
+    d=d||{};
+    setCell('pdType',d.type?esc(d.type):dash);
+    setCell('pdDraw',d.drawing?esc(d.drawing):dash);
+    setCell('pdMach',d.machine?esc(d.machine):dash);
+    setCell('pdSup',d.supplier?esc(d.supplier):dash);
+    setCell('pdCost',(d.unitCost===''||d.unitCost==null)?dash:Number(d.unitCost).toLocaleString('en-US')+' บาท');
+  }
+  function loadDetail(p){
+    if(detCache[p.id]){fillDetail(detCache[p.id].d);return}
+    var emp=(typeof currentEmp!=='undefined'&&currentEmp)?currentEmp.id:'';
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'detail',empId:emp,partId:p.id})})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(!j.ok)throw new Error(j.error||'error');
+        detCache[p.id]={d:j.detail};
+        if(cur&&cur.id===p.id)fillDetail(j.detail);
+      })
+      .catch(function(){if(cur&&cur.id===p.id)fillDetail(null,true)});
+  }
+  function open(p){
+    cur=p;var im=document.getElementById('pdImg'),lk=document.getElementById('pdLink');
+    if(p.img){im.style.display='block';im.src=p.img;im.alt=p.name||p.id;lk.href=p.img;lk.style.pointerEvents='auto'}
+    else{im.removeAttribute('src');im.style.display='none';lk.removeAttribute('href');lk.style.pointerEvents='none'}
+    document.getElementById('pdImgWrap').style.minHeight=p.img?'200px':'90px';
+    document.getElementById('pdImgWrap').setAttribute('data-noimg',p.img?'':'1');
+    document.getElementById('pdCode').textContent=p.id;
+    document.getElementById('pdName').textContent=p.name||'(ไม่มีชื่อ)';
+    var st=status(p);
+    var tb=document.getElementById('pdTbl');
+    function row(k,v,id){return '<tr><td>'+k+'</td><td'+(id?' id="'+id+'"':'')+'>'+v+'</td></tr>'}
+    var wait='<span style="color:#94a3b8">กำลังโหลด...</span>';
+    tb.innerHTML=
+      row('หมวดหมู่',esc(p.category||'-'))+
+      row('ประเภท (Type)',wait,'pdType')+
+      row('ตำแหน่งจัดเก็บ','📍 '+esc(p.location||'-'))+
+      row('คงเหลือ','<b style="font-size:18px">'+esc(p.stock)+'</b> '+esc(p.unit||'')+' &nbsp;<span class="pd-badge" style="background:'+st[1]+';color:'+st[2]+'">'+st[0]+'</span>')+
+      row('Min / Max',esc(p.min)+' / '+(p.max>=9999?'ไม่จำกัด':esc(p.max))+' '+esc(p.unit||''))+
+      row('Drawing No.',wait,'pdDraw')+
+      row('ใช้กับเครื่องจักร',wait,'pdMach')+
+      row('ผู้ขาย (Supplier)',wait,'pdSup')+
+      row('ราคาต่อหน่วย',wait,'pdCost');
+    loadDetail(p);
+    var go=document.getElementById('pdGo');go.disabled=(Number(p.stock)||0)<=0;go.style.opacity=go.disabled?'.45':'1';go.textContent=go.disabled?'หมดสต็อก — เบิกไม่ได้':'เบิกรายการนี้';
+    ov.classList.add('on');document.body.style.overflow='hidden';
+  }
+  function close(){ov.classList.remove('on');document.body.style.overflow='';cur=null}
+  document.getElementById('pdClose').onclick=close;document.getElementById('pdCl').onclick=close;
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)close()});
+  document.getElementById('pdGo').onclick=function(){var id=cur&&cur.id;close();if(id&&typeof goToIssuePart==='function')goToIssuePart(id)};
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#pdOv'))return;
+    if(e.target.closest('button,a,input,select,textarea'))return;
+    var card=e.target.closest('div.rounded-2xl');if(!card)return;
+    var go=card.querySelector('button[onclick^="goToIssuePart"]');if(!go)return;
+    var m=(go.getAttribute('onclick')||'').match(/goToIssuePart\('([^']+)'\)/);if(!m)return;
+    var p=(typeof parts!=='undefined'?parts:[]).find(function(x){return x.id===m[1]});
+    if(p)open(p);
+  });
+  /* mark cards as clickable */
+  new MutationObserver(function(){document.querySelectorAll('div.rounded-2xl').forEach(function(c){if(!c.classList.contains('pd-card')&&c.querySelector('button[onclick^="goToIssuePart"]'))c.classList.add('pd-card')})}).observe(document.body,{childList:true,subtree:true});
+  window.openPartDetail=function(id){var p=parts.find(function(x){return x.id===id});if(p)open(p)};
+})();
+
+</script>
+<script>
+
+function qrToPartId(t){
+  t=String(t||"").trim();
+  try{ if(/^https?:\/\//i.test(t)){ const u=new URL(t); const v=u.searchParams.get("p"); if(v) return v.trim(); } }catch(e){}
+  const m=/[?&]p=([^&#]+)/.exec(t); if(m){ try{return decodeURIComponent(m[1]).trim();}catch(e){return m[1].trim();} }
+  return t;
+}
+(function(){
+  let want=null; try{ want=new URLSearchParams(location.search).get("p"); }catch(e){}
+  if(!want) return;
+  want=want.trim();
+  try{ history.replaceState(null,"",location.pathname); }catch(e){}
+  try{ sessionStorage.setItem("vsm3cf_pending_part",want); }catch(e){}
+  let tries=0;
+  const t=setInterval(function(){
+    tries++;
+    if(typeof currentEmp!=="undefined" && currentEmp && typeof parts!=="undefined" && parts && parts.length){
+      clearInterval(t);
+      try{ sessionStorage.removeItem("vsm3cf_pending_part"); }catch(e){}
+      if(parts.some(function(p){return p.id.toLowerCase()===want.toLowerCase();})) goToIssuePart(want);
+      else showToast('ไม่พบรหัสพาร์ต "'+want+'" ในระบบ', "error");
+    } else if(tries===4 && !(typeof currentEmp!=="undefined" && currentEmp)){
+      try{ showToast("เข้าสู่ระบบก่อน แล้วระบบจะเปิดพาร์ต "+want+" ให้", "info"); }catch(e){}
+    }
+    if(tries>2400) clearInterval(t);   // รอได้ถึง ~12 นาที (เผื่อเวลาล็อกอิน)
+  },300);
+})();
+
+</script>
+<script>
+(function(){ // แถบโหมดทดสอบแบบสั้นบนมือถือ
+  function fit(){var b=document.getElementById('testBanner');if(!b)return;var v=document.getElementById('verBadge');var vt=v?v.outerHTML:'';
+    if(window.innerWidth<=640){ if(!b.dataset.full) b.dataset.full=b.innerHTML; b.innerHTML=vt; }
+    else if(b.dataset.full){ b.innerHTML=b.dataset.full; } }
+  fit(); window.addEventListener('resize',fit);
+})();
+</script>
+<script>
+
+(function(){ // ปุ่มเลือกด่วน: 6 พาร์ตที่เบิกบ่อยที่สุดจากประวัติ (ถ้ายังไม่มีประวัติ ใช้พาร์ตที่มีของ)
+  var last="";
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function render(){
+    if(typeof parts==="undefined"||!parts||!parts.length)return;
+    var hist=(typeof historyLogs!=="undefined"&&historyLogs)||[];
+    var sig=parts.length+"|"+hist.length+"|"+(hist[0]&&hist[0].id);
+    if(sig===last)return; last=sig;
+    var byId={};parts.forEach(function(p){byId[p.id]=p});
+    var cnt={};hist.forEach(function(h){if(byId[h.partId])cnt[h.partId]=(cnt[h.partId]||0)+1});
+    var ids=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,6), label="เบิกบ่อย:";
+    if(ids.length<3){ parts.filter(function(p){return p.stock>0&&ids.indexOf(p.id)<0}).slice(0,6-ids.length).forEach(function(p){ids.push(p.id)}); if(!Object.keys(cnt).length)label="เลือกด่วน:"; }
+    var box=document.getElementById("quickPicks"); if(!box)return;
+    if(!ids.length){box.classList.add("hidden");return}
+    box.innerHTML='<span class="text-xs font-bold text-slate-500 flex-shrink-0">'+label+'</span>'+ids.map(function(id){var p=byId[id];var nm=p.name.length>18?p.name.slice(0,18)+"…":p.name;
+      return '<button type="button" data-id="'+esc(id)+'" class="qpick text-xs bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold px-3 py-2 rounded-lg border border-slate-300 whitespace-nowrap transition" title="'+esc(p.name)+'">'+esc(id)+' <span class="font-semibold text-slate-500">('+esc(nm)+')</span></button>'}).join("");
+    box.classList.remove("hidden");
+  }
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".qpick");if(b)selectPartForIssue(b.getAttribute("data-id"))});
+  setInterval(render,2000); setTimeout(render,500);
+})();
+
+</script>
+<div id="verFoot" style="text-align:center;font:11px sans-serif;color:#94a3b8;padding:6px 0 90px"></div>
+<script>setInterval(function(){var v=document.getElementById("verBadge"),f=document.getElementById("verFoot");if(v&&f&&f.textContent!==v.textContent)f.textContent=v.textContent},2000)</script>
 </body>
 </html>
