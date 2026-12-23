@@ -223,16 +223,19 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 </section>
 
 <section id="t-mach" class="hide">
-  <div class="card"><h2>เครื่องจักร (ตัวเลือก "นำไปใช้กับเครื่องจักรใด" ในหน้าเบิก)</h2>
-    <div class="msg i">รายการนี้คือตัวเลือกในหน้าเบิก · ถ้ายังไม่มีเลย หน้าเบิกจะใช้รายการตัวอย่างเดิม · "งานซ่อมบำรุงทั่วไป (General PM)" จะต่อท้ายให้อัตโนมัติ</div>
-    <div id="mCount" class="sub" style="color:#64748b;margin-bottom:6px"></div>
+  <div class="card"><h2>เครื่องจักร (ปุ่มเลือก LINE → เครื่องจักร ในหน้าเบิก)</h2>
+    <div class="msg i">หน้าเบิก: กดเลือก LINE แล้วเลือกเครื่องจักรใน LINE นั้น · มีปุ่ม "งานทั่วไป (ไม่ระบุเครื่อง)" ให้อัตโนมัติ · ถ้ายังไม่มีเครื่องจักรเลย หน้าเบิกจะใช้รายการตัวอย่างเดิม</div>
+    <h3 style="margin:10px 0 4px">นำเข้าจาก Excel (2 คอลัมน์: LINE, ชื่อเครื่อง)</h3>
+    <div class="sub" style="color:#64748b">คัดลอกตารางรวมแถวหัว “LINE” และ “ชื่อเครื่อง” แล้ววาง · ลำดับในไฟล์ = ลำดับปุ่มในหน้าเบิก</div>
+    <textarea id="mBulk" placeholder="LINE&#9;ชื่อเครื่อง&#10;LINE A&#9;เครื่องกลึง CNC Okuma&#10;LINE A&#9;เครื่องเจียร&#10;LINE B&#9;เครื่องปั๊ม"></textarea>
+    <label><input type="checkbox" id="mOff" checked style="width:auto"> ปิดใช้งานเครื่องที่ไม่มีในรายการนี้ (เช่น เครื่องตัวอย่างเดิม)</label>
+    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mBulkPrev">ดูตัวอย่าง</button><button class="btn ok hide" id="mBulkGo">ยืนยันนำเข้า</button></div>
+    <div id="mBulkOut"></div>
+  </div>
+  <div class="card"><h2>เครื่องจักรที่ใช้งานอยู่ <span id="mCount" class="sub" style="color:#64748b;font-weight:600"></span></h2>
     <div id="mList"></div>
     <label>เพิ่มทีละเครื่อง</label>
-    <div class="row"><input id="mName" placeholder="เช่น MC-VSM3-01 (เครื่องกลึง CNC-01)"><button class="btn ok" id="mAdd" style="flex:0 0 auto">เพิ่ม</button></div>
-    <label style="margin-top:12px">หรือวางหลายเครื่องพร้อมกัน (บรรทัดละ 1 เครื่อง หรือคัดลอก 2 คอลัมน์ รหัส + ชื่อ จาก Excel)</label>
-    <textarea id="mBulk" placeholder="MC-VSM3-01&#9;เครื่องกลึง CNC-01&#10;MC-VSM3-02&#9;เครื่องกัด Milling-02&#10;MC-VSM4-01 เครื่องเจียร"></textarea>
-    <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="mBulkPrev">ดูตัวอย่าง</button><button class="btn ok hide" id="mBulkGo">ยืนยันเพิ่ม</button></div>
-    <div id="mBulkOut"></div>
+    <div class="row"><input id="mLine" list="mLines" placeholder="LINE เช่น LINE A" style="flex:0 0 160px"><datalist id="mLines"></datalist><input id="mName" placeholder="ชื่อเครื่อง"><button class="btn ok" id="mAdd" style="flex:0 0 auto">เพิ่ม</button></div>
   </div>
 </section>
 
@@ -307,6 +310,7 @@ let imgPrev={};
 let undoMM={},undoST={};
 try{undoMM=JSON.parse(localStorage.getItem("vsm3cf_adm_undomm")||"{}");undoST=JSON.parse(localStorage.getItem("vsm3cf_adm_undost")||"{}")}catch(e){}
 function saveUndo(){try{localStorage.setItem("vsm3cf_adm_undomm",JSON.stringify(undoMM));localStorage.setItem("vsm3cf_adm_undost",JSON.stringify(undoST))}catch(e){}}
+let machineList=[];
 let emp=null, parts=[], dataVer=null, counted={}, machines=[], employees=[], editingPart=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -331,7 +335,7 @@ async function init(){
   if(!emp.admin){deny("บัญชีนี้ไม่ใช่แอดมิน ("+emp.id+")");return}
   $("who").textContent=emp.name+" ("+emp.id+")";
   $("ver").textContent="หลังบ้าน v"+(r.apiVersion||"?");
-  parts=r.parts||[];dataVer=r.dataVersion;machines=r.machines||[];
+  parts=r.parts||[];dataVer=r.dataVersion;machines=r.machines||[];machineList=r.machineList||[];
   $("app").classList.remove("hide");
   fillCats();renderCount();
   api("adminImgPrev",{}).then(r=>{if(r&&r.ok){imgPrev=r.prev||{};renderCount()}});
@@ -341,7 +345,7 @@ async function init(){
 }
 async function reloadParts(){
   const r=await api("getAll",{});
-  if(r.ok&&!r.unchanged){parts=r.parts;dataVer=r.dataVersion;machines=r.machines||[]}
+  if(r.ok&&!r.unchanged){parts=r.parts;dataVer=r.dataVersion;machines=r.machines||[];machineList=r.machineList||[]}
   fillCats();
 }
 // ---------- tabs
@@ -872,8 +876,12 @@ $("iePreview").onclick=()=>{ieLast=null;empImport(false)};
 $("ieUpd").addEventListener("change",()=>{if($("ieResult").innerHTML){ieLast=null;empImport(false)}});
 // ---------- เครื่องจักร
 function renderMach(){
-  $("mCount").textContent=machines.length?"ใช้งานอยู่ "+machines.length+" เครื่อง":"";
-  $("mList").innerHTML=machines.map(m=>'<div class="item"><div class="info nm">'+esc(m)+'</div><button class="btn warn md" data-n="'+esc(m)+'">ปิดใช้งาน</button></div>').join("")||'<div class="sub">ยังไม่มีเครื่องจักร</div>';
+  const g={},order=[];
+  (machineList.length?machineList:machines.map(n=>({name:n,line:""}))).forEach(m=>{const l=m.line||"(ไม่มี LINE)";if(!g[l]){g[l]=[];order.push(l)}g[l].push(m)});
+  $("mCount").textContent=machines.length?"· "+machines.length+" เครื่อง ใน "+order.length+" LINE":"";
+  $("mLines").innerHTML=order.filter(l=>l[0]!=="(").map(l=>'<option value="'+esc(l)+'">').join("");
+  $("mList").innerHTML=order.map(l=>'<div style="margin:8px 0 4px;font-weight:800;color:#233e94">'+esc(l)+' <span class="sub" style="color:#64748b">'+g[l].length+' เครื่อง</span></div>'+
+    g[l].map(m=>'<div class="item"><div class="info nm">'+esc(m.line&&m.name.indexOf(m.line+" · ")===0?m.name.slice(m.line.length+3):m.name)+'</div><button class="btn warn md" data-n="'+esc(m.name)+'">ปิดใช้งาน</button></div>').join("")).join("")||'<div class="sub">ยังไม่มีเครื่องจักร</div>';
 }
 $("mList").addEventListener("click",async e=>{
   const b=e.target.closest(".md");if(!b)return;
@@ -882,41 +890,42 @@ $("mList").addEventListener("click",async e=>{
   if(!r.ok){toast(r.error);return}
   await reloadParts();renderMach();
 });
-function bulkMachNames(){
-  const out=[],seen=new Set(machines.map(m=>m.toUpperCase()));
-  splitTable($("mBulk").value).forEach(c0=>{
-    const c=c0.map(x=>x.trim()).filter(Boolean);if(!c.length)return;
-    if(/^(รหัส|code|machine|เครื่องจักร|ชื่อ)/i.test(c[0])&&out.length===0&&c0.length>1)return; // แถวหัวตาราง
-    let n=c.length>1?c[0]+" ("+c.slice(1).join(" ")+")":c[0];
-    n=n.replace(/\s+/g," ").slice(0,80);
-    const k=n.toUpperCase();
-    out.push({name:n,dup:seen.has(k)});seen.add(k);
+function machRows(){
+  const out=[];let li=0,ni=1,hdr=false;
+  splitTable($("mBulk").value.replace(/^\uFEFF/,"")).forEach(c0=>{
+    const c=c0.map(x=>x.trim());if(!c.join(""))return;
+    if(!hdr){const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
+      const a=low.findIndex(x=>x==="line"||x==="ไลน์"),b=low.findIndex(x=>x==="ชื่อเครื่อง"||x==="เครื่องจักร"||x==="ชื่อเครื่องจักร"||x==="machine"||x==="name");
+      if(a>=0&&b>=0){li=a;ni=b;hdr=true;return}}
+    out.push({line:c[li]||"",name:c[ni]||""});
   });
   return out;
 }
-$("mBulkPrev").onclick=()=>{
-  const l=bulkMachNames();
-  if(!l.length){$("mBulkOut").innerHTML='<div class="msg e">ไม่มีข้อมูล</div>';$("mBulkGo").classList.add("hide");return}
-  const add=l.filter(x=>!x.dup);
-  $("mBulkOut").innerHTML='<div class="msg i">จะเพิ่ม <b>'+add.length+'</b> เครื่อง'+(l.length-add.length?' · ซ้ำ/มีอยู่แล้ว '+(l.length-add.length)+' (ข้าม)':'')+'</div><table><tr><th>#</th><th>ชื่อที่จะแสดงในหน้าเบิก</th><th></th></tr>'+
-    l.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+(x.dup?'<span style="color:#94a3b8">ข้าม (ซ้ำ)</span>':'<b style="color:#16a34a">เพิ่ม</b>')+'</td></tr>').join("")+'</table>';
-  $("mBulkGo").classList.toggle("hide",!add.length);
-  $("mBulkGo").textContent="ยืนยันเพิ่ม "+add.length+" เครื่อง";
-};
-$("mBulkGo").onclick=async()=>{
-  const add=bulkMachNames().filter(x=>!x.dup);if(!add.length)return;
-  const b=$("mBulkGo");b.disabled=true;let ok=0,bad=[];
-  for(const x of add){b.textContent="กำลังเพิ่ม "+(ok+bad.length+1)+"/"+add.length+" …";const r=await api("adminUpsertMachine",{name:x.name,active:true});if(r.ok)ok++;else bad.push(x.name+": "+(r.error||"ผิดพลาด"));}
-  b.disabled=false;b.classList.add("hide");
-  $("mBulkOut").innerHTML='<div class="msg '+(bad.length?'e':'o')+'">เพิ่มแล้ว '+ok+' เครื่อง'+(bad.length?' · ไม่สำเร็จ: '+bad.map(esc).join("; "):'')+'</div>';
-  if(!bad.length)$("mBulk").value="";
-  await reloadParts();renderMach();
-};
+let mLast=null;
+async function machImport(commit){
+  const rows=mLast||machRows();
+  if(!rows.length){$("mBulkOut").innerHTML='<div class="msg e">ไม่มีข้อมูล</div>';return}
+  const r=await api("adminImportMachines",{rows,commit:!!commit,deactivateOthers:$("mOff").checked});
+  if(!r.ok){$("mBulkOut").innerHTML='<div class="msg e">'+esc(r.error||"ผิดพลาด")+'</div>';return}
+  if(r.committed){$("mBulkOut").innerHTML='<div class="msg o">นำเข้าแล้ว: ใหม่ '+r.summary.add+' · ปรับ '+r.summary.update+' · ปิดใช้งาน '+r.summary.off+'</div>';$("mBulkGo").classList.add("hide");mLast=null;$("mBulk").value="";await reloadParts();renderMach();return}
+  mLast=rows;const s=r.summary;
+  let h='<div class="msg i">'+s.lines+' LINE · ใหม่ <b>'+s.add+'</b> · ปรับ LINE/ลำดับ '+s.update+' · เหมือนเดิม '+s.same+(s.off?' · จะปิดใช้งาน <b>'+s.off+'</b>':'')+(s.bad?' · แถวผิด <b>'+s.bad+'</b> (ข้าม)':'')+'</div>';
+  if(r.bad.length)h+='<div class="msg e">'+r.bad.slice(0,20).map(b=>"แถว "+b.row+" "+esc(b.name||"")+" ("+esc(b.why)+")").join("; ")+'</div>';
+  const g={};r.items.forEach(it=>{(g[it.line]=g[it.line]||[]).push(it)});
+  h+=Object.keys(g).map(l=>'<div style="margin:6px 0 2px;font-weight:800;color:#233e94">'+esc(l)+'</div><div style="display:flex;flex-wrap:wrap;gap:4px">'+g[l].map(it=>'<span class="tag" style="'+(it.status==='new'?'background:#dcfce7;color:#166534':'')+'">'+esc(it.name.slice(l.length+3))+'</span>').join("")+'</div>').join("");
+  if(r.off.length)h+='<div class="msg e" style="margin-top:6px">จะปิดใช้งาน: '+r.off.map(esc).join(", ")+'</div>';
+  $("mBulkOut").innerHTML=h;
+  const can=r.items.length>0;$("mBulkGo").classList.toggle("hide",!can);$("mBulkGo").textContent="ยืนยันนำเข้า "+r.items.length+" เครื่อง";
+}
+$("mBulkPrev").onclick=()=>{mLast=null;machImport(false)};
+$("mOff").onchange=()=>{if($("mBulkOut").innerHTML)machImport(false)};
+$("mBulkGo").onclick=()=>{if(confirm("ยืนยันนำเข้าเครื่องจักร?"))machImport(true)};
 $("mAdd").onclick=async()=>{
-  const n=$("mName").value.trim();if(!n)return;
-  const r=await api("adminUpsertMachine",{name:n,active:true});
+  const n=$("mName").value.trim(),l=$("mLine").value.trim();if(!n)return;
+  if(!l&&!confirm("ไม่ได้ใส่ LINE — เครื่องนี้จะไม่ขึ้นในปุ่มเลือก LINE ต้องการเพิ่มต่อไหม?"))return;
+  const r=await api("adminUpsertMachine",{name:n,line:l,active:true});
   if(!r.ok){toast(r.error);return}
-  $("mName").value="";await reloadParts();renderMach();toast("เพิ่มแล้ว");
+  $("mName").value="";await reloadParts();renderMach();toast("เพิ่มแล้ว: "+r.name);
 };
 // ---------- พิมพ์ฉลาก QR
 const QR_SEL_KEY="vsm3cf_adm_qrsel";
