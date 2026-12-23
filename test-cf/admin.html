@@ -65,6 +65,31 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
   .qrsheet{break-after:page;page-break-after:always}
   .qrsheet:last-child{break-after:auto;page-break-after:auto}
 }
+.mm{flex-basis:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:#475569;padding-top:4px;border-top:1px dashed #e2e8f0}
+.mm input{width:70px;padding:6px;text-align:center;font-weight:700;min-height:34px}
+.mm .btn{padding:6px 10px;min-height:34px;font-size:13px}
+.low{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;background:#fee2e2;color:#991b1b;margin-left:4px}
+.item.lowi{border-color:#fca5a5;background:#fff7f7}
+#lowAlert{display:none;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:12px;padding:10px 14px;margin:10px 0;font-weight:700;cursor:pointer}
+.rp-presets{display:flex;gap:6px;flex-wrap:wrap}
+.rp-presets button{background:#e2e8f0;color:#0f172a}
+.rp-presets button.on{background:#233e94;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:10px 0}
+.kpi{background:#f1f5f9;border-radius:12px;padding:10px}
+.kpi b{display:block;font-size:22px;color:#233e94}
+.kpi span{font-size:12px;color:#475569}
+.kpi.red b{color:#dc2626}
+#rOut table td.n,#rOut table th.n,#printArea .rep td.n,#printArea .rep th.n{text-align:right}
+#rOut h3{margin:14px 0 6px}
+.rep{font-family:Sarabun,"Noto Sans Thai",Tahoma,sans-serif;color:#000;font-size:11pt}
+.rep h1{font-size:16pt;margin:0 0 2mm}
+.rep h3{font-size:12.5pt;margin:6mm 0 2mm}
+.rep table{width:100%;border-collapse:collapse;font-size:10pt}
+.rep th,.rep td{border:0.3mm solid #999;padding:1.2mm 2mm;text-align:left}
+.rep th{background:#e5e7eb}
+.rep .meta{font-size:10pt;color:#333}
+.rep .sign{display:flex;justify-content:space-around;margin-top:14mm;font-size:10pt}
+.rep tr{break-inside:avoid}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:12px 18px;border-radius:12px;z-index:50;max-width:90%;display:none}
 </style>
 </head>
@@ -80,9 +105,11 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
   <button data-t="emps">พนักงาน</button>
   <button data-t="mach">เครื่องจักร</button>
   <button data-t="qr">พิมพ์ QR</button>
+  <button data-t="report">สรุป / สั่งซื้อ</button>
   <button data-t="audit">ประวัติแก้ไข</button>
 </nav>
 <main>
+<div id="lowAlert"></div>
 
 <section id="t-count">
   <div class="card">
@@ -93,7 +120,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <input id="cSearch" placeholder="พิมพ์เพื่อค้นหา" autocomplete="off">
     <div class="row" style="margin-top:8px">
       <select id="cCat"><option value="">ทุกหมวด</option></select>
-      <select id="cFilter"><option value="">ทั้งหมด</option><option value="todo">ยังไม่ได้นับในรอบนี้</option><option value="done">นับแล้วในรอบนี้</option></select>
+      <select id="cFilter"><option value="">ทั้งหมด</option><option value="todo">ยังไม่ได้นับในรอบนี้</option><option value="done">นับแล้วในรอบนี้</option><option value="low">⚠ ถึงจุดสั่งซื้อ (≤ Min)</option><option value="nomin">ยังไม่ได้ตั้ง Min</option></select>
       <select id="cImg"><option value="">รูป: ทั้งหมด</option><option value="no">ไม่มีรูป</option><option value="yes">มีรูปแล้ว</option></select>
     </div>
     <div class="sub" id="cInfo" style="margin-top:6px;font-size:12px;color:#64748b"></div>
@@ -199,6 +226,28 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
   <div class="card"><h2>ตัวอย่างฉลาก</h2><div id="qPreview" style="overflow:auto"></div></div>
 </section>
 
+<section id="t-report" class="hide">
+  <div class="card">
+    <h2>สรุปการเบิก และของที่ต้องสั่งเพิ่ม</h2>
+    <div class="rp-presets" id="rPresets">
+      <button class="btn" data-p="today">วันนี้</button>
+      <button class="btn" data-p="yesterday">เมื่อวาน</button>
+      <button class="btn" data-p="week">สัปดาห์นี้</button>
+      <button class="btn" data-p="lastweek">สัปดาห์ก่อน</button>
+      <button class="btn" data-p="month">เดือนนี้</button>
+      <button class="btn" data-p="lastmonth">เดือนก่อน</button>
+    </div>
+    <div class="row" style="margin-top:8px;align-items:flex-end">
+      <div><label>ตั้งแต่วันที่</label><input type="date" id="rFrom"></div>
+      <div><label>ถึงวันที่</label><input type="date" id="rTo"></div>
+      <button class="btn" id="rGo">ดูสรุป</button>
+      <button class="btn ok" id="rPrint" disabled>🖨 พิมพ์สรุป</button>
+    </div>
+    <div class="sub" style="font-size:12px;color:#64748b;margin-top:6px">ไม่นับใบเบิกที่ "ไม่อนุมัติ" หรือ "ยกเลิก" · ของที่คืนสภาพดี (ยังไม่แกะซีล) หักออกจากยอดใช้จริง · จำนวนที่ควรสั่ง = เติมให้ถึง Max (ถ้าไม่ได้ตั้ง Max ใช้ Min×2)</div>
+  </div>
+  <div id="rOut"></div>
+</section>
+
 <section id="t-audit" class="hide">
   <div class="card"><h2>ประวัติการแก้ไขของแอดมิน (ล่าสุด 200 รายการ)</h2><button class="btn gray" id="aReload">โหลดใหม่</button>
     <div style="overflow-x:auto;margin-top:8px"><table id="aTable"></table></div></div>
@@ -254,12 +303,13 @@ async function reloadParts(){
 $("nav").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   [...$("nav").children].forEach(x=>x.classList.toggle("on",x===b));
-  ["count","import","parts","emps","mach","qr","audit"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.t));
+  ["count","import","parts","emps","mach","qr","report","audit"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==b.dataset.t));
   if(b.dataset.t==="emps")loadEmps();
   if(b.dataset.t==="mach")renderMach();
   if(b.dataset.t==="audit")loadAudit();
   if(b.dataset.t==="parts")renderPartList();
   if(b.dataset.t==="qr")renderQrList();
+  if(b.dataset.t==="report"&&!lastReport)runPreset("month");
 });
 // ---------- นับสต็อก
 function fillCats(){
@@ -280,17 +330,22 @@ function renderCount(){
     if(q&&!((p.id+" "+p.name+" "+p.location).toLowerCase().includes(q)))return false;
     if(f==="done"&&!doneSet(p.id))return false;
     if(f==="todo"&&doneSet(p.id))return false;
+    if(f==="low"&&!isLow(p))return false;
+    if(f==="nomin"&&Number(p.min)>0)return false;
     if(im==="no"&&p.img)return false;
     if(im==="yes"&&!p.img)return false;
     return true;
   });
   const total=parts.length,nd=parts.filter(p=>doneSet(p.id)).length,ni=parts.filter(p=>!p.img).length;
-  $("cInfo").textContent="นับแล้วในรอบนี้ "+nd+" / "+total+" รายการ · ไม่มีรูป "+ni+" รายการ · แสดง "+Math.min(list.length,60)+" จาก "+list.length;
+  $("cInfo").textContent="นับแล้วในรอบนี้ "+nd+" / "+total+" รายการ · ไม่มีรูป "+ni+" รายการ · ถึงจุดสั่งซื้อ "+parts.filter(isLow).length+" รายการ · แสดง "+Math.min(list.length,60)+" จาก "+list.length;
+  updLowAlert();
   $("cList").innerHTML=list.slice(0,60).map(p=>
-    '<div class="item'+(doneSet(p.id)?' done':'')+'" data-id="'+esc(p.id)+'">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div>'+
-    '<div class="sub">'+esc(p.location||"-")+' · ในระบบ <b>'+esc(p.stock)+'</b> '+esc(p.unit)+(doneSet(p.id)?' · ✓ นับแล้ว':'')+'</div></div>'+
+    '<div class="item'+(doneSet(p.id)?' done':'')+(isLow(p)?' lowi':'')+'" data-id="'+esc(p.id)+'">'+(p.img?'<img class="th" loading="lazy" src="'+esc(p.img)+'" alt="">':'<div class="noimg">ไม่มี<br>รูป</div>')+'<div class="info"><div class="nm">'+esc(p.id)+' · '+esc(p.name)+'</div>'+
+    '<div class="sub">'+esc(p.location||"-")+' · ในระบบ <b>'+esc(p.stock)+'</b> '+esc(p.unit)+(doneSet(p.id)?' · ✓ นับแล้ว':'')+(isLow(p)?'<span class="low">⚠ ควรสั่ง '+reorderQty(p)+' '+esc(p.unit)+'</span>':'')+'</div></div>'+
     '<input class="cnt" type="number" min="0" inputmode="numeric" placeholder="นับได้" value="'+(doneSet(p.id)?esc(p.stock):'')+'">'+
-    '<button class="btn cam" title="ถ่าย/เปลี่ยนรูป">📷</button><button class="btn ok sv">บันทึก</button></div>').join("")||'<div class="card">ไม่พบรายการ</div>';
+    '<button class="btn cam" title="ถ่าย/เปลี่ยนรูป">📷</button><button class="btn ok sv">บันทึก</button>'+
+    '<div class="mm">จุดสั่งซื้อ Min <input class="mn" type="number" min="0" inputmode="numeric" value="'+(Number(p.min)>0?esc(p.min):'')+'" placeholder="-"> Max <input class="mx" type="number" min="0" inputmode="numeric" value="'+esc(p.maxStock)+'" placeholder="-"><button class="btn gray svmm">บันทึก Min/Max</button>'+
+    '<span style="margin-left:auto">'+(Number(p.min)>0?'เหลือ ≤ '+esc(p.min)+' จะแจ้งเตือน':'ยังไม่ได้ตั้ง Min')+'</span></div></div>').join("")||'<div class="card">ไม่พบรายการ</div>';
 }
 ["cSearch","cCat","cFilter","cImg","cReason"].forEach(i=>$(i).addEventListener("input",renderCount));
 $("cList").addEventListener("click",async e=>{
@@ -306,6 +361,97 @@ $("cList").addEventListener("click",async e=>{
   counted[id]=reasonVal();try{localStorage.setItem("vsm3cf_adm_counted",JSON.stringify(counted))}catch(e){}
   toast("บันทึกแล้ว: "+id+" = "+v);renderCount();
 });
+// ---------- Min / Max (จุดสั่งซื้อ)
+function isLow(p){return Number(p.min)>0&&Number(p.stock)<=Number(p.min)}
+function reorderQty(p){if(!isLow(p))return 0;const mx=Number(p.maxStock);const t=mx>0?mx:Number(p.min)*2;return Math.max(t-Number(p.stock),0)}
+function updLowAlert(){
+  const n=parts.filter(isLow).length,el=$("lowAlert");
+  if(!el)return;
+  if(n){el.style.display="block";el.innerHTML="⚠ มีอะไหล่ถึงจุดสั่งซื้อ (คงเหลือ ≤ Min) <b>"+n+"</b> รายการ — กดเพื่อดูรายการที่ต้องสั่ง";}
+  else el.style.display="none";
+}
+$("lowAlert").addEventListener("click",()=>{[...$("nav").children].find(b=>b.dataset.t==="report").click();});
+$("cList").addEventListener("click",async e=>{
+  const b=e.target.closest(".svmm");if(!b)return;
+  const it=b.closest(".item"),id=it.dataset.id,mn=it.querySelector(".mn").value.trim(),mx=it.querySelector(".mx").value.trim();
+  if(mn!==""&&!/^\d+$/.test(mn)||mx!==""&&!/^\d+$/.test(mx)){toast("Min / Max ต้องเป็นจำนวนเต็ม ≥ 0");return}
+  if(mx!==""&&Number(mx)<Number(mn||0)){toast("Max ต้องมากกว่าหรือเท่ากับ Min");return}
+  b.disabled=true;
+  const r=await api("adminSetMinMax",{partId:id,min:mn===""?0:Number(mn),maxStock:mx});
+  b.disabled=false;
+  if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
+  const p=parts.find(x=>x.id===id);if(p){p.min=r.part.min;p.maxStock=r.part.maxStock}
+  toast("บันทึก Min/Max แล้ว: "+id+" (Min "+r.part.min+(r.part.maxStock!==""?" / Max "+r.part.maxStock:"")+")");renderCount();
+});
+// ---------- สรุป / สั่งซื้อ
+let lastReport=null;
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const thDate=s=>{const [y,m,d]=s.split("-").map(Number);return d+"/"+m+"/"+(y+543)};
+function presetRange(k){
+  const t=new Date();t.setHours(0,0,0,0);const d=new Date(t);
+  const mon=x=>{const y=new Date(x);const w=(y.getDay()+6)%7;y.setDate(y.getDate()-w);return y};
+  if(k==="today")return [t,t];
+  if(k==="yesterday"){d.setDate(d.getDate()-1);return [d,d]}
+  if(k==="week")return [mon(t),t];
+  if(k==="lastweek"){const a=mon(t);a.setDate(a.getDate()-7);const b=new Date(a);b.setDate(b.getDate()+6);return [a,b]}
+  if(k==="month")return [new Date(t.getFullYear(),t.getMonth(),1),t];
+  if(k==="lastmonth")return [new Date(t.getFullYear(),t.getMonth()-1,1),new Date(t.getFullYear(),t.getMonth(),0)];
+}
+const PRESET_NAME={today:"วันนี้",yesterday:"เมื่อวาน",week:"สัปดาห์นี้",lastweek:"สัปดาห์ก่อน",month:"เดือนนี้",lastmonth:"เดือนก่อน"};
+let rLabel="";
+function runPreset(k){
+  const [a,b]=presetRange(k);$("rFrom").value=ymd(a);$("rTo").value=ymd(b);
+  [...$("rPresets").children].forEach(x=>x.classList.toggle("on",x.dataset.p===k));
+  rLabel=PRESET_NAME[k];loadReport();
+}
+$("rPresets").addEventListener("click",e=>{const b=e.target.closest("button");if(b)runPreset(b.dataset.p)});
+$("rGo").addEventListener("click",()=>{[...$("rPresets").children].forEach(x=>x.classList.remove("on"));rLabel="";loadReport()});
+["rFrom","rTo"].forEach(i=>$(i).addEventListener("change",()=>{[...$("rPresets").children].forEach(x=>x.classList.remove("on"));rLabel=""}));
+function rangeText(r){return (rLabel?rLabel+" · ":"")+(r.from===r.to?thDate(r.from):thDate(r.from)+" – "+thDate(r.to))}
+async function loadReport(){
+  const from=$("rFrom").value,to=$("rTo").value;
+  if(!from||!to){toast("กรุณาเลือกวันที่ให้ครบ");return}
+  if(from>to){toast("วันเริ่มต้องไม่อยู่หลังวันสิ้นสุด");return}
+  $("rOut").innerHTML='<div class="card">กำลังสรุป…</div>';$("rPrint").disabled=true;
+  const r=await api("adminReport",{from,to});
+  if(!r.ok){$("rOut").innerHTML='<div class="card msg e">'+esc(r.error||"ดึงรายงานไม่สำเร็จ")+'</div>';return}
+  lastReport=r;window.__lastReport=r;$("rPrint").disabled=false;
+  // อัปเดต stock/min ในหน้านี้ให้ตรงด้วย
+  $("rOut").innerHTML=reportHtml(r,false);
+}
+function reportHtml(r,forPrint){
+  const T=r.totals,n=v=>'<td class="n">'+esc(v)+'</td>';
+  const kp=forPrint?'<table style="margin-bottom:3mm"><tr><th>ใบเบิก</th><th>จำนวนชิ้นที่เบิก</th><th>พาร์ตที่ถูกเบิก</th><th>ผู้เบิก</th><th>การคืน</th><th>ต้องสั่งเพิ่ม</th></tr><tr>'+
+      [T.records,T.qty,T.parts,T.people,T.returns,T.reorderCount].map(v=>'<td>'+v+'</td>').join("")+'</tr></table>'
+    :'<div class="kpis">'+[[T.records,"ใบเบิก"],[T.qty,"ชิ้นที่เบิกออก"],[T.parts,"พาร์ตที่ถูกเบิก"],[T.people,"ผู้เบิก (คน)"],[T.returns,"รายการคืน"],[T.reorderCount,"พาร์ตต้องสั่งเพิ่ม",1]]
+      .map(k=>'<div class="kpi'+(k[2]&&k[0]?' red':'')+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("")+'</div>';
+  const pr=r.parts.length?'<table><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th class="n">ครั้ง</th><th class="n">เบิก</th><th class="n">คืนสภาพดี</th><th class="n">ใช้จริง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th></tr>'+
+      r.parts.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.partId)+'</td><td>'+esc(x.partName)+'</td>'+n(x.times)+n(x.issued)+n(x.returnedGood||"-")+'<td class="n"><b>'+esc(x.netOut)+'</b></td>'+n(x.stock==null?"-":x.stock)+n(x.min||"-")+n(x.max===""?"-":x.max)+'<td class="n"'+(x.reorder?' style="color:#dc2626;font-weight:800"':'')+'>'+(x.reorder||"-")+'</td><td>'+esc(x.unit)+'</td></tr>').join("")+'</table>'
+    :'<div class="sub">ไม่มีการเบิกในช่วงนี้</div>';
+  const ro=r.reorder.length?'<table><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th>ตำแหน่ง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ใช้ไปในช่วงนี้</th><th class="n">จำนวนที่ควรสั่ง</th><th>หน่วย</th>'+(forPrint?'<th>สั่งจริง</th>':'')+'</tr>'+
+      r.reorder.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.partId)+'</td><td>'+esc(x.partName)+'</td><td>'+esc(x.location||"-")+'</td>'+n(x.stock)+n(x.min)+n(x.max===""?"-":x.max)+n(x.usedInRange||"-")+'<td class="n"><b>'+esc(x.qty)+'</b></td><td>'+esc(x.unit)+'</td>'+(forPrint?'<td style="width:18mm"></td>':'')+'</tr>').join("")+'</table>'
+    :'<div class="sub">ไม่มีพาร์ตที่ถึงจุดสั่งซื้อ'+(T.noMinCount?' (มี '+T.noMinCount+' พาร์ตที่ยังไม่ได้ตั้ง Min จึงยังไม่ถูกเตือน)':'')+'</div>';
+  const em=r.employees.length?'<table><tr><th>#</th><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th class="n">ครั้ง</th><th class="n">ชิ้น</th></tr>'+
+      r.employees.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(x.empId)+'</td><td>'+esc(x.name)+'</td><td>'+esc(x.dept||"")+'</td>'+n(x.times)+n(x.qty)+'</tr>').join("")+'</table>':'<div class="sub">-</div>';
+  const de=r.issues.length?'<table><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>พาร์ต</th><th class="n">จำนวน</th><th>เครื่องจักร</th><th>สถานะ</th></tr>'+
+      r.issues.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td>'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td><td>'+esc(x.status)+'</td></tr>').join("")+'</table>':'<div class="sub">-</div>';
+  const sec=(t,b)=>forPrint?'<h3>'+t+'</h3>'+b:'<div class="card"><h3 style="margin-top:0">'+t+'</h3><div style="overflow-x:auto">'+b+'</div></div>';
+  const now=new Date();
+  const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออะไหล่ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
+    '<div class="card"><b>ช่วง: '+esc(rangeText(r))+'</b>'+kp.replace('<div class="kpis">','<div class="kpis">')+'</div>';
+  return head+(forPrint?kp:'')+
+    sec("1) ของที่ต้องสั่งเพิ่ม (คงเหลือถึงจุดสั่งซื้อ ณ ตอนนี้)",ro)+
+    sec("2) สรุปการเบิกรายพาร์ต (เรียงจากใช้มากไปน้อย)",pr)+
+    sec("3) สรุปรายผู้เบิก",em)+
+    sec("4) รายละเอียดใบเบิก"+(r.issues.length>=500?" (500 รายการล่าสุด)":""),de)+
+    (forPrint?'<div class="sign"><div>ผู้จัดทำ ....................................<br><br>(.........................................)</div><div>ผู้ตรวจสอบ / อนุมัติสั่งซื้อ ....................................<br><br>(.........................................)</div></div>':'');
+}
+$("rPrint").addEventListener("click",()=>{
+  if(!lastReport)return;
+  $("printArea").innerHTML='<style>@page{size:A4;margin:12mm 10mm}</style><div class="rep">'+reportHtml(lastReport,true)+'</div>';
+  setTimeout(()=>window.print(),50);
+});
+window.addEventListener("afterprint",()=>{ if($("printArea").querySelector(".rep"))$("printArea").innerHTML=""; });
 // ---------- ถ่ายรูป / อัปรูป
 let camPart=null;
 $("cList").addEventListener("click",e=>{
