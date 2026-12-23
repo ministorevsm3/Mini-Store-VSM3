@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>แอดมิน · Mini Store VSM3</title>
-<link rel="icon" href="../icon.svg">
+<link rel="icon" href="ministore-icon.svg">
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:#f1f5f9;color:#0f172a;font-size:15px}
-header{background:#1e293b;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{background:linear-gradient(100deg,#0d1735 0%,#14245a 45%,#1d3484 80%,#233e94 100%);border-bottom:3px solid #f5b51c;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 header h1{font-size:16px;margin:0;flex:1}
+header .co{background:#fff;border-radius:8px;padding:5px 9px;display:flex}header .co img{height:16px}
+@media(max-width:520px){header h1{font-size:14px}header .co img{height:11px}}
 header a{color:#fbbf24;text-decoration:none;font-weight:700;font-size:14px}
 #banner{background:#f97316;color:#fff;text-align:center;font:700 12px sans-serif;padding:4px 8px}
 nav{display:flex;gap:4px;padding:8px;overflow-x:auto;background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:5}
@@ -68,7 +70,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 </head>
 <body>
 <div id="banner">โหมดทดสอบ · หน้าแอดมิน (หลังบ้าน Cloudflare) · <span id="ver"></span></div>
-<header><h1>⚙ แอดมิน · Mini Store VSM3</h1><span id="who"></span><a href="./">← กลับหน้าเบิกของ</a></header>
+<header><img src="ministore-icon.svg" alt="" style="width:34px;height:34px;border-radius:9px"><h1>⚙ แอดมิน · Mini Store VSM3</h1><span class="co"><img src="tenneco-logo.png" alt="Tenneco"></span><span id="who"></span><a href="./">← กลับหน้าเบิกของ</a></header>
 <div id="denied" class="hide"><main><div class="card"><div class="msg e" id="deniedMsg"></div><a href="./">กลับหน้าเบิกของ</a></div></main></div>
 <div id="app" class="hide">
 <nav id="nav">
