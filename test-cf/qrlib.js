@@ -1259,4 +1259,5 @@ module.exports = QRCode;
 return module.exports;})();
 var QRCode=__m["index"],EC=__m["QRErrorCorrectLevel"];
 window.makeQrSvg=function(text,ecl){var q=new QRCode(-1,EC[ecl||"M"]);q.addData(unescape(encodeURIComponent(text)));q.make();var n=q.getModuleCount(),m=4,s=n+m*2,p="";for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))p+="M"+(c+m)+" "+(r+m)+"h1v1h-1z";return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+p+'" fill="#000"/></svg>';};
+window.makeQrMatrix=function(text,ecl){var q=new QRCode(-1,EC[ecl||"M"]);q.addData(unescape(encodeURIComponent(text)));q.make();var n=q.getModuleCount(),m=[];for(var r=0;r<n;r++){var row=[];for(var c=0;c<n;c++)row.push(q.isDark(r,c));m.push(row);}return m;};
 })();
