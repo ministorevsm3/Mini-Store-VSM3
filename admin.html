@@ -230,6 +230,10 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <label><input type="checkbox" id="eAdmin" style="width:auto"> เป็นแอดมิน</label>
     <label><input type="checkbox" id="eActive" checked style="width:auto"> ใช้งานอยู่ (เอาออกเมื่อลาออก/ย้ายแผนก)</label>
     <div class="row" style="margin-top:10px"><button class="btn ok" id="eSave">บันทึก</button><button class="btn gray" id="eCancel">ยกเลิก</button></div>
+    <div id="eDelBox" class="hide" style="margin-top:16px;padding-top:12px;border-top:1px dashed #fecaca">
+      <button class="btn" id="eDel" style="background:#dc2626;color:#fff">🗑 ลบพนักงานคนนี้</button>
+      <div class="sub" style="margin-top:6px">ใช้เมื่อพนักงานลาออก · ประวัติการเบิก/คืนเดิมยังอยู่ครบ · ถ้าแค่พักชั่วคราว ให้เอาติ๊ก "ใช้งานอยู่" ออกแทน</div>
+    </div>
   </div>
 </section>
 
@@ -828,6 +832,7 @@ function openEmp(x){
   $("eForm").classList.remove("hide");$("eTitle").textContent=x?"แก้ไข "+x.id:"เพิ่มพนักงาน";
   $("eId").value=x?x.id:"";$("eId").disabled=!!x;$("eIdWarn").classList.add("hide");editingEmp=x?x.id:null;$("eName").value=x?x.name:"";$("eDept").value=x?x.dept:"VSM3";
   $("eRole").value=x?x.role:"user";$("eAdmin").checked=!!(x&&x.admin);$("eActive").checked=x?x.active:true;
+  $("eDelBox").classList.toggle("hide",!x||String(x.id).toUpperCase()===String(emp.id).toUpperCase());
   $("eForm").scrollIntoView({behavior:"smooth"});
 }
 $("eList").addEventListener("click",e=>{const b=e.target.closest(".ee");if(b)openEmp(employees.find(x=>x.id===b.dataset.id))});
@@ -852,6 +857,18 @@ async function saveEmp(overwrite){
   toast(overwrite?"เขียนทับ "+r.id+" แล้ว":"บันทึกแล้ว");$("eForm").classList.add("hide");loadEmps();
 }
 $("eSave").onclick=()=>saveEmp(false);
+$("eDel").onclick=async()=>{
+  const x=employees.find(e=>e.id===editingEmp);if(!x)return;
+  if(!confirm("ลบพนักงาน "+x.id+" · "+x.name+" ออกจากระบบ?\n\n• คนนี้จะเข้าระบบไม่ได้อีก\n• ประวัติการเบิก/คืนเดิมยังอยู่ครบ (ไม่หาย)\n• กู้คืนต้องเพิ่มพนักงานใหม่ด้วยรหัสเดิม"))return;
+  const typed=prompt("ยืนยันอีกครั้ง: พิมพ์รหัส "+x.id+" เพื่อลบ");
+  if(typed==null){toast("ยกเลิกแล้ว");return}
+  if(typed.trim().toUpperCase()!==String(x.id).toUpperCase()){toast("รหัสไม่ตรง ยังไม่ได้ลบ",3500);return}
+  $("eDel").disabled=true;
+  const r=await api("adminDeleteEmployee",{id:x.id});$("eDel").disabled=false;
+  if(!r.ok){toast(r.error||"ลบไม่สำเร็จ",4500);return}
+  toast("ลบ "+r.id+" · "+r.name+" แล้ว"+(r.pending?" (มีใบเบิกรออนุมัติค้าง "+r.pending+" ใบ ยังอนุมัติ/ไม่อนุมัติได้ตามปกติ)":""),4500);
+  $("eForm").classList.add("hide");editingEmp=null;loadEmps();
+};
 // ---------- นำเข้าพนักงานหลายคน
 const EMP_COLS={id:["รหัสพนักงาน","รหัส","รหัสพนง","รหัสพนง.","code","id","empid","employeeid","employeecode","emp","no.","เลขที่พนักงาน"],
   prefix:["คำนำหน้า","คำนำหน้าชื่อ","title","prefix"],
