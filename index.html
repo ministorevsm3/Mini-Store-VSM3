@@ -2114,7 +2114,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
             <!-- QR Camera & Image Scan Buttons -->
             <div class="lg:col-span-5 space-y-1.5">
-              <label class="block text-xs sm:text-sm font-bold text-slate-700">สแกน QR Code หน้ากล่องอะไหล่</label>
+              <label class="block text-xs sm:text-sm font-bold text-slate-700">สแกน QR Code หน้ากล่องอุปกรณ์</label>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="openQrScanner('issue')" class="bg-blue-700 hover:bg-blue-800 active:scale-[0.98] text-white font-bold text-sm py-3 px-3 rounded-xl shadow flex items-center justify-center gap-1.5 transition min-h-[48px]">
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -2133,7 +2133,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
             <!-- Manual Part ID / Name Search Input -->
             <div class="lg:col-span-7 relative">
               <label for="issueSearchInput" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                พิมพ์รหัสพาร์ตหรือชื่ออะไหล่เพื่อค้นหา
+                พิมพ์รหัสอุปกรณ์หรือชื่ออุปกรณ์เพื่อค้นหา
               </label>
               <div class="relative flex items-center gap-2">
                 <div class="relative flex-grow">
@@ -2143,7 +2143,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
                     list="partDatalist"
                     oninput="handleIssueSearch(this.value)"
                     onfocus="handleIssueSearch(this.value)"
-                    placeholder="พิมพ์รหัสพาร์ต เช่น 12001-0008 หรือชื่ออะไหล่..."
+                    placeholder="พิมพ์รหัสอุปกรณ์ เช่น 12001-0008 หรือชื่ออุปกรณ์..."
                     class="w-full font-semibold pl-10 pr-4 py-3 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none bg-slate-50 min-h-[48px]"
                   />
                   <datalist id="partDatalist"></datalist>
@@ -2159,7 +2159,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
             </div>
           </div>
 
-          <!-- ปุ่มเลือกด่วน: พาร์ตที่เบิกบ่อย (สร้างจากประวัติจริง) -->
+          <!-- ปุ่มเลือกด่วน: อุปกรณ์ที่เบิกบ่อย (สร้างจากประวัติจริง) -->
           <div id="quickPicks" class="mt-3.5 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1 hidden"></div>
         </div>
 
@@ -2173,7 +2173,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
                 </svg>
               </div>
-              <h3 class="text-base sm:text-xl font-bold text-slate-700">สแกน QR Code หรือพิมพ์รหัสอะไหล่</h3>
+              <h3 class="text-base sm:text-xl font-bold text-slate-700">สแกน QR Code หรือพิมพ์รหัสอุปกรณ์</h3>
               <p class="text-slate-500 text-xs sm:text-sm">รูปถ่ายชิ้นงาน พิกัดตู้ และจำนวนคงเหลือจะแสดงที่นี่ทันที</p>
             </div>
 
@@ -2189,17 +2189,17 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                 <div class="bg-slate-100 border-2 border-slate-300 rounded-xl overflow-hidden aspect-square max-h-64 sm:max-h-none mx-auto w-full flex items-center justify-center">
-                  <img id="issuePartImg" src="" alt="รูปอะไหล่" class="w-full h-full object-cover" />
+                  <img id="issuePartImg" src="" alt="รูปอุปกรณ์" class="w-full h-full object-cover" />
                 </div>
 
                 <div class="space-y-3">
                   <div>
-                    <span class="text-xs font-bold text-slate-500 uppercase">รหัสอะไหล่ (Part ID)</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase">รหัสอุปกรณ์ (Part ID)</span>
                     <div id="issuePartIdText" class="text-xl sm:text-2xl font-extrabold text-blue-900 tracking-wide">BRG-6204-2RS</div>
                   </div>
 
                   <div>
-                    <span class="text-xs font-bold text-slate-500 uppercase">ชื่ออะไหล่ / สเปก</span>
+                    <span class="text-xs font-bold text-slate-500 uppercase">ชื่ออุปกรณ์ / สเปก</span>
                     <div id="issuePartNameText" class="text-base sm:text-lg font-bold text-slate-900 leading-snug">ตลับลูกปืนฝายาง 6204-2RS</div>
                   </div>
 
@@ -2228,7 +2228,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           <!-- Right Column (5 cols): Withdrawal Form -->
           <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
             <h3 class="text-base sm:text-lg font-extrabold text-slate-800 border-b border-slate-200 pb-2.5">
-              ข้อมูลการเบิกอะไหล่
+              ข้อมูลการเบิกอุปกรณ์
             </h3>
 
             <!-- Auto-filled User Info -->
@@ -2293,7 +2293,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               <select id="issuePurposeSelect" class="w-full p-3 font-semibold border-2 border-slate-300 rounded-xl bg-white focus:border-blue-600 focus:outline-none min-h-[48px]">
                 <option value="ซ่อมด่วนเครื่องจักรขัดข้อง (Breakdown)">ซ่อมด่วนเครื่องจักรขัดข้อง (Breakdown)</option>
                 <option value="บำรุงรักษาตามรอบ (Preventive Maintenance)">บำรุงรักษาตามรอบ (Preventive Maintenance)</option>
-                <option value="เปลี่ยนอะไหล่สึกหรอตามสภาพ">เปลี่ยนอะไหล่สึกหรอตามสภาพ</option>
+                <option value="เปลี่ยนอุปกรณ์สึกหรอตามสภาพ">เปลี่ยนอุปกรณ์สึกหรอตามสภาพ</option>
                 <option value="ปรับปรุงเครื่องจักร / Kaizen">ปรับปรุงเครื่องจักร / Kaizen</option>
               </select>
             </div>
@@ -2303,7 +2303,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              <span>ยืนยันการเบิกอะไหล่</span>
+              <span>ยืนยันการเบิกอุปกรณ์</span>
             </button>
           </div>
         </div>
@@ -2317,7 +2317,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3)</h2>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังอุปกรณ์ (VSM3)</h2>
                 <p class="text-xs sm:text-sm text-slate-500">ยอดคงเหลือ Real-time พร้อมเกณฑ์ Min-Max</p>
               </div>
               <button type="button" onclick="exportInventoryCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 min-h-[42px] transition">
@@ -2328,7 +2328,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
             <!-- Search Input + Small Camera QR Icon Button -->
             <div class="flex items-center gap-2 w-full md:w-96">
               <div class="relative flex-grow">
-                <input type="text" id="invSearchInput" oninput="renderInventory()" placeholder="ค้นหารหัสหรือชื่อพาร์ต..." class="w-full pl-10 pr-4 py-3 font-semibold border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:outline-none min-h-[48px]" />
+                <input type="text" id="invSearchInput" oninput="renderInventory()" placeholder="ค้นหารหัสหรือชื่ออุปกรณ์..." class="w-full pl-10 pr-4 py-3 font-semibold border-2 border-slate-300 rounded-xl focus:border-blue-600 focus:outline-none min-h-[48px]" />
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400 absolute left-3.5 top-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -2358,7 +2358,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
         <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">ประวัติการเบิกอะไหล่</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">ประวัติการเบิกอุปกรณ์</h2>
               <p class="text-xs sm:text-sm text-slate-500">เลือกดูรายการของตัวเองหรือของทุกคนในแผนก VSM3</p>
             </div>
 
@@ -2385,7 +2385,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
                 <tr class="bg-slate-800 text-white text-sm">
                   <th class="py-3 px-4 font-bold">วัน-เวลา</th>
                   <th class="py-3 px-4 font-bold">ผู้เบิก (รหัส / แผนก)</th>
-                  <th class="py-3 px-4 font-bold">รหัส / ชื่ออะไหล่</th>
+                  <th class="py-3 px-4 font-bold">รหัส / ชื่ออุปกรณ์</th>
                   <th class="py-3 px-4 font-bold text-center">จำนวน</th>
                   <th class="py-3 px-4 font-bold">เครื่องจักร / จุดประสงค์</th>
                   <th class="py-3 px-4 font-bold text-center">จัดการ</th>
@@ -2407,9 +2407,9 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               5ส
             </div>
             <div>
-              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">ระบบคืนอะไหล่ตามมาตรฐาน 5ส</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">ระบบคืนอุปกรณ์ตามมาตรฐาน 5ส</h2>
               <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
-                ป้องกันการวางอะไหล่ผิดช่องและป้องกันของชำรุดปะปนในตู้ กรุณาตรวจสอบสภาพและทำตามจุดวางคืนที่ระบบกำหนด
+                ป้องกันการวางอุปกรณ์ผิดช่องและป้องกันของชำรุดปะปนในตู้ กรุณาตรวจสอบสภาพและทำตามจุดวางคืนที่ระบบกำหนด
               </p>
             </div>
           </div>
@@ -2425,7 +2425,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           <!-- Left (6 cols): Select Part & Condition -->
           <div class="lg:col-span-6 bg-white rounded-2xl shadow-md border border-slate-200 p-4 sm:p-5 space-y-4">
             <h3 class="text-base sm:text-lg font-extrabold text-slate-800 border-b border-slate-200 pb-2">
-              ขั้นตอนที่ 1: เลือกรายการและสภาพอะไหล่ที่คืน
+              ขั้นตอนที่ 1: เลือกรายการและสภาพอุปกรณ์ที่คืน
             </h3>
 
             <div>
@@ -2438,17 +2438,17 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
             <div class="hidden">
               <label for="returnPartSelect">-</label>
               <select id="returnPartSelect" onchange="selectPartForReturn(this.value)" class="w-full p-3 font-semibold border-2 border-slate-300 rounded-xl bg-slate-50 focus:border-blue-600 focus:outline-none min-h-[48px]">
-                <option value="">-- เลือกอะไหล่ที่ต้องการคืน --</option>
+                <option value="">-- เลือกอุปกรณ์ที่ต้องการคืน --</option>
               </select>
             </div>
 
             <!-- Selected Return Part Info + Condition -->
             <div id="returnSelectedPartBox" class="hidden bg-slate-50 border-2 border-slate-300 rounded-xl p-4 space-y-3">
               <div class="flex items-center gap-3">
-                <img id="returnPartImg" src="" alt="รูปพาร์ต" class="w-16 h-16 rounded-lg object-cover border border-slate-300 bg-white flex-shrink-0" />
+                <img id="returnPartImg" src="" alt="รูปอุปกรณ์" class="w-16 h-16 rounded-lg object-cover border border-slate-300 bg-white flex-shrink-0" />
                 <div class="min-w-0">
                   <div id="returnPartId" class="text-xs font-extrabold text-blue-800">PART-ID</div>
-                  <div id="returnPartName" class="text-sm sm:text-base font-bold text-slate-900 truncate">ชื่ออะไหล่</div>
+                  <div id="returnPartName" class="text-sm sm:text-base font-bold text-slate-900 truncate">ชื่ออุปกรณ์</div>
                   <div id="returnPartLoc" class="text-xs font-bold text-slate-600 mt-0.5">พิกัดเดิม: ตู้ A1</div>
                 </div>
               </div>
@@ -2460,7 +2460,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
                 <select id="returnConditionSelect" onchange="updateReturn5SGuidance()" class="w-full p-3 font-bold border-2 border-slate-300 rounded-xl bg-white min-h-[48px]">
                   <option value="sealed">1. ยังไม่แกะซีล / สภาพสมบูรณ์ 100%</option>
                   <option value="opened">2. แกะซองแล้ว / ยังไม่ได้ใช้งาน (ชิ้นส่วนย่อย)</option>
-                  <option value="damaged">3. ชำรุด / ซากอะไหล่เก่า (Scrap)</option>
+                  <option value="damaged">3. ชำรุด / ซากอุปกรณ์เก่า (Scrap)</option>
                 </select>
               </div>
 
@@ -2498,7 +2498,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               <label class="flex items-start gap-3 cursor-pointer p-2.5 rounded-xl hover:bg-white transition min-h-[48px]">
                 <input type="checkbox" id="chk5s2" onchange="validateReturnForm()" class="w-6 h-6 mt-0.5 accent-emerald-600 rounded flex-shrink-0" />
                 <span class="text-xs sm:text-sm font-semibold text-slate-800">
-                  <strong class="text-emerald-700">2. สะดวก (Seiton):</strong> ตรวจสอบรหัสและขนาดตรงกับป้าย ไม่นำน็อตหรืออะไหล่คนละเบอร์มาวางปนกัน
+                  <strong class="text-emerald-700">2. สะดวก (Seiton):</strong> ตรวจสอบรหัสและขนาดตรงกับป้าย ไม่นำน็อตหรืออุปกรณ์คนละเบอร์มาวางปนกัน
                 </span>
               </label>
 
@@ -2511,7 +2511,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
             </div>
 
             <button type="button" id="confirmReturnBtn" onclick="submitReturnOrder()" disabled class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 disabled:bg-slate-300 disabled:text-slate-500 text-slate-950 font-extrabold text-base sm:text-lg rounded-xl shadow-lg transition min-h-[52px] cursor-pointer disabled:cursor-not-allowed">
-              ยืนยันการคืนอะไหล่ (5ส)
+              ยืนยันการคืนอุปกรณ์ (5ส)
             </button>
           </div>
         </div>
@@ -2525,7 +2525,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
                 <tr class="bg-slate-100 text-slate-800 text-xs sm:text-sm">
                   <th class="py-2.5 px-3 font-bold">เวลาคืน</th>
                   <th class="py-2.5 px-3 font-bold">ผู้คืน (รหัส)</th>
-                  <th class="py-2.5 px-3 font-bold">รหัส / ชื่ออะไหล่</th>
+                  <th class="py-2.5 px-3 font-bold">รหัส / ชื่ออุปกรณ์</th>
                   <th class="py-2.5 px-3 font-bold text-center">จำนวน</th>
                   <th class="py-2.5 px-3 font-bold">จุดนำส่งคืน 5ส</th>
                   <th class="py-2.5 px-3 font-bold text-center">ผลต่อสต็อก</th>
@@ -2546,7 +2546,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
   <div id="qrModal" class="hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
       <div class="bg-slate-900 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between">
-        <h3 class="text-sm sm:text-lg font-extrabold">📷 สแกน QR Code หน้ากล่องพาร์ต</h3>
+        <h3 class="text-sm sm:text-lg font-extrabold">📷 สแกน QR Code หน้ากล่องอุปกรณ์</h3>
         <button type="button" onclick="closeQrScanner()" class="bg-slate-700 hover:bg-red-600 text-white px-3 py-1.5 rounded-lg font-bold text-sm min-h-[38px]">
           ปิด
         </button>
@@ -2554,7 +2554,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       <div class="p-4 sm:p-5 space-y-3">
         <div id="qrReaderBox" class="w-full rounded-xl overflow-hidden bg-black min-h-[220px]"></div>
         <p id="qrScannerStatus" class="text-center text-xs sm:text-sm font-semibold text-slate-600">
-          นำกล้องหลังส่องไปที่ QR Code บนป้ายหน้ากล่องอะไหล่
+          นำกล้องหลังส่องไปที่ QR Code บนป้ายหน้ากล่องอุปกรณ์
         </p>
 
         <!-- Image file fallback inside modal for iOS Safari local files -->
@@ -2697,7 +2697,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
         qty: 1,
         unit: "ตัว",
         machine: "MC-VSM3-04 (สายพานลำเลียง Line-A)",
-        purpose: "เปลี่ยนอะไหล่สึกหรอตามสภาพ",
+        purpose: "เปลี่ยนอุปกรณ์สึกหรอตามสภาพ",
         status: "อนุมัติ-รอจ่ายของ"
       },
       {
@@ -2798,7 +2798,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       }
     }
 
-    const APP_VERSION = "1.0.9";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const APP_VERSION = "1.0.10";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
     const FRONT_API = "0.2";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
     let dataVer = null, backendVer = "";
     function updateVersionBadge() {
@@ -3016,7 +3016,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       );
 
       if (matches.length === 0) {
-        dropdown.innerHTML = `<div class="p-4 text-slate-500 font-semibold text-center text-sm">ไม่พบรหัสหรือชื่ออะไหล่ "${escapeHtml(query)}"</div>`;
+        dropdown.innerHTML = `<div class="p-4 text-slate-500 font-semibold text-center text-sm">ไม่พบรหัสหรือชื่ออุปกรณ์ "${escapeHtml(query)}"</div>`;
       } else {
         dropdown.innerHTML = matches
           .map(
@@ -3058,7 +3058,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       document.getElementById("issueDropdown").classList.add("hidden");
 
       if (!part) {
-        showToast(`ไม่พบรหัสพาร์ต "${partId}" ในฐานข้อมูล`, "error");
+        showToast(`ไม่พบรหัสอุปกรณ์ "${partId}" ในฐานข้อมูล`, "error");
         return;
       }
 
@@ -3122,7 +3122,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       if (!part) return;
 
       if (part.stock <= 0) {
-        errorBox.innerText = `❌ อะไหล่รายการนี้หมดสต็อก (คงเหลือ 0 ${part.unit}) ระบบได้แจ้งเตือนแอดมินสั่งซื้อแล้ว`;
+        errorBox.innerText = `❌ อุปกรณ์รายการนี้หมดสต็อก (คงเหลือ 0 ${part.unit}) ระบบได้แจ้งเตือนแอดมินสั่งซื้อแล้ว`;
         errorBox.classList.remove("hidden");
         confirmBtn.disabled = true;
         return;
@@ -3212,7 +3212,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       const minBanner = document.getElementById("adminMinAlertBanner");
       if (part.stock <= part.min) {
         minBanner.classList.remove("hidden");
-        minBanner.innerHTML = `🔔 แจ้งเตือนแอดมิน: อะไหล่ <u>${escapeHtml(part.name)} (${escapeHtml(part.id)})</u> คงเหลือ <strong>${part.stock} ${escapeHtml(part.unit)}</strong> (ต่ำกว่าเกณฑ์ Min: ${part.min}) กรุณาดำเนินการสั่งซื้อเพิ่ม!`;
+        minBanner.innerHTML = `🔔 แจ้งเตือนแอดมิน: อุปกรณ์ <u>${escapeHtml(part.name)} (${escapeHtml(part.id)})</u> คงเหลือ <strong>${part.stock} ${escapeHtml(part.unit)}</strong> (ต่ำกว่าเกณฑ์ Min: ${part.min}) กรุณาดำเนินการสั่งซื้อเพิ่ม!`;
         setTimeout(() => {
           showToast(`🔔 แจ้งเตือน Min Stock: ${part.id} เหลือ ${part.stock} ${part.unit}`, "warning");
         }, 600);
@@ -3267,7 +3267,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-500 font-bold text-base border border-slate-200">ไม่พบรายการอะไหล่ในหมวดหมู่หรือคำค้นหานี้</div>`;
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-10 text-center text-slate-500 font-bold text-base border border-slate-200">ไม่พบรายการอุปกรณ์ในหมวดหมู่หรือคำค้นหานี้</div>`;
         return;
       }
 
@@ -3330,7 +3330,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
     }
 
     function exportInventoryCSV() {
-      let csv = "\uFEFFรหัสพาร์ต,ชื่ออะไหล่,หมวดหมู่,พิกัดตู้,คงเหลือปัจจุบัน,หน่วย,Min Stock,Max เบิกต่อครั้ง\n";
+      let csv = "\uFEFFรหัสอุปกรณ์,ชื่ออุปกรณ์,หมวดหมู่,พิกัดตู้,คงเหลือปัจจุบัน,หน่วย,Min Stock,Max เบิกต่อครั้ง\n";
       parts.forEach(p => {
         csv += `"${p.id}","${p.name}","${p.category}","${p.location}",${p.stock},"${p.unit}",${p.min},${p.max}\n`;
       });
@@ -3482,7 +3482,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
     function isApprover() { return false; }   // ไม่มีระบบอนุมัติแล้ว
 
     function exportHistoryCSV() {
-      const rows = [["เวลา","รหัสพนักงาน","ชื่อ","รหัสพาร์ต","ชื่อพาร์ต","จำนวน","หน่วย","เครื่องจักร","จุดประสงค์","สถานะ"]];
+      const rows = [["เวลา","รหัสพนักงาน","ชื่อ","รหัสอุปกรณ์","ชื่ออุปกรณ์","จำนวน","หน่วย","เครื่องจักร","จุดประสงค์","สถานะ"]];
       historyLogs.filter(i => histUserFilter === "all" || i.empId === currentEmp.id)
         .forEach(i => rows.push([i.timestamp,i.empId,i.userName,i.partId,i.partName,i.qty,i.unit,i.machine,i.purpose,i.status]));
       const csv = "\uFEFF" + rows.map(r => r.map(c => '"' + String(c ?? "").replace(/"/g,'""') + '"').join(",")).join("\n");
@@ -3532,7 +3532,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
     function renderReturnTab() {
       const select = document.getElementById("returnPartSelect");
       select.innerHTML =
-        `<option value="">-- เลือกอะไหล่ที่ต้องการคืน --</option>` +
+        `<option value="">-- เลือกอุปกรณ์ที่ต้องการคืน --</option>` +
         parts.map(p => `<option value="${p.id}">${p.id} - ${p.name}</option>`).join("");
 
       if (selectedReturnPartId) {
@@ -3644,7 +3644,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
 
       const part = parts.find(p => p.id.toLowerCase() === partId.trim().toLowerCase());
       if (!part) {
-        showToast(`ไม่พบรหัสพาร์ต "${partId}"`, "error");
+        showToast(`ไม่พบรหัสอุปกรณ์ "${partId}"`, "error");
         return;
       }
 
@@ -3676,7 +3676,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
         instBox.innerHTML = `🟨 จุดวางคืน 5ส (Poka-Yoke): ห้ามใส่คืนช่องเอง! กรุณาหย่อนลง "กล่องพักของคืนสีเหลือง (Quarantine Box)" เพื่อรอสโตร์ตรวจนับแยกขนาด`;
       } else {
         instBox.className = "p-3 rounded-xl font-bold text-xs sm:text-sm bg-red-100 border-2 border-red-500 text-red-950";
-        instBox.innerHTML = `🔴 จุดทิ้งซาก 5ส: ทิ้งลง "ถังแยกซากอะไหล่ชำรุด (Scrap Bin)" ระบบจะไม่บวกกลับเข้าสต็อกดีเพื่อป้องกันการหยิบของเสียไปใช้`;
+        instBox.innerHTML = `🔴 จุดทิ้งซาก 5ส: ทิ้งลง "ถังแยกซากอุปกรณ์ชำรุด (Scrap Bin)" ระบบจะไม่บวกกลับเข้าสต็อกดีเพื่อป้องกันการหยิบของเสียไปใช้`;
       }
     }
 
@@ -3730,7 +3730,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
         dropTarget = "กล่องพักของคืนสีเหลือง (Quarantine Box)";
         stockEffect = "รอสโตร์ตรวจคัดแยกก่อนเข้าตู้";
       } else {
-        dropTarget = "ถังแยกซากอะไหล่ชำรุด (Scrap Bin)";
+        dropTarget = "ถังแยกซากอุปกรณ์ชำรุด (Scrap Bin)";
         stockEffect = "ไม่บวกเข้าสต็อก (บันทึกซาก 5ส)";
       }
 
@@ -3765,7 +3765,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
     function renderReturnLogTable() {
       const tbody = document.getElementById("returnLogTableBody");
       if (returnLogs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">ยังไม่มีประวัติการคืนอะไหล่</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">ยังไม่มีประวัติการคืนอุปกรณ์</td></tr>`;
         return;
       }
 
@@ -3810,7 +3810,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           )
           .then(() => {
             document.getElementById("qrScannerStatus").innerText =
-              "นำกล้องส่องไปที่ QR Code บนป้ายหน้ากล่องอะไหล่";
+              "นำกล้องส่องไปที่ QR Code บนป้ายหน้ากล่องอุปกรณ์";
           })
           .catch(() => {
             document.getElementById("qrScannerStatus").innerText =
@@ -3860,7 +3860,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
     function handleQrScanSuccess(decodedText) {
       closeQrScanner();
       const code = qrToPartId(decodedText);
-      showToast(`📷 สแกนพบพาร์ต: ${code}`, "info");
+      showToast(`📷 สแกนพบอุปกรณ์: ${code}`, "info");
 
       if (qrScanTargetMode === "issue") {
         selectPartForIssue(code);
@@ -3870,7 +3870,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       } else if (qrScanTargetMode === "return") {
         const hit = returnableIssues().find(h => h.partId.toLowerCase() === code.trim().toLowerCase());
         if (hit) selectPartForReturn(hit.partId, hit.left, hit.id);
-        else showToast(`ไม่มีรายการค้างคืนของพาร์ต ${code} (คืนได้เฉพาะของที่คุณเบิกภายใน 3 วัน)`, "error");
+        else showToast(`ไม่มีรายการค้างคืนของอุปกรณ์ ${code} (คืนได้เฉพาะของที่คุณเบิกภายใน 3 วัน)`, "error");
       }
     }
 
@@ -4020,9 +4020,9 @@ function qrToPartId(t){
       clearInterval(t);
       try{ sessionStorage.removeItem("vsm3cf_pending_part"); }catch(e){}
       if(parts.some(function(p){return p.id.toLowerCase()===want.toLowerCase();})) goToIssuePart(want);
-      else showToast('ไม่พบรหัสพาร์ต "'+want+'" ในระบบ', "error");
+      else showToast('ไม่พบรหัสอุปกรณ์ "'+want+'" ในระบบ', "error");
     } else if(tries===4 && !(typeof currentEmp!=="undefined" && currentEmp)){
-      try{ showToast("เข้าสู่ระบบก่อน แล้วระบบจะเปิดพาร์ต "+want+" ให้", "info"); }catch(e){}
+      try{ showToast("เข้าสู่ระบบก่อน แล้วระบบจะเปิดอุปกรณ์ "+want+" ให้", "info"); }catch(e){}
     }
     if(tries>2400) clearInterval(t);   // รอได้ถึง ~12 นาที (เผื่อเวลาล็อกอิน)
   },300);
@@ -4039,7 +4039,7 @@ function qrToPartId(t){
 </script>
 <script>
 
-(function(){ // ปุ่มเลือกด่วน: 6 พาร์ตที่เบิกบ่อยที่สุดจากประวัติ (ถ้ายังไม่มีประวัติ ใช้พาร์ตที่มีของ)
+(function(){ // ปุ่มเลือกด่วน: 6 อุปกรณ์ที่เบิกบ่อยที่สุดจากประวัติ (ถ้ายังไม่มีประวัติ ใช้อุปกรณ์ที่มีของ)
   var last="";
   function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
   function render(){

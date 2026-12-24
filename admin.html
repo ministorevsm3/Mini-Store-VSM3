@@ -131,7 +131,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 <nav id="nav">
   <button data-t="count" class="on">นับสต็อก</button>
   <button data-t="import">นำเข้าจาก Excel</button>
-  <button data-t="parts">อะไหล่</button>
+  <button data-t="parts">อุปกรณ์</button>
   <button data-t="emps">พนักงาน</button>
   <button data-t="mach">เครื่องจักร</button>
   <button data-t="qr">พิมพ์ QR</button>
@@ -163,7 +163,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <h2>นำเข้าสต็อกจาก Excel</h2>
     <div class="msg i">ใน Excel คัดลอกทั้งตาราง (รวมแถวหัวตารางที่มี “Code” และ “Q'ty”) หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, จำนวน) แล้ววางลงช่องด้านล่าง → กด “ดูตัวอย่าง” → ถ้าไม่มีข้อผิดพลาด จะมีปุ่ม “ยืนยันบันทึก” ขึ้นด้านล่าง</div>
     <label>วางข้อมูลที่นี่</label>
-    <textarea id="iText" placeholder="รหัสพาร์ต[TAB]จำนวน&#10;AB-001	12&#10;AB-002	0"></textarea>
+    <textarea id="iText" placeholder="รหัสอุปกรณ์[TAB]จำนวน&#10;AB-001	12&#10;AB-002	0"></textarea>
     <label>หรือเลือกไฟล์ CSV / TXT</label>
     <input type="file" id="iFile" accept=".csv,.txt,.tsv">
     <label><input type="checkbox" id="iBlank0" checked style="width:auto"> ช่องจำนวนที่ว่าง ให้นับเป็น 0</label>
@@ -173,9 +173,9 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
   </div>
   <div id="iResult"></div>
   <div class="card">
-    <h2>อัปเดตประเภทพาร์ต (TYPE) จาก Excel</h2>
+    <h2>อัปเดตประเภทอุปกรณ์ (TYPE) จาก Excel</h2>
     <div class="msg i">ใน Excel ชีต <b>Code_tooling</b> คัดลอกทั้งตาราง (รวมแถวหัวที่มี “Code” และ “TYPE”) หรือคัดลอกเฉพาะ 2 คอลัมน์ (รหัส, ประเภท) แล้ววางด้านล่าง → ดูตัวอย่าง → ยืนยัน · ใช้แยกหมวดในหน้าคลังสินค้า</div>
-    <textarea id="tText" placeholder="รหัสพาร์ต[TAB]ประเภท&#10;12001-0008	NUT&amp;BOLT&#10;11001-0001	CLG"></textarea>
+    <textarea id="tText" placeholder="รหัสอุปกรณ์[TAB]ประเภท&#10;12001-0008	NUT&amp;BOLT&#10;11001-0001	CLG"></textarea>
     <div style="margin-top:10px"><button class="btn" id="tPreview">ดูตัวอย่าง</button></div>
     <div id="tResult"></div>
   </div>
@@ -183,15 +183,15 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 
 <section id="t-parts" class="hide">
   <div class="card">
-    <h2>เพิ่ม / แก้ไขอะไหล่</h2>
+    <h2>เพิ่ม / แก้ไขอุปกรณ์</h2>
     <label>ค้นหาเพื่อแก้ไข (รหัส / ชื่อ)</label>
     <input id="pSearch" placeholder="พิมพ์เพื่อค้นหา" autocomplete="off">
     <div id="pList"></div>
-    <button class="btn gray" id="pNew" style="margin-top:8px">+ เพิ่มอะไหล่ใหม่</button>
+    <button class="btn gray" id="pNew" style="margin-top:8px">+ เพิ่มอุปกรณ์ใหม่</button>
   </div>
   <div class="card hide" id="pForm">
-    <h2 id="pTitle">อะไหล่</h2>
-    <div class="row"><div><label>รหัสพาร์ต</label><input id="fId" autocomplete="off"><div id="fIdWarn" class="msg e hide" style="margin:6px 0 0;font-size:13px"></div></div><div><label>หน่วย</label><input id="fUnit" placeholder="เช่น ชิ้น"></div></div>
+    <h2 id="pTitle">อุปกรณ์</h2>
+    <div class="row"><div><label>รหัสอุปกรณ์</label><input id="fId" autocomplete="off"><div id="fIdWarn" class="msg e hide" style="margin:6px 0 0;font-size:13px"></div></div><div><label>หน่วย</label><input id="fUnit" placeholder="เช่น ชิ้น"></div></div>
     <label>ชื่อ</label><input id="fName">
     <div class="row"><div><label>ประเภท (TYPE)</label><input id="fCat" list="catList" placeholder="เลือกหรือพิมพ์ใหม่"><datalist id="catList"></datalist></div><div><label>ตำแหน่งเก็บ</label><input id="fLoc"></div></div>
     <div class="row">
@@ -199,7 +199,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
       <div><label>เบิกได้สูงสุดต่อครั้ง (ว่าง = ไม่จำกัด)</label><input id="fIssueMax" type="number" min="0" inputmode="numeric"></div>
       <div><label>สต็อกสูงสุดที่เก็บได้ (ว่าง = ไม่กำหนด)</label><input id="fMaxStock" type="number" min="0" inputmode="numeric"></div>
     </div>
-    <div class="row" id="fStockRow"><div><label>สต็อกเริ่มต้น (เฉพาะพาร์ตใหม่ · พาร์ตเดิมใช้แท็บ “นับสต็อก”)</label><input id="fStock" type="number" min="0" inputmode="numeric"></div></div>
+    <div class="row" id="fStockRow"><div><label>สต็อกเริ่มต้น (เฉพาะอุปกรณ์ใหม่ · อุปกรณ์เดิมใช้แท็บ “นับสต็อก”)</label><input id="fStock" type="number" min="0" inputmode="numeric"></div></div>
     <label>ลิงก์รูป (ว่างได้)</label><input id="fImg" placeholder="https://...">
     <label><input type="checkbox" id="fActive" checked style="width:auto"> เปิดใช้งาน</label>
     <div class="row" style="margin-top:10px"><button class="btn ok" id="fSave">บันทึก</button><button class="btn gray" id="fCancel">ยกเลิก</button></div>
@@ -255,7 +255,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 <section id="t-qr" class="hide">
   <div class="card">
     <h2>พิมพ์ฉลาก QR (A4 · ดวงละ 6×3 ซม. · 27 ดวงต่อแผ่น)</h2>
-    <div class="msg i">ครึ่งซ้าย = QR + รหัสพาร์ต, ครึ่งขวา = รูปพาร์ต · สแกนด้วยกล้องมือถือจะเปิดหน้าเบิกพาร์ตนั้น หรือสแกนในปุ่มสแกนของระบบก็ได้ · กด “ดาวน์โหลด PDF” เพื่อได้ไฟล์ไว้ส่งต่อหรือพิมพ์ทีหลัง · ตอนสั่งพิมพ์ให้เลือกขนาด 100% (ไม่ย่อ/ไม่ Fit)</div>
+    <div class="msg i">ครึ่งซ้าย = QR + รหัสอุปกรณ์, ครึ่งขวา = รูปอุปกรณ์ · สแกนด้วยกล้องมือถือจะเปิดหน้าเบิกอุปกรณ์นั้น หรือสแกนในปุ่มสแกนของระบบก็ได้ · กด “ดาวน์โหลด PDF” เพื่อได้ไฟล์ไว้ส่งต่อหรือพิมพ์ทีหลัง · ตอนสั่งพิมพ์ให้เลือกขนาด 100% (ไม่ย่อ/ไม่ Fit)</div>
     <label>ลิงก์ที่ใส่ใน QR (หน้าเว็บที่จะเปิดเมื่อสแกน)</label>
     <input id="qBase">
     <div class="row" style="margin-top:8px">
@@ -432,7 +432,7 @@ function reorderQty(p){if(!isLow(p))return 0;const mx=Number(p.maxStock);const t
 function updLowAlert(){
   const n=parts.filter(isLow).length,el=$("lowAlert");
   if(!el)return;
-  if(n){el.style.display="block";el.innerHTML="⚠ มีอะไหล่ถึงจุดสั่งซื้อ (คงเหลือ ≤ Min) <b>"+n+"</b> รายการ — กดเพื่อดูรายการที่ต้องสั่ง";}
+  if(n){el.style.display="block";el.innerHTML="⚠ มีอุปกรณ์ถึงจุดสั่งซื้อ (คงเหลือ ≤ Min) <b>"+n+"</b> รายการ — กดเพื่อดูรายการที่ต้องสั่ง";}
   else el.style.display="none";
 }
 $("lowAlert").addEventListener("click",()=>{[...$("nav").children].find(b=>b.dataset.t==="report").click();});
@@ -532,31 +532,31 @@ function pageSlice(key,list,forPrint){
 }
 function reportHtml(r,forPrint){
   const T=r.totals,n=v=>'<td class="n">'+esc(v)+'</td>';
-  const kp=forPrint?'<table style="margin-bottom:3mm"><tr><th>ใบเบิก</th><th>จำนวนชิ้นที่เบิก</th><th>พาร์ตที่ถูกเบิก</th><th>ผู้เบิก</th><th>การคืน</th><th>ต้องสั่งเพิ่ม</th></tr><tr>'+
+  const kp=forPrint?'<table style="margin-bottom:3mm"><tr><th>ใบเบิก</th><th>จำนวนชิ้นที่เบิก</th><th>อุปกรณ์ที่ถูกเบิก</th><th>ผู้เบิก</th><th>การคืน</th><th>ต้องสั่งเพิ่ม</th></tr><tr>'+
       [T.records,T.qty,T.parts,T.people,T.returns,T.reorderCount].map(v=>'<td>'+v+'</td>').join("")+'</tr></table>'
-    :'<div class="kpis">'+[[T.records,"ใบเบิก"],[T.qty,"ชิ้นที่เบิกออก"],[T.parts,"พาร์ตที่ถูกเบิก"],[T.people,"ผู้เบิก (คน)"],[T.returns,"รายการคืน"],[T.reorderCount,"พาร์ตต้องสั่งเพิ่ม",1]]
+    :'<div class="kpis">'+[[T.records,"ใบเบิก"],[T.qty,"ชิ้นที่เบิกออก"],[T.parts,"อุปกรณ์ที่ถูกเบิก"],[T.people,"ผู้เบิก (คน)"],[T.returns,"รายการคืน"],[T.reorderCount,"อุปกรณ์ต้องสั่งเพิ่ม",1]]
       .map(k=>'<div class="kpi'+(k[2]&&k[0]?' red':'')+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("")+'</div>';
   const P=pageSlice("pr",r.parts,forPrint);
-  const pr=r.parts.length?'<table class="rp-t"><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th class="n">ครั้ง</th><th class="n">เบิก</th><th class="n">คืนดี</th><th class="n">ใช้จริง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th></tr>'+
+  const pr=r.parts.length?'<table class="rp-t"><tr><th>#</th><th>รหัสอุปกรณ์</th><th>ชื่อ</th><th class="n">ครั้ง</th><th class="n">เบิก</th><th class="n">คืนดี</th><th class="n">ใช้จริง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th></tr>'+
       P.rows.map((x,i)=>'<tr><td>'+(P.start+i+1)+'</td><td>'+esc(x.partId)+'</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partName)+'</td>'+n(x.times)+n(x.issued)+n(x.returnedGood||"-")+'<td class="n"><b>'+esc(x.netOut)+'</b></td>'+n(x.stock==null?"-":x.stock)+n(x.min||"-")+n(x.max===""?"-":x.max)+'<td class="n"'+(x.reorder?' style="color:#dc2626;font-weight:800"':'')+'>'+(x.reorder||"-")+'</td><td>'+esc(x.unit)+'</td></tr>').join("")+'</table>'+P.pager
     :'<div class="sub">ไม่มีการเบิกในช่วงนี้</div>';
   const R=pageSlice("ro",r.reorder,forPrint);
-  const ro=r.reorder.length?'<table class="rp-t"><tr><th>#</th><th>รหัสพาร์ต</th><th>ชื่อ</th><th>ตำแหน่ง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th>'+(forPrint?'<th>สั่งจริง</th>':'')+'</tr>'+
+  const ro=r.reorder.length?'<table class="rp-t"><tr><th>#</th><th>รหัสอุปกรณ์</th><th>ชื่อ</th><th>ตำแหน่ง</th><th class="n">คงเหลือ</th><th class="n">Min</th><th class="n">Max</th><th class="n">ควรสั่ง</th><th>หน่วย</th>'+(forPrint?'<th>สั่งจริง</th>':'')+'</tr>'+
       R.rows.map((x,i)=>'<tr><td>'+(R.start+i+1)+'</td><td>'+esc(x.partId)+'</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partName)+'</td><td>'+esc(x.location||"-")+'</td>'+n(x.stock)+n(x.min)+n(x.max===""?"-":x.max)+'<td class="n"><b>'+esc(x.qty)+'</b></td><td>'+esc(x.unit)+'</td>'+(forPrint?'<td style="width:18mm"></td>':'')+'</tr>').join("")+'</table>'+R.pager
-    :'<div class="sub">ไม่มีพาร์ตที่ถึงจุดสั่งซื้อ'+(T.noMinCount?' (มี '+T.noMinCount+' พาร์ตที่ยังไม่ได้ตั้ง Min จึงยังไม่ถูกเตือน)':'')+'</div>';
+    :'<div class="sub">ไม่มีอุปกรณ์ที่ถึงจุดสั่งซื้อ'+(T.noMinCount?' (มี '+T.noMinCount+' อุปกรณ์ที่ยังไม่ได้ตั้ง Min จึงยังไม่ถูกเตือน)':'')+'</div>';
   const E=pageSlice("em",r.employees,forPrint);
   const em=r.employees.length?'<table class="rp-t"><tr><th>#</th><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th class="n">ครั้ง</th><th class="n">ชิ้น</th></tr>'+
       E.rows.map((x,i)=>'<tr><td>'+(E.start+i+1)+'</td><td>'+esc(x.empId)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.dept||"")+'</td>'+n(x.times)+n(x.qty)+'</tr>').join("")+'</table>'+E.pager:'<div class="sub">-</div>';
   const D=pageSlice("de",r.issues,forPrint);
-  const de=r.issues.length?'<table class="rp-t"><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>พาร์ต</th><th class="n">จำนวน</th><th>เครื่องจักร</th></tr>'+
+  const de=r.issues.length?'<table class="rp-t"><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>อุปกรณ์</th><th class="n">จำนวน</th><th>เครื่องจักร</th></tr>'+
       D.rows.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td></tr>').join("")+'</table>'+D.pager:'<div class="sub">-</div>';
   const sec=(t,b,cnt)=>forPrint?'<h3>'+t+'</h3>'+b:'<div class="card"><h3 style="margin-top:0">'+t+(cnt?' <span style="font-weight:600;color:#64748b;font-size:14px">('+cnt+' รายการ)</span>':'')+'</h3><div style="overflow-x:auto">'+b+'</div></div>';
   const now=new Date();
-  const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออะไหล่ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
+  const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออุปกรณ์ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
     '<div class="card"><b>ช่วง: '+esc(rangeText(r))+'</b>'+kp+'</div>';
   return head+(forPrint?kp:'')+
     sec("1) ของที่ต้องสั่งเพิ่ม (คงเหลือถึงจุดสั่งซื้อ ณ ตอนนี้)",ro,r.reorder.length)+
-    sec("2) สรุปการเบิกรายพาร์ต (เรียงจากใช้มากไปน้อย)",pr,r.parts.length)+
+    sec("2) สรุปการเบิกรายอุปกรณ์ (เรียงจากใช้มากไปน้อย)",pr,r.parts.length)+
     sec("3) สรุปรายผู้เบิก",em,r.employees.length)+
     sec("4) รายละเอียดใบเบิก"+(r.issues.length>=500?" (500 รายการล่าสุด)":""),de,r.issues.length)+
     (forPrint?'<div class="sign"><div>ผู้จัดทำ ....................................<br><br>(.........................................)</div><div>ผู้ตรวจสอบ / อนุมัติสั่งซื้อ ....................................<br><br>(.........................................)</div></div>':'');
@@ -587,7 +587,7 @@ async function shrink(file){   // ย่อรูปในเครื่อง�
   for(const q of [0.82,0.7,0.6,0.5,0.4]){const b=await new Promise(r=>c.toBlob(r,"image/jpeg",q));if(b&&b.size<=550*1024)return b;}
   throw new Error("ย่อรูปแล้วยังใหญ่เกินไป");
 }
-// กล่องยืนยันรูป: เทียบรูปเดิมกับรูปใหม่ก่อนบันทึก (กันถ่ายผิด / ถ่ายทับผิดพาร์ต)
+// กล่องยืนยันรูป: เทียบรูปเดิมกับรูปใหม่ก่อนบันทึก (กันถ่ายผิด / ถ่ายทับผิดอุปกรณ์)
 function imgBox(url){return url?'<img src="'+esc(url)+'" alt="">':'<div class="none">ไม่มีรูป</div>'}
 function showImgDlg(o){
   $("idTitle").textContent=o.title;$("idPart").innerHTML=o.part;
@@ -606,8 +606,8 @@ $("camInput").addEventListener("change",async e=>{
   const id=camPart,p=parts.find(x=>x.id===id);if(!p)return;
   let blob;
   try{toast("กำลังย่อรูป …",10000);blob=await shrink(f);toast("ตรวจรูปก่อนบันทึก",1500)}catch(err){toast(String(err.message||err),5000);return}
-  showImgDlg({title:"ยืนยันเปลี่ยนรูปพาร์ตนี้?",part:partLine(p),lblA:"รูปปัจจุบัน (จะเก็บไว้ ย้อนกลับได้)",a:p.img,lblB:"รูปใหม่ที่เพิ่งถ่าย",b:URL.createObjectURL(blob),
-    note:"ตรวจให้แน่ใจว่ารูปใหม่เป็นพาร์ต "+id+" จริง · ถ้าบันทึกไปแล้วพบว่าผิด กดปุ่ม ↩ ที่รายการนี้เพื่อย้อนกลับได้",
+  showImgDlg({title:"ยืนยันเปลี่ยนรูปอุปกรณ์นี้?",part:partLine(p),lblA:"รูปปัจจุบัน (จะเก็บไว้ ย้อนกลับได้)",a:p.img,lblB:"รูปใหม่ที่เพิ่งถ่าย",b:URL.createObjectURL(blob),
+    note:"ตรวจให้แน่ใจว่ารูปใหม่เป็นอุปกรณ์ "+id+" จริง · ถ้าบันทึกไปแล้วพบว่าผิด กดปุ่ม ↩ ที่รายการนี้เพื่อย้อนกลับได้",
     acts:[
       {t:"✅ ใช้รูปใหม่",cls:"ok",fn:async function(){
         this.disabled=true;this.textContent="กำลังบันทึก…";
@@ -669,7 +669,7 @@ function parseRows(t){
     let c=c0.map(x=>x.trim());
     if(!headerFound&&c.length>2){   // วางมาหลายคอลัมน์: หาคอลัมน์รหัสและจำนวนจากหัวตาราง
       const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
-      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสพาร์ต"||x==="partcode");
+      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสอุปกรณ์"||x==="รหัสพาร์ต"||x==="รหัสอะไหล่"||x==="partcode");
       const b=low.findIndex(x=>x==="q'ty"||x==="qty"||x==="stock"||x==="จำนวน"||x==="คงเหลือ");
       if(a>=0&&b>=0){ci=a;si=b;headerFound=true;skipInfo.cols="ใช้คอลัมน์ “"+c[a]+"” เป็นรหัส และ “"+c[b]+"” เป็นจำนวน";return;}
     }
@@ -727,7 +727,7 @@ function parseTypeRows(t){
     const c=c0.map(x=>x.trim());
     if(!hdr){
       const low=c.map(x=>x.toLowerCase().replace(/\s+/g,""));
-      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสพาร์ต"||x==="partcode");
+      const a=low.findIndex(x=>x==="code"||x==="รหัส"||x==="รหัสอุปกรณ์"||x==="รหัสพาร์ต"||x==="รหัสอะไหล่"||x==="partcode");
       const b=low.findIndex(x=>x==="type"||x==="ประเภท"||x==="หมวด"||x==="category");
       if(a>=0&&b>=0){ci=a;ti=b;hdr=true;return;}
       if(c.length>2)noHdr=true;
@@ -761,7 +761,7 @@ async function doTypeImport(commit){
   if(s.changes)$("tCommit").onclick=()=>{if(confirm("ยืนยันเปลี่ยนประเภท "+s.changes+" รายการ?"))doTypeImport(true)};
 }
 $("tPreview").addEventListener("click",()=>{lastTypeRows=null;doTypeImport(false)});
-// ---------- อะไหล่
+// ---------- อุปกรณ์
 function renderPartList(){
   const q=$("pSearch").value.trim().toLowerCase();
   if(!q){$("pList").innerHTML='<div class="sub" style="color:#64748b">พิมพ์เพื่อค้นหา</div>';return}
@@ -771,7 +771,7 @@ function renderPartList(){
 $("pSearch").addEventListener("input",renderPartList);
 function openPart(p){
   editingPart=p?p.id:null;$("pForm").classList.remove("hide");
-  $("pTitle").textContent=p?"แก้ไข "+p.id:"เพิ่มอะไหล่ใหม่";
+  $("pTitle").textContent=p?"แก้ไข "+p.id:"เพิ่มอุปกรณ์ใหม่";
   $("fId").value=p?p.id:"";$("fId").disabled=!!p;$("fIdWarn").classList.add("hide");
   $("fName").value=p?p.name:"";$("fCat").value=p?p.category:"";$("fLoc").value=p?p.location:"";
   $("fUnit").value=p?p.unit:"";$("fMin").value=p?p.min:"";
@@ -787,7 +787,7 @@ function findPartId(id){id=String(id||"").trim().toLowerCase();return id?parts.f
 $("fId").addEventListener("input",()=>{
   if(editingPart)return;
   const ex=findPartId($("fId").value),w=$("fIdWarn");
-  if(ex){w.innerHTML="⚠ รหัสนี้มีอยู่แล้ว: <b>"+esc(ex.id)+"</b> · "+esc(ex.name)+" · "+esc(ex.location||"-")+' <a href="#" id="fGoEdit">เปิดแก้ไขพาร์ตนี้แทน</a>';w.classList.remove("hide");
+  if(ex){w.innerHTML="⚠ รหัสนี้มีอยู่แล้ว: <b>"+esc(ex.id)+"</b> · "+esc(ex.name)+" · "+esc(ex.location||"-")+' <a href="#" id="fGoEdit">เปิดแก้ไขอุปกรณ์นี้แทน</a>';w.classList.remove("hide");
     $("fGoEdit").onclick=e=>{e.preventDefault();openPart(ex)};}
   else w.classList.add("hide");
 });
@@ -796,13 +796,13 @@ async function savePart(part,overwrite){
   if(r.exists&&!overwrite){
     const x=r.existing||{};
     const msg="⚠ รหัส "+x.id+" มีอยู่แล้วในระบบ\n\n"+
-      "พาร์ตเดิม: "+(x.name||"-")+"\nตำแหน่ง: "+(x.location||"-")+" · คงเหลือ "+x.stock+" "+(x.unit||"")+(x.active===false?"\n(พาร์ตนี้ถูกปิดใช้งานอยู่)":"")+
-      "\n\nกด OK = เขียนทับข้อมูลพาร์ตเดิมด้วยข้อมูลใหม่ (ชื่อ หมวด ตำแหน่ง ฯลฯ · สต็อกเดิมไม่เปลี่ยน)\nกด Cancel = ยกเลิก กลับไปแก้รหัส";
+      "อุปกรณ์เดิม: "+(x.name||"-")+"\nตำแหน่ง: "+(x.location||"-")+" · คงเหลือ "+x.stock+" "+(x.unit||"")+(x.active===false?"\n(อุปกรณ์นี้ถูกปิดใช้งานอยู่)":"")+
+      "\n\nกด OK = เขียนทับข้อมูลอุปกรณ์เดิมด้วยข้อมูลใหม่ (ชื่อ หมวด ตำแหน่ง ฯลฯ · สต็อกเดิมไม่เปลี่ยน)\nกด Cancel = ยกเลิก กลับไปแก้รหัส";
     if(confirm(msg))return savePart(part,true);
     toast("ยกเลิกแล้ว ยังไม่ได้บันทึก");$("fId").focus();return;
   }
   if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
-  toast(overwrite?"เขียนทับพาร์ต "+part.id+" แล้ว":"บันทึกแล้ว");$("pForm").classList.add("hide");await reloadParts();renderPartList();renderCount();
+  toast(overwrite?"เขียนทับอุปกรณ์ "+part.id+" แล้ว":"บันทึกแล้ว");$("pForm").classList.add("hide");await reloadParts();renderPartList();renderCount();
 }
 $("fSave").onclick=async()=>{
   const part={id:$("fId").value.trim(),name:$("fName").value.trim(),category:$("fCat").value.trim(),location:$("fLoc").value.trim(),
@@ -1028,12 +1028,12 @@ function sheetsHtml(list){let h="";for(let i=0;i<list.length;i+=27)h+='<div clas
 function selectedParts(){return parts.filter(p=>qrSel.has(p.id)).sort((a,b)=>String(a.location||"").localeCompare(String(b.location||""))||a.id.localeCompare(b.id))}
 function renderQrPreview(){
   const list=selectedParts().slice(0,6);
-  if(!list.length){$("qPreview").innerHTML='<div class="sub" style="color:#64748b">เลือกพาร์ตด้านบนเพื่อดูตัวอย่าง</div>';return}
+  if(!list.length){$("qPreview").innerHTML='<div class="sub" style="color:#64748b">เลือกอุปกรณ์ด้านบนเพื่อดูตัวอย่าง</div>';return}
   $("qPreview").innerHTML='<div class="qrsheet" style="padding:4mm;width:auto;display:inline-grid">'+list.map(labelHtml).join("")+'</div>'+(qrSel.size>6?'<div class="sub">แสดง 6 ดวงแรก</div>':'');
 }
 $("qPrint").onclick=async()=>{
   const list=selectedParts();
-  if(!list.length){toast("ยังไม่ได้เลือกพาร์ต");return}
+  if(!list.length){toast("ยังไม่ได้เลือกอุปกรณ์");return}
   $("printArea").innerHTML=sheetsHtml(list);
   toast("กำลังโหลดรูป "+list.length+" ดวง …",15000);
   const imgs=[...$("printArea").querySelectorAll("img")];
@@ -1069,7 +1069,7 @@ async function toJpeg(src,maxPx){   // รูปจากเว็บ → JPEG (
   const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
   const b=await new Promise(r=>c.toBlob(r,"image/jpeg",0.85));return {bytes:new Uint8Array(await b.arrayBuffer()),w,h};
 }
-async function textJpeg(text){   // ชื่อภาษาไทยของพาร์ตที่ไม่มีรูป → รูป (PDF ฟอนต์มาตรฐานพิมพ์ไทยไม่ได้)
+async function textJpeg(text){   // ชื่อภาษาไทยของอุปกรณ์ที่ไม่มีรูป → รูป (PDF ฟอนต์มาตรฐานพิมพ์ไทยไม่ได้)
   const W=320,H=320,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
   x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#334155";x.font="bold 34px Tahoma, sans-serif";x.textAlign="center";x.textBaseline="middle";
   const words=String(text||"").split(/(\s+|-)/).filter(Boolean),lines=[];let cur="";
@@ -1101,10 +1101,10 @@ async function buildQrPdf(list,onProgress){
       for(let r=0;r<n;r++){let c=0;while(c<n){if(!m[r][c]){c++;continue}let e=c;while(e<n&&m[r][e])e++;
         cs+=(qx+(c+qz)*ms).toFixed(3)+" "+(qy+side-(r+qz+1)*ms).toFixed(3)+" "+((e-c)*ms+0.01).toFixed(3)+" "+(ms+0.01).toFixed(3)+" re\n";c=e}}
       cs+="f Q\n";
-      // รหัสพาร์ตใต้ QR
+      // รหัสอุปกรณ์ใต้ QR
       const code=pdfEsc(p.id),fs=9,tw=textW(code,fs);
       cs+="BT /F1 "+fs+" Tf 0.06 0.09 0.16 rg "+(x0+15*MM-tw/2).toFixed(2)+" "+(y0+2.2*MM).toFixed(2)+" Td ("+code+") Tj ET\n";
-      // รูปพาร์ต (หรือชื่อถ้าไม่มีรูป)
+      // รูปอุปกรณ์ (หรือชื่อถ้าไม่มีรูป)
       let img=null;const key=p.img||("txt:"+p.name);
       if(imgCache[key]===undefined){
         try{imgCache[key]=p.img?await toJpeg(p.img,360):await textJpeg(p.name)}catch(e){try{imgCache[key]=await textJpeg(p.name)}catch(e2){imgCache[key]=null}}
@@ -1126,7 +1126,7 @@ async function buildQrPdf(list,onProgress){
 }
 $("qPdf").onclick=async()=>{
   const list=selectedParts();
-  if(!list.length){toast("ยังไม่ได้เลือกพาร์ต");return}
+  if(!list.length){toast("ยังไม่ได้เลือกอุปกรณ์");return}
   const b=$("qPdf");b.disabled=true;
   try{
     const blob=await buildQrPdf(list,(i,n)=>{if(i%9===0||i===n)toast("กำลังสร้าง PDF "+i+"/"+n+" …",20000)});
