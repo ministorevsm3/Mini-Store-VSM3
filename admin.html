@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>แอดมิน · Mini Store (VSM3 · VSM4)</title>
+<title>แอดมิน · Mini Store (VSM3)</title>
 <link rel="icon" href="ministore-icon.svg">
 <style>
 *{box-sizing:border-box}
@@ -554,7 +554,7 @@ function reportHtml(r,forPrint){
       D.rows.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td><td>'+esc(x.status)+'</td></tr>').join("")+'</table>'+D.pager:'<div class="sub">-</div>';
   const sec=(t,b,cnt)=>forPrint?'<h3>'+t+'</h3>'+b:'<div class="card"><h3 style="margin-top:0">'+t+(cnt?' <span style="font-weight:600;color:#64748b;font-size:14px">('+cnt+' รายการ)</span>':'')+'</h3><div style="overflow-x:auto">'+b+'</div></div>';
   const now=new Date();
-  const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออะไหล่ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
+  const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออะไหล่ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
     '<div class="card"><b>ช่วง: '+esc(rangeText(r))+'</b>'+kp+'</div>';
   return head+(forPrint?kp:'')+
     sec("1) ของที่ต้องสั่งเพิ่ม (คงเหลือถึงจุดสั่งซื้อ ณ ตอนนี้)",ro,r.reorder.length)+
@@ -896,7 +896,7 @@ function empParse(t){
 }
 $("ieFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$("ieText").value=rd.result};rd.readAsText(f,"utf-8");});
 $("ieTpl").onclick=()=>{
-  const csv="\uFEFFรหัสพนักงาน,ชื่อ-นามสกุล,สิทธิ์,แอดมิน,แผนก,สถานะ\nS-101,นายตัวอย่าง หนึ่ง,ผู้เบิก,ไม่,VSM3,ใช้งาน\nS-102,นางสาวตัวอย่าง สอง,ผู้อนุมัติ,ใช่,VSM4,ใช้งาน\n";
+  const csv="\uFEFFรหัสพนักงาน,ชื่อ-นามสกุล,สิทธิ์,แอดมิน,แผนก,สถานะ\nS-101,นายตัวอย่าง หนึ่ง,ผู้เบิก,ไม่,VSM3,ใช้งาน\nS-102,นางสาวตัวอย่าง สอง,ผู้อนุมัติ,ใช่,VSM3,ใช้งาน\n";
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="แบบฟอร์มรายชื่อพนักงาน.csv";a.click();
 };
 let ieLast=null;

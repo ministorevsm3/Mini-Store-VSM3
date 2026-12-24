@@ -1,4 +1,4 @@
-# Mini Store · ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)
+# Mini Store · ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3)
 
 - หน้าเบิกของ: `index.html` · หน้าแอดมิน: `admin.html`
 - หลังบ้าน: Cloudflare Worker `ministore-vsm3-api` (https://ministore-vsm3-api.ministorevsm3.workers.dev/) + ฐานข้อมูล D1 + Workers KV (เก็บรูป)

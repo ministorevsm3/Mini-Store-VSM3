@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="format-detection" content="telephone=no" />
-  <title>Mini Store - ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3 · VSM4)</title>
+  <title>Mini Store - ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3)</title>
   <!-- Tailwind CSS -->
   
   <!-- HTML5 QR Code Scanner Library -->
@@ -1961,7 +1961,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       <div class="bg-slate-900 text-white p-6 text-center space-y-2 border-b-4 border-amber-500">
         <img src="ministore-icon.svg" alt="Mini Store" id="loginLogo">
         <div class="inline-block bg-blue-600 text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wider">
-          VSM3 • VSM4 • MINI STORE
+          แผนก VSM3 • MINI STORE
         </div>
         <h1 class="text-2xl font-extrabold tracking-tight">ระบบเบิก-คืนอุปกรณ์ 5ส</h1>
         <p class="text-sm text-slate-300">กรุณากรอกรหัสพนักงานเพื่อเข้าสู่ระบบ</p>
@@ -2018,7 +2018,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               Mini Store
             </h1>
             <p class="text-[11px] text-slate-300 hidden sm:block truncate">
-              ระบบเบิก-คืนอุปกรณ์ 5ส · VSM3 / VSM4
+              ระบบเบิก-คืนอุปกรณ์ 5ส · แผนก VSM3
             </p>
           </div>
           <div id="coLogo" class="flex-shrink-0"><img src="tenneco-logo.png" alt="Tenneco"></div>
@@ -2311,7 +2311,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3 · VSM4)</h2>
+                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">คลังสินค้าสแปร์พาร์ต (VSM3)</h2>
                 <p class="text-xs sm:text-sm text-slate-500">ยอดคงเหลือ Real-time พร้อมเกณฑ์ Min-Max</p>
               </div>
               <button type="button" onclick="exportInventoryCSV()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 min-h-[42px] transition">
@@ -2812,7 +2812,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       }
     }
 
-    const APP_VERSION = "1.0.7";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const APP_VERSION = "1.0.8";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
     const FRONT_API = "0.1";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
     let dataVer = null, backendVer = "";
     function updateVersionBadge() {
@@ -2947,7 +2947,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
 
       // Update Header Info (แผนก VSM3 + รหัส + ชื่อผู้เข้าใช้)
       document.getElementById("headerEmpIdBadge").innerText = currentEmp.id;
-      document.getElementById("headerDeptBadge").innerText = "แผนก " + (currentEmp.dept || "VSM3");
+      document.getElementById("headerDeptBadge").innerText = "แผนก VSM3";
       document.getElementById("headerUserName").innerHTML = '<span class="hu-name">' + escapeHtml(currentEmp.name) + '</span>' + (isApprover() ? '<span class="hu-role"> • ผู้อนุมัติ</span><span class="hu-rbadge">ผู้อนุมัติ</span>' : "");
       document.getElementById("adminLink").style.display = currentEmp.admin ? "inline-block" : "none";
       document.getElementById("issueAutoUserField").value = `${currentEmp.name} • รหัส ${currentEmp.id} • แผนก ${currentEmp.dept}`;
