@@ -209,10 +209,10 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
 <section id="t-emps" class="hide">
   <div class="card">
     <h2>เพิ่มพนักงานหลายคน (จาก Excel)</h2>
-    <div class="msg i">คัดลอกตารางรายชื่อจาก Excel <b>รวมแถวหัวตาราง</b> แล้ววางด้านล่าง ระบบอ่านคอลัมน์: <b>รหัสพนักงาน</b>, <b>ชื่อ-นามสกุล</b> (หรือ คำนำหน้า / ชื่อ / นามสกุล แยกกัน), สิทธิ์ (ผู้เบิก / ผู้อนุมัติ), แอดมิน (ใช่ / ไม่), แผนก, สถานะ (ใช้งาน / ลาออก) · มีแค่รหัสกับชื่อก็พอ ที่เหลือว่างได้ (ค่าเริ่มต้น: ผู้เบิก, ไม่ใช่แอดมิน, VSM3)</div>
+    <div class="msg i">คัดลอกตารางรายชื่อจาก Excel <b>รวมแถวหัวตาราง</b> แล้ววางด้านล่าง ระบบอ่านคอลัมน์: <b>รหัสพนักงาน</b>, <b>ชื่อ-นามสกุล</b> (หรือ คำนำหน้า / ชื่อ / นามสกุล แยกกัน), แอดมิน (ใช่ / ไม่), แผนก, สถานะ (ใช้งาน / ลาออก) · มีแค่รหัสกับชื่อก็พอ ที่เหลือว่างได้ (ค่าเริ่มต้น: ไม่ใช่แอดมิน, VSM3)</div>
     <div class="row" style="margin-top:8px"><button class="btn gray" id="ieTpl" style="flex:0 0 auto">⬇ ดาวน์โหลดแบบฟอร์ม Excel</button></div>
     <label>วางรายชื่อที่นี่</label>
-    <textarea id="ieText" placeholder="รหัสพนักงาน[TAB]ชื่อ-นามสกุล[TAB]สิทธิ์[TAB]แอดมิน&#10;S-101	นายสมชาย ใจดี	ผู้เบิก	ไม่&#10;S-102	นางสาวสมหญิง รักงาน	ผู้อนุมัติ	ใช่"></textarea>
+    <textarea id="ieText" placeholder="รหัสพนักงาน[TAB]ชื่อ-นามสกุล[TAB]แอดมิน&#10;S-101	นายสมชาย ใจดี	ไม่&#10;S-102	นางสาวสมหญิง รักงาน	ใช่"></textarea>
     <label>หรือเลือกไฟล์ CSV</label><input type="file" id="ieFile" accept=".csv,.txt,.tsv">
     <label><input type="checkbox" id="ieUpd" style="width:auto"> อัปเดตข้อมูลพนักงานที่มีรหัสอยู่แล้ว (ถ้าไม่ติ๊ก จะข้ามคนที่มีอยู่แล้ว)</label>
     <div style="margin-top:10px"><button class="btn" id="iePreview">ดูตัวอย่าง</button></div>
@@ -225,9 +225,7 @@ td,th{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left;vertical-align
     <h2 id="eTitle">พนักงาน</h2>
     <div class="row"><div><label>รหัส (เช่น S-012)</label><input id="eId" autocomplete="off"><div id="eIdWarn" class="msg e hide" style="margin:6px 0 0;font-size:13px"></div></div><div><label>แผนก</label><input id="eDept" value="VSM3"></div></div>
     <label>ชื่อ-นามสกุล</label><input id="eName">
-    <label>สิทธิ์</label>
-    <select id="eRole"><option value="user">ผู้เบิก</option><option value="approver">ผู้อนุมัติ</option></select>
-    <label><input type="checkbox" id="eAdmin" style="width:auto"> เป็นแอดมิน</label>
+    <label><input type="checkbox" id="eAdmin" style="width:auto"> เป็นแอดมิน <span class="sub" style="font-weight:400">(เข้าหน้าแอดมินได้ และยกเลิกใบเบิก/รายการคืนของคนอื่นได้)</span></label>
     <label><input type="checkbox" id="eActive" checked style="width:auto"> ใช้งานอยู่ (เอาออกเมื่อลาออก/ย้ายแผนก)</label>
     <div class="row" style="margin-top:10px"><button class="btn ok" id="eSave">บันทึก</button><button class="btn gray" id="eCancel">ยกเลิก</button></div>
     <div id="eDelBox" class="hide" style="margin-top:16px;padding-top:12px;border-top:1px dashed #fecaca">
@@ -550,8 +548,8 @@ function reportHtml(r,forPrint){
   const em=r.employees.length?'<table class="rp-t"><tr><th>#</th><th>รหัส</th><th>ชื่อ</th><th>แผนก</th><th class="n">ครั้ง</th><th class="n">ชิ้น</th></tr>'+
       E.rows.map((x,i)=>'<tr><td>'+(E.start+i+1)+'</td><td>'+esc(x.empId)+'</td><td class="nm">'+esc(x.name)+'</td><td>'+esc(x.dept||"")+'</td>'+n(x.times)+n(x.qty)+'</tr>').join("")+'</table>'+E.pager:'<div class="sub">-</div>';
   const D=pageSlice("de",r.issues,forPrint);
-  const de=r.issues.length?'<table class="rp-t"><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>พาร์ต</th><th class="n">จำนวน</th><th>เครื่องจักร</th><th>สถานะ</th></tr>'+
-      D.rows.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td><td>'+esc(x.status)+'</td></tr>').join("")+'</table>'+D.pager:'<div class="sub">-</div>';
+  const de=r.issues.length?'<table class="rp-t"><tr><th>เวลา</th><th>เลขที่</th><th>ผู้เบิก</th><th>พาร์ต</th><th class="n">จำนวน</th><th>เครื่องจักร</th></tr>'+
+      D.rows.map(x=>'<tr><td>'+esc(x.timestamp)+'</td><td>'+esc(x.id)+'</td><td>'+esc(x.userName)+' ('+esc(x.empId)+')</td><td class="nm" title="'+esc(x.partName)+'">'+esc(x.partId)+' '+esc(x.partName)+'</td>'+n(x.qty+" "+x.unit)+'<td>'+esc(x.machine||"")+'</td></tr>').join("")+'</table>'+D.pager:'<div class="sub">-</div>';
   const sec=(t,b,cnt)=>forPrint?'<h3>'+t+'</h3>'+b:'<div class="card"><h3 style="margin-top:0">'+t+(cnt?' <span style="font-weight:600;color:#64748b;font-size:14px">('+cnt+' รายการ)</span>':'')+'</h3><div style="overflow-x:auto">'+b+'</div></div>';
   const now=new Date();
   const head=forPrint?'<h1>สรุปการเบิกและรายการสั่งซื้ออะไหล่ — ระบบเบิก-คืนอุปกรณ์ 5ส (VSM3)</h1><div class="meta">ช่วงวันที่: <b>'+esc(rangeText(r))+'</b> · พิมพ์เมื่อ '+now.toLocaleString("th-TH")+' · โดย '+esc(emp.name)+' ('+esc(emp.id)+')</div>':
@@ -824,14 +822,14 @@ function renderEmpList(){
   const list=employees.filter(x=>!q||(x.id+" "+x.name).toLowerCase().includes(q));
   $("eCount").textContent="("+employees.length+" คน · ใช้งานอยู่ "+employees.filter(x=>x.active).length+")";
   $("eList").innerHTML=list.slice(0,100).map(x=>'<div class="item"><div class="info"><div class="nm">'+esc(x.id)+' · '+esc(x.name)+
-    (x.role==="approver"?'<span class="tag a">ผู้อนุมัติ</span>':'')+(x.admin?'<span class="tag a">แอดมิน</span>':'')+(x.active?'':'<span class="tag off">ปิดใช้งาน</span>')+
+    (x.admin?'<span class="tag a">แอดมิน</span>':'')+(x.active?'':'<span class="tag off">ปิดใช้งาน</span>')+
     '</div><div class="sub">'+esc(x.dept)+'</div></div><button class="btn gray ee" data-id="'+esc(x.id)+'">แก้ไข</button></div>').join("")+(list.length>100?'<div class="sub">แสดง 100 จาก '+list.length+' คน · พิมพ์ค้นหาเพื่อหาคนอื่น</div>':'')+(list.length?'':'<div class="sub">ไม่พบ</div>');
 }
 $("eSearch").addEventListener("input",renderEmpList);
 function openEmp(x){
   $("eForm").classList.remove("hide");$("eTitle").textContent=x?"แก้ไข "+x.id:"เพิ่มพนักงาน";
   $("eId").value=x?x.id:"";$("eId").disabled=!!x;$("eIdWarn").classList.add("hide");editingEmp=x?x.id:null;$("eName").value=x?x.name:"";$("eDept").value=x?x.dept:"VSM3";
-  $("eRole").value=x?x.role:"user";$("eAdmin").checked=!!(x&&x.admin);$("eActive").checked=x?x.active:true;
+  $("eAdmin").checked=!!(x&&x.admin);$("eActive").checked=x?x.active:true;
   $("eDelBox").classList.toggle("hide",!x||String(x.id).toUpperCase()===String(emp.id).toUpperCase());
   $("eForm").scrollIntoView({behavior:"smooth"});
 }
@@ -846,11 +844,11 @@ $("eId").addEventListener("input",()=>{
   else w.classList.add("hide");
 });
 async function saveEmp(overwrite){
-  const emp1={id:$("eId").value,name:$("eName").value,dept:$("eDept").value,role:$("eRole").value,admin:$("eAdmin").checked,active:$("eActive").checked};
+  const emp1={id:$("eId").value,name:$("eName").value,dept:$("eDept").value,admin:$("eAdmin").checked,active:$("eActive").checked};
   const r=await api("adminUpsertEmployee",{employee:emp1,mode:editingEmp?"edit":"add",overwrite:!!overwrite});
   if(r.exists&&!overwrite){
     const x=r.existing||{};
-    if(confirm("⚠ รหัส "+x.id+" มีอยู่แล้วในระบบ\n\nคนเดิม: "+x.name+"\nสิทธิ์: "+(x.role==="approver"?"ผู้อนุมัติ":"ผู้เบิก")+(x.admin?" · แอดมิน":"")+(x.active?"":" · ปิดใช้งาน")+"\n\nกด OK = เขียนทับข้อมูลคนเดิม\nกด Cancel = ยกเลิก กลับไปแก้รหัส"))return saveEmp(true);
+    if(confirm("⚠ รหัส "+x.id+" มีอยู่แล้วในระบบ\n\nคนเดิม: "+x.name+(x.admin?"\nแอดมิน":"")+(x.active?"":" · ปิดใช้งาน")+"\n\nกด OK = เขียนทับข้อมูลคนเดิม\nกด Cancel = ยกเลิก กลับไปแก้รหัส"))return saveEmp(true);
     toast("ยกเลิกแล้ว ยังไม่ได้บันทึก");$("eId").focus();return;
   }
   if(!r.ok){toast(r.error||"บันทึกไม่สำเร็จ",4500);return}
@@ -874,7 +872,6 @@ const EMP_COLS={id:["รหัสพนักงาน","รหัส","รห�
   prefix:["คำนำหน้า","คำนำหน้าชื่อ","title","prefix"],
   name:["ชื่อ-นามสกุล","ชื่อนามสกุล","ชื่อ-สกุล","ชื่อสกุล","ชื่อพนักงาน","name","fullname","ชื่อ"],
   last:["นามสกุล","สกุล","surname","lastname"],
-  role:["สิทธิ์","สิทธิ","role","สิทธิ์การใช้งาน"],
   admin:["แอดมิน","admin","ผู้ดูแล","ผู้ดูแลระบบ"],
   dept:["แผนก","dept","department","ฝ่าย"],
   active:["สถานะ","status","active","ใช้งาน"]};
@@ -891,16 +888,15 @@ function empParse(t){
   return {cols:cols,headerFound:body!==rows,rows:body.map(r=>{
     let nm=[g(r,"prefix"),g(r,"name"),g(r,"last")].filter(x=>x).join(" ").replace(/\s+/g," ").trim();
     if(g(r,"prefix")&&g(r,"name"))nm=(g(r,"prefix")+g(r,"name")+(g(r,"last")?" "+g(r,"last"):"")).replace(/\s+/g," ").trim();  // นาย+สมชาย → นายสมชาย
-    return {id:g(r,"id"),name:nm,role:g(r,"role"),admin:g(r,"admin"),dept:g(r,"dept"),active:g(r,"active")};
+    return {id:g(r,"id"),name:nm,admin:g(r,"admin"),dept:g(r,"dept"),active:g(r,"active")};
   }).filter(r=>r.id||r.name)};
 }
 $("ieFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$("ieText").value=rd.result};rd.readAsText(f,"utf-8");});
 $("ieTpl").onclick=()=>{
-  const csv="\uFEFFรหัสพนักงาน,ชื่อ-นามสกุล,สิทธิ์,แอดมิน,แผนก,สถานะ\nS-101,นายตัวอย่าง หนึ่ง,ผู้เบิก,ไม่,VSM3,ใช้งาน\nS-102,นางสาวตัวอย่าง สอง,ผู้อนุมัติ,ใช่,VSM3,ใช้งาน\n";
+  const csv="\uFEFFรหัสพนักงาน,ชื่อ-นามสกุล,แอดมิน,แผนก,สถานะ\nS-101,นายตัวอย่าง หนึ่ง,ไม่,VSM3,ใช้งาน\nS-102,นางสาวตัวอย่าง สอง,ใช่,VSM3,ใช้งาน\n";
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="แบบฟอร์มรายชื่อพนักงาน.csv";a.click();
 };
 let ieLast=null;
-const roleTh=r=>r==="approver"?"ผู้อนุมัติ":"ผู้เบิก";
 async function empImport(commit){
   const p=ieLast||empParse($("ieText").value);
   if(!p.rows.length){toast("ไม่มีข้อมูล");return}
@@ -909,13 +905,13 @@ async function empImport(commit){
   if(!r.ok){box.innerHTML='<div class="msg e">'+esc(r.error||"ผิดพลาด")+'</div>';return}
   if(r.committed){box.innerHTML='<div class="msg o">บันทึกแล้ว: เพิ่มใหม่ '+r.summary.adds+' คน · อัปเดต '+r.summary.updates+' คน · รวมในระบบ '+r.summary.total+' คน</div>';ieLast=null;loadEmps();return}
   ieLast=p;const s=r.summary;
-  const colTxt=p.headerFound?'อ่านจากหัวตาราง: '+Object.keys(p.cols).map(k=>({id:"รหัส",prefix:"คำนำหน้า",name:"ชื่อ",last:"นามสกุล",role:"สิทธิ์",admin:"แอดมิน",dept:"แผนก",active:"สถานะ"})[k]).join(", "):'ไม่พบหัวตาราง ใช้คอลัมน์ 1 = รหัส, คอลัมน์ 2 = ชื่อ';
+  const colTxt=p.headerFound?'อ่านจากหัวตาราง: '+Object.keys(p.cols).map(k=>({id:"รหัส",prefix:"คำนำหน้า",name:"ชื่อ",last:"นามสกุล",admin:"แอดมิน",dept:"แผนก",active:"สถานะ"})[k]).join(", "):'ไม่พบหัวตาราง ใช้คอลัมน์ 1 = รหัส, คอลัมน์ 2 = ชื่อ';
   let h='<h2 style="margin-top:12px">ตัวอย่างก่อนบันทึก</h2><div class="msg i">'+esc(colTxt)+'<br>เพิ่มใหม่ <b>'+s.adds+'</b> · อัปเดต <b>'+s.updates+'</b> · มีอยู่แล้ว (ข้าม) <b>'+s.existing+'</b> · เหมือนเดิม '+s.same+' · แถวผิด <b>'+s.bad+'</b><br>หลังบันทึกจะมีพนักงาน '+s.total+' คน · แอดมินที่ใช้งาน '+r.adminsAfter+' คน</div>';
   if(r.bad.length)h+='<div class="msg e"><b>แถวที่ผิด</b> (ต้องแก้ก่อนบันทึก):<br>'+r.bad.slice(0,50).map(b=>'แถว '+b.row+(b.id?' '+esc(b.id):'')+' — '+esc(b.why)).join('<br>')+(r.bad.length>50?'<br>…':'')+'</div>';
   if(r.existing.length)h+='<div class="msg i"><b>มีรหัสอยู่แล้ว ข้ามไป '+r.existing.length+' คน</b> (ติ๊ก "อัปเดตข้อมูลพนักงานที่มีรหัสอยู่แล้ว" ถ้าต้องการแก้):<br>'+r.existing.slice(0,30).map(x=>esc(x.id)+' '+esc(x.name)+(x.newName!==x.name?' → '+esc(x.newName):'')).join('<br>')+(r.existing.length>30?'<br>…':'')+'</div>';
-  const tbl=(list,isUpd)=>'<div style="overflow-x:auto"><table><tr><th>รหัส</th><th>ชื่อ</th><th>สิทธิ์</th><th>แอดมิน</th><th>แผนก</th><th>สถานะ</th></tr>'+list.slice(0,200).map(e=>{
+  const tbl=(list,isUpd)=>'<div style="overflow-x:auto"><table><tr><th>รหัส</th><th>ชื่อ</th><th>แอดมิน</th><th>แผนก</th><th>สถานะ</th></tr>'+list.slice(0,200).map(e=>{
     const c=(k,v,ov)=>isUpd&&e.diff&&e.diff.includes(k)?'<td><s style="color:#94a3b8">'+esc(ov)+'</s> <b>'+esc(v)+'</b></td>':'<td>'+esc(v)+'</td>';
-    return '<tr><td>'+esc(e.id)+'</td>'+c("name",e.name,e.old&&e.old.name)+c("role",roleTh(e.role),e.old&&roleTh(e.old.role))+c("is_admin",e.admin?"ใช่":"-",e.old&&(e.old.admin?"ใช่":"-"))+c("dept",e.dept,e.old&&e.old.dept)+c("active",e.active?"ใช้งาน":"ปิด",e.old&&(e.old.active?"ใช้งาน":"ปิด"))+'</tr>';}).join("")+'</table>'+(list.length>200?'<div class="sub">แสดง 200 แรก</div>':'')+'</div>';
+    return '<tr><td>'+esc(e.id)+'</td>'+c("name",e.name,e.old&&e.old.name)+c("is_admin",e.admin?"ใช่":"-",e.old&&(e.old.admin?"ใช่":"-"))+c("dept",e.dept,e.old&&e.old.dept)+c("active",e.active?"ใช้งาน":"ปิด",e.old&&(e.old.active?"ใช้งาน":"ปิด"))+'</tr>';}).join("")+'</table>'+(list.length>200?'<div class="sub">แสดง 200 แรก</div>':'')+'</div>';
   if(r.adds.length)h+='<h2>เพิ่มใหม่ '+r.adds.length+' คน</h2>'+tbl(r.adds,false);
   if(r.updates.length)h+='<h2>อัปเดต '+r.updates.length+' คน</h2>'+tbl(r.updates,true);
   const n=s.adds+s.updates,can=!s.bad&&n>0&&r.adminsAfter>0;

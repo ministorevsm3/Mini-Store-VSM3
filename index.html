@@ -1947,6 +1947,12 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
   #hdrActions #refreshBtn{height:34px!important;min-height:34px!important;width:36px!important}
 }
 </style>
+<style>
+.hist-cancelled td, .hist-cancelled > div{opacity:.55}
+.hist-cancelled td:nth-child(3) div, .hist-cancelled .font-bold.text-slate-900{text-decoration:line-through}
+.hist-cancel-btn{background:#fff;color:#b91c1c;border:1.5px solid #fca5a5;font-weight:800;font-size:12px;padding:6px 10px;border-radius:10px;min-height:34px;white-space:nowrap}
+.hist-cancel-btn:hover{background:#fef2f2}
+</style>
 </head>
 <body class="min-h-screen flex flex-col">
 <div id="testBanner" style="display:none"><span id="verBadge"></span></div>
@@ -2367,25 +2373,6 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
             </div>
           </div>
 
-          <!-- 4 Status Filter Buttons -->
-          <div class="flex items-center gap-2 overflow-x-auto pb-1.5 pt-3 border-t border-slate-100">
-            <span class="text-xs sm:text-sm font-bold text-slate-600 flex-shrink-0">สถานะ:</span>
-            <button type="button" onclick="setHistoryStatusFilter('ทั้งหมด')" data-status="ทั้งหมด" class="hist-status-btn bg-slate-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition ring-2 ring-offset-1 ring-slate-900">
-              ทั้งหมด
-            </button>
-            <button type="button" onclick="setHistoryStatusFilter('รอตรวจสอบ')" data-status="รอตรวจสอบ" class="hist-status-btn bg-amber-100 text-amber-900 hover:bg-amber-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
-              ⏳ รอตรวจสอบ
-            </button>
-            <button type="button" onclick="setHistoryStatusFilter('อนุมัติ-รอจ่ายของ')" data-status="อนุมัติ-รอจ่ายของ" class="hist-status-btn bg-blue-100 text-blue-900 hover:bg-blue-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
-              📦 อนุมัติ-รอจ่ายของ
-            </button>
-            <button type="button" onclick="setHistoryStatusFilter('จ่ายของแล้ว')" data-status="จ่ายของแล้ว" class="hist-status-btn bg-emerald-100 text-emerald-900 hover:bg-emerald-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
-              ✅ จ่ายของแล้ว
-            </button>
-            <button type="button" onclick="setHistoryStatusFilter('ไม่อนุมัติ')" data-status="ไม่อนุมัติ" class="hist-status-btn bg-red-100 text-red-900 hover:bg-red-200 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap min-h-[38px] transition">
-              ❌ ไม่อนุมัติ
-            </button>
-          </div>
         </div>
 
         <!-- Mobile/iPad Cards + Desktop Table -->
@@ -2401,8 +2388,7 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
                   <th class="py-3 px-4 font-bold">รหัส / ชื่ออะไหล่</th>
                   <th class="py-3 px-4 font-bold text-center">จำนวน</th>
                   <th class="py-3 px-4 font-bold">เครื่องจักร / จุดประสงค์</th>
-                  <th class="py-3 px-4 font-bold text-center">สถานะ</th>
-                  <th class="py-3 px-4 font-bold text-center">เปลี่ยนสถานะ</th>
+                  <th class="py-3 px-4 font-bold text-center">จัดการ</th>
                 </tr>
               </thead>
               <tbody id="historyTableBody" class="divide-y divide-slate-200 text-sm"></tbody>
@@ -2812,8 +2798,8 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
       }
     }
 
-    const APP_VERSION = "1.0.8";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
-    const FRONT_API = "0.1";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
+    const APP_VERSION = "1.0.9";   // เลขเวอร์ชันหน้าเว็บ: เปลี่ยนค่านี้ทุกครั้งที่อัปเดต
+    const FRONT_API = "0.2";               // เวอร์ชัน API (major.minor) ที่หน้านี้ทำงานด้วยได้
     let dataVer = null, backendVer = "";
     function updateVersionBadge() {
       const el = document.getElementById("verBadge");
@@ -3392,12 +3378,11 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
 
       const filtered = historyLogs.filter(item => {
         const matchUser = histUserFilter === "all" || (currentEmp && item.empId === currentEmp.id);
-        const matchStatus = histStatusFilter === "ทั้งหมด" || item.status === histStatusFilter;
-        return matchUser && matchStatus;
+        return matchUser;
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-10 text-center text-slate-500 font-bold">ไม่มีรายการประวัติการเบิกตามเงื่อนไขที่เลือก</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500 font-bold">ไม่มีรายการประวัติการเบิกตามเงื่อนไขที่เลือก</td></tr>`;
         mobileCards.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-slate-500 font-bold text-sm border border-slate-200">ไม่มีรายการประวัติการเบิกตามเงื่อนไขที่เลือก</div>`;
         return;
       }
@@ -3412,16 +3397,14 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
 
       mobileCards.innerHTML = filtered
         .map(item => `
-          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2.5">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-2.5 ${isCancelledIssue(item) ? 'hist-cancelled' : ''}">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="text-xs font-semibold text-slate-500">${escapeHtml(item.timestamp)}</div>
                 <div class="font-extrabold text-blue-900 text-sm mt-0.5">${escapeHtml(item.partId)}</div>
                 <div class="font-bold text-slate-900 text-sm">${escapeHtml(item.partName)}</div>
               </div>
-              <span class="${getStatusStyle(item.status)} px-2.5 py-1 rounded-xl text-xs font-extrabold whitespace-nowrap">
-                ${escapeHtml(item.status)}
-              </span>
+              ${isCancelledIssue(item) ? '<span class="bg-slate-200 text-slate-600 px-2.5 py-1 rounded-xl text-xs font-extrabold whitespace-nowrap">ยกเลิกแล้ว</span>' : ''}
             </div>
             <div class="flex items-center justify-between text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-100">
               <span class="font-bold text-slate-700">${escapeHtml(item.userName)} (${escapeHtml(item.empId)})</span>
@@ -3431,22 +3414,14 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               <div><strong class="text-slate-800">เครื่องจักร:</strong> ${escapeHtml(item.machine)}</div>
               <div><strong class="text-slate-800">จุดประสงค์:</strong> ${escapeHtml(item.purpose)}</div>
             </div>
-            <div class="pt-1 flex items-center justify-between gap-2">
-              <span class="text-xs font-bold text-slate-500">อัปเดตสถานะ:</span>
-              <select onchange="updateHistoryStatus('${item.id}', this.value)" class="font-bold border border-slate-300 rounded-xl px-3 py-2 bg-white min-h-[42px]">
-                <option value="รอตรวจสอบ" ${item.status === "รอตรวจสอบ" ? "selected" : ""}>รอตรวจสอบ</option>
-                <option value="อนุมัติ-รอจ่ายของ" ${item.status === "อนุมัติ-รอจ่ายของ" ? "selected" : ""}>อนุมัติ-รอจ่ายของ</option>
-                <option value="จ่ายของแล้ว" ${item.status === "จ่ายของแล้ว" ? "selected" : ""}>จ่ายของแล้ว</option>
-                <option value="ไม่อนุมัติ" ${item.status === "ไม่อนุมัติ" ? "selected" : ""}>ไม่อนุมัติ</option>
-              </select>
-            </div>
+            ${cancelCellHtml(item, true)}
           </div>
         `)
         .join("");
 
       tbody.innerHTML = filtered
         .map(item => `
-          <tr class="hover:bg-slate-50">
+          <tr class="hover:bg-slate-50 ${isCancelledIssue(item) ? 'hist-cancelled' : ''}">
             <td class="py-3 px-4 font-semibold text-slate-600 whitespace-nowrap">${escapeHtml(item.timestamp)}</td>
             <td class="py-3 px-4">
               <div class="font-bold text-slate-900">${escapeHtml(item.userName)}</div>
@@ -3463,32 +3438,48 @@ html.has-session #bootSplash{display:flex;position:fixed;inset:0;z-index:60;alig
               <div class="font-bold text-slate-800 text-xs">${escapeHtml(item.machine)}</div>
               <div class="text-[11px] text-slate-500">${escapeHtml(item.purpose)}</div>
             </td>
-            <td class="py-3 px-4 text-center whitespace-nowrap">
-              <span class="${getStatusStyle(item.status)} px-2.5 py-1 rounded-xl text-xs font-extrabold inline-block">
-                ${escapeHtml(item.status)}
-              </span>
-            </td>
-            <td class="py-3 px-4 text-center">
-              <select onchange="updateHistoryStatus('${item.id}', this.value)" class="text-xs font-bold border border-slate-300 rounded-lg p-1.5 bg-white">
-                <option value="รอตรวจสอบ" ${item.status === "รอตรวจสอบ" ? "selected" : ""}>รอตรวจสอบ</option>
-                <option value="อนุมัติ-รอจ่ายของ" ${item.status === "อนุมัติ-รอจ่ายของ" ? "selected" : ""}>อนุมัติ-รอจ่ายของ</option>
-                <option value="จ่ายของแล้ว" ${item.status === "จ่ายของแล้ว" ? "selected" : ""}>จ่ายของแล้ว</option>
-                <option value="ไม่อนุมัติ" ${item.status === "ไม่อนุมัติ" ? "selected" : ""}>ไม่อนุมัติ</option>
-              </select>
-            </td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">${cancelCellHtml(item, false)}</td>
           </tr>
         `)
         .join("");
 
-      if (!isApprover()) {
-        document.querySelectorAll('#view-3 select[onchange^="updateHistoryStatus"]').forEach(sel => {
-          sel.disabled = true; sel.classList.add("opacity-50");
-        });
-      }
+    }
+
+    // ---- ยกเลิกใบเบิก (แทนระบบอนุมัติ) ----
+    const CANCEL_OWN_MIN = 30;
+    function isCancelledIssue(h) { return h.status === "ยกเลิก" || h.status === "ไม่อนุมัติ"; }
+    function issueAgeMin(ts) {
+      const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})/.exec(String(ts || ""));
+      if (!m) return Infinity;
+      const t = Date.UTC(+m[3] - 543, +m[2] - 1, +m[1], +m[4], +m[5]) - 7 * 3600 * 1000;
+      return (Date.now() - t) / 60000;
+    }
+    function issueHasReturn(h) { return (returnLogs || []).some(r => r.issueId === h.id && r.status !== "ยกเลิก"); }
+    function canCancelIssue(h) {
+      if (!currentEmp || isCancelledIssue(h) || issueHasReturn(h)) return false;
+      if (currentEmp.admin) return true;
+      return h.empId === currentEmp.id && !h.usedAt && issueAgeMin(h.timestamp) <= CANCEL_OWN_MIN;
+    }
+    function cancelCellHtml(h, mobile) {
+      if (isCancelledIssue(h)) return mobile ? "" : '<span class="text-xs font-bold text-slate-400">ยกเลิกแล้ว</span>';
+      if (!canCancelIssue(h)) return mobile ? "" : '<span class="text-slate-300">-</span>';
+      const left = currentEmp.admin && h.empId !== currentEmp.id ? "" : (currentEmp.admin ? "" : " (เหลือ " + Math.max(1, Math.ceil(CANCEL_OWN_MIN - issueAgeMin(h.timestamp))) + " นาที)");
+      return (mobile ? '<div class="pt-1 flex justify-end">' : '') +
+        '<button type="button" onclick="cancelIssueUI(\'' + h.id + '\')" class="hist-cancel-btn">ยกเลิกใบเบิก' + left + '</button>' + (mobile ? '</div>' : '');
+    }
+    async function cancelIssueUI(id) {
+      const h = historyLogs.find(x => x.id === id); if (!h) return;
+      if (!confirm("ยกเลิกใบเบิก " + h.id + " ?\n\n" + h.partId + " " + h.partName + "\nจำนวน " + h.qty + " " + h.unit + "\n\nระบบจะคืนจำนวนนี้กลับเข้าสต็อก")) return;
+      if (busy) return; busy = true;
+      const r = await api("cancelIssue", { issueId: id });
+      busy = false;
+      if (!r.ok) { showToast("❌ " + r.error, "error"); return; }
+      showToast("ยกเลิกใบเบิกแล้ว คืน " + r.qty + " " + r.unit + " เข้าสต็อก", "success");
+      await loadAll(); refreshPartDatalist(); renderHistory();
     }
 
 
-    function isApprover() { return !!(currentEmp && currentEmp.role === "approver"); }
+    function isApprover() { return false; }   // ไม่มีระบบอนุมัติแล้ว
 
     function exportHistoryCSV() {
       const rows = [["เวลา","รหัสพนักงาน","ชื่อ","รหัสพาร์ต","ชื่อพาร์ต","จำนวน","หน่วย","เครื่องจักร","จุดประสงค์","สถานะ"]];
